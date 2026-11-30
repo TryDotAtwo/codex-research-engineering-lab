@@ -1,7 +1,7 @@
 {
-  "name": "highload-gpu-codex-lab",
+  "name": "codex-research-engineering-lab",
   "interface": {
-    "displayName": "Highload GPU Codex Lab"
+    "displayName": "Codex Research & Engineering Lab"
   },
   "plugins": [
     {

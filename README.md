@@ -20,11 +20,13 @@ The [full marketplace catalog](.agents/plugins/marketplace.json) lists every ins
 To install Agent Workflow with the Codex CLI, add the marketplace and select the plugin.
 
 ```sh
-codex plugin marketplace add TryDotAtwo/highload-gpu-codex-lab
-codex plugin add agent-workflow@highload-gpu-codex-lab
+codex plugin marketplace add TryDotAtwo/codex-research-engineering-lab
+codex plugin add agent-workflow@codex-research-engineering-lab
 ```
 
-Use the same `@highload-gpu-codex-lab` suffix for other entries, such as `research-methods` or `gpu-engineering`. Each plugin's directory contains its manifest and any bundled skills or tools. Plugins that use external services or Codex platform features also require the corresponding connection, local tool, or runtime in your environment.
+Use the same `@codex-research-engineering-lab` suffix for other entries, such as `research-methods` or `gpu-engineering`. If you registered this marketplace under its former name, add it at the address above and use the new suffix for the plugins you want to install.
+
+Each plugin's directory contains its manifest and any bundled skills or tools. Plugins that use external services or Codex platform features also require the corresponding connection, local tool, or runtime in your environment.
 
 ## What's in the snapshot
 
