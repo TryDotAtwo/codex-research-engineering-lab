@@ -1,0 +1,68 @@
+.df-workspace-welcome {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.df-workspace-welcome-copy {
+  margin-inline-end: 28px;
+}
+
+.df-workspace-welcome-copy h2 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.45px;
+}
+
+.df-workspace-welcome-copy p {
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.df-workspace-welcome-copy .df-button-link {
+  --button-gutter: 14px;
+}
+
+.df-workspace-welcome-dismiss {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
+}
+
+.df-workspace-welcome-art {
+  display: none;
+  pointer-events: none;
+}
+
+@container (min-width: 600px) {
+  .df-workspace-welcome-copy {
+    margin-inline-end: 28%;
+  }
+
+  .df-workspace-welcome-art {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 26%;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 30%);
+  }
+
+  .df-workspace-welcome-art svg {
+    position: absolute;
+    bottom: -26%;
+    left: 6%;
+    width: 510px;
+    max-width: none;
+    height: auto;
+    transform: rotate(-19deg);
+    transform-origin: 20% 75%;
+  }
+}

@@ -1,0 +1,99 @@
+# The UI stays plugin-owned; Sheep's standalone build project supplies its deps.
+# gazelle:oai_disable js,py
+
+load("@aspect_rules_js//js:defs.bzl", "js_test")
+load("@bazel_lib//lib:write_source_files.bzl", "write_source_file")
+load("//project/bazel/execution_properties:execution_properties.bzl", "ensure_correct_exec_properties")
+load("//project/bazel/rules:oai_metadata.bzl", "oai_package_metadata")
+
+oai_package_metadata(oai_owner_name = "security-products")
+
+filegroup(
+    name = "ui_sources",
+    srcs = glob(["src/**"]) + ["package.json"],
+    visibility = ["//api/sheep/packs/defense_factory/defense-factory-ui:__pkg__"],
+)
+
+js_test(
+    name = "repository_scope_test",
+    size = "small",
+    data = [
+        "package.json",
+        "src/repository-catalog.ts",
+        "src/repository-connector.ts",
+    ],
+    entry_point = "tests/repository-scope.test.mjs",
+    node_options = ["--experimental-strip-types"],
+    tags = ["allow_projectless_selection"],
+)
+
+js_test(
+    name = "continuous_scan_configuration_test",
+    size = "small",
+    data = [
+        "package.json",
+        "src/continuous-scan-configuration.ts",
+        "src/monitoring-history-options.ts",
+    ],
+    entry_point = "tests/continuous-scan-configuration.test.mjs",
+    exec_properties = ensure_correct_exec_properties(
+        {},
+        ["allow_projectless_selection"],
+    ),
+    node_options = ["--experimental-strip-types"],
+    tags = ["allow_projectless_selection"],
+)
+
+js_test(
+    name = "analytics_test",
+    size = "small",
+    data = [":ui_sources"],
+    entry_point = "tests/analytics.test.mjs",
+    exec_properties = ensure_correct_exec_properties(
+        {},
+        ["allow_projectless_selection"],
+    ),
+    node_options = ["--experimental-strip-types"],
+    tags = ["allow_projectless_selection"],
+)
+
+write_source_file(
+    name = "update_red_assessment_contract",
+    diff_test = True,
+    in_file = "//api/sheep/packs/defense_factory/defense-factory-ui:assessment_contract",
+    out_file = "src/red-assessment-contract.ts",
+    visibility = ["//api/sheep/packs/defense_factory/defense-factory-ui:__pkg__"],
+)
+
+js_test(
+    name = "canonical_finding_report_test",
+    size = "small",
+    data = [
+        "package.json",
+        "src/canonical-finding-report.ts",
+    ],
+    entry_point = "tests/canonical-finding-report.test.mjs",
+    exec_properties = ensure_correct_exec_properties(
+        {},
+        ["allow_projectless_selection"],
+    ),
+    node_options = ["--experimental-strip-types"],
+    tags = ["allow_projectless_selection"],
+)
+
+js_test(
+    name = "report_format_test",
+    size = "small",
+    data = [
+        "package.json",
+        "src/report-format.ts",
+        "tests/fixtures/wiz-package-and-network.json",
+    ],
+    entry_point = "tests/report-format.test.mjs",
+    exec_properties = ensure_correct_exec_properties(
+        {},
+        ["allow_projectless_selection"],
+    ),
+    node_options = ["--experimental-strip-types"],
+    tags = ["allow_projectless_selection"],
+)

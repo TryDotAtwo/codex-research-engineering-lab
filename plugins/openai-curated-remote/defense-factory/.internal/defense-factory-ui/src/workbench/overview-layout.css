@@ -1,0 +1,512 @@
+/* Overview is a dashboard, not a collection: keep its cards inset, as in Figma. */
+.df-overview-page {
+  gap: 24px;
+}
+
+@media (width < 40rem) {
+  .df-pipeline-stages,
+  .df-pipeline-stages > li {
+    display: block;
+    border-inline-start: 0;
+  }
+
+  .df-pipeline-stages > li > a {
+    display: grid;
+    grid-template: "ribbon metric" minmax(44px, auto) / 40px minmax(0, 1fr);
+  }
+
+  .df-pipeline-stages > li > a::before {
+    content: none;
+  }
+
+  .df-pipeline-stages [data-finding-status-label] {
+    grid-area: metric;
+    width: 100%;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 16px;
+    outline: none;
+  }
+
+  .df-pipeline-stages li + li [data-finding-status-label] {
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .df-pipeline-stages [data-finding-status-label] > :first-child {
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  .df-pipeline-stages [data-finding-status-label] > :last-child {
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .df-pipeline-stages a > [aria-hidden="true"] {
+    grid-area: ribbon;
+    position: relative;
+    inset: auto;
+    align-self: stretch;
+    justify-self: start;
+    width: 36px;
+    height: auto;
+    clip-path: var(--df-pipeline-clip-vertical);
+    transform: none;
+    transition: none;
+  }
+
+  .df-pipeline-stages:dir(rtl) a > [aria-hidden="true"] {
+    transform: scaleX(-1);
+  }
+
+  .df-pipeline-stages a:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: -2px;
+  }
+}
+
+.df-proposed-fixes-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(min(100%, 280px), calc((100% - 24px) / 3), 100%);
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.df-proposed-fix-card {
+  display: flex;
+  min-width: 0;
+  min-height: 132px;
+  flex-direction: column;
+  scroll-snap-align: start;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+@media (width < 48rem) {
+  .df-overview-page {
+    gap: 16px;
+  }
+
+  .df-proposed-fix-card {
+    min-height: auto;
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 639px) {
+  .df-button.df-period-trigger {
+    --button-icon-size: 12px;
+    font-size: 13px;
+  }
+}
+
+/* Chart layouts follow the space available inside the host, including sidebar
+   and embedded panels, rather than the viewport width. */
+.df-overview-findings-charts {
+  container: df-overview-charts / inline-size;
+  min-width: 0;
+}
+
+.df-overview-findings-charts-grid {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.df-overview-findings-trend {
+  min-width: 0;
+  margin-inline: 14px;
+  border-top-width: 1px;
+}
+
+.df-overview-severity-chart {
+  --df-overview-chart-state-height: 38px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.df-overview-severity-header {
+  display: flex;
+  min-height: 42px;
+  align-items: flex-start;
+}
+
+.df-overview-severity-heading {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.df-overview-severity-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.df-overview-severity-total {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.df-overview-severity-subtitle,
+.df-overview-severity-subtitle-compact {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.df-overview-severity-subtitle {
+  display: none;
+}
+
+.df-overview-severity-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.df-overview-severity-content {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.df-overview-severity-strip {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-surface-tertiary);
+}
+
+.df-overview-severity-list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 8px;
+}
+
+.df-overview-severity-item {
+  min-width: 0;
+}
+
+.df-overview-severity-row {
+  display: flex;
+  min-height: 16px;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 16px;
+  text-decoration: none;
+}
+
+.df-overview-severity-row:focus-visible {
+  background-color: var(--color-background-secondary-ghost-hover);
+}
+
+.df-overview-severity-row:focus-visible .df-overview-severity-bar > * {
+  transform: scaleY(1.2);
+}
+
+.df-overview-severity-list:has(.df-overview-severity-row:focus-visible)
+  .df-overview-severity-item:not(:has(:focus-visible)) {
+  opacity: 0.4;
+}
+
+@media (hover: hover) {
+  .df-overview-severity-list:not(
+    :has(.df-overview-severity-row:focus-visible)
+  ) {
+    .df-overview-severity-row:hover {
+      background-color: var(--color-background-secondary-ghost-hover);
+    }
+
+    .df-overview-severity-row:hover .df-overview-severity-bar > * {
+      transform: scaleY(1.2);
+    }
+
+    &:has(.df-overview-severity-row:hover)
+      .df-overview-severity-item:not(:hover) {
+      opacity: 0.4;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .df-overview-severity-item {
+    transition: opacity 120ms;
+  }
+
+  .df-overview-severity-row {
+    transition: background-color 120ms;
+  }
+
+  .df-overview-severity-bar > * {
+    transition: transform 120ms;
+  }
+}
+
+.df-overview-severity-swatch {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.df-overview-severity-bar,
+.df-overview-severity-count {
+  display: none;
+}
+
+.df-overview-findings-activity {
+  --df-overview-chart-state-height: 92px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding-block: 14px;
+}
+
+.df-overview-findings-activity-header {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+}
+
+.df-overview-findings-activity-heading {
+  min-width: 0;
+  color: var(--color-text-emphasis);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.df-overview-findings-activity-body {
+  display: flex;
+  min-height: 113px;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 5px;
+}
+
+.df-overview-activity-plot-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 92px;
+}
+
+.df-overview-findings-activity-legend {
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.df-overview-chart-state {
+  display: flex;
+  min-height: var(--df-overview-chart-state-height);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.df-overview-chart-state > [role="status"] {
+  min-height: 0;
+}
+
+@container df-overview-charts (min-width: 720px) {
+  .df-overview-findings-charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .df-overview-findings-trend {
+    margin-inline: 0;
+    border-top-width: 0;
+    border-inline-start-width: 1px;
+  }
+
+  .df-overview-severity-chart {
+    --df-overview-chart-state-height: 124px;
+    min-height: 218px;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .df-overview-severity-header {
+    min-height: 38px;
+    align-items: flex-start;
+  }
+
+  .df-overview-severity-heading {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .df-overview-severity-title {
+    column-gap: 4px;
+  }
+
+  .df-overview-severity-total {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .df-overview-severity-subtitle {
+    display: block;
+  }
+
+  .df-overview-severity-subtitle-compact {
+    display: none;
+  }
+
+  .df-overview-severity-strip,
+  .df-overview-severity-swatch,
+  .df-overview-severity-count-compact {
+    display: none;
+  }
+
+  .df-overview-severity-list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 20px;
+  }
+
+  .df-overview-severity-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) minmax(60px, max-content);
+    min-height: 28px;
+    column-gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .df-overview-severity-bar {
+    display: block;
+    height: 12px;
+  }
+
+  .df-overview-severity-bar > * {
+    border-radius: 3px 10px 10px 3px;
+  }
+
+  .df-overview-severity-count {
+    display: block;
+  }
+
+  .df-overview-findings-activity {
+    --df-overview-chart-state-height: 148px;
+    min-height: 218px;
+    padding: 16px 16px 10px;
+  }
+
+  .df-overview-findings-activity-body {
+    min-height: 168px;
+    margin-top: 4px;
+  }
+
+  .df-overview-activity-plot-frame {
+    grid-template-rows: 128px;
+    padding-top: 20px;
+  }
+
+  .df-overview-findings-activity-legend {
+    margin-top: 4px;
+  }
+}
+
+/* The content and decorative skeleton share a cell, so ready data can mount
+   immediately while the placeholder eases away. A new load appears at once. */
+.df-overview-loading-transition {
+  display: grid;
+  min-width: 0;
+}
+
+/* Different durations give simultaneous sections a gentle sequence without
+   holding back a section that has already finished loading. */
+.df-overview-loading-transition--pipeline {
+  --df-overview-loading-duration: 220ms;
+}
+
+.df-overview-loading-transition--severity {
+  --df-overview-loading-duration: 250ms;
+}
+
+.df-overview-loading-transition--activity {
+  --df-overview-loading-duration: 280ms;
+}
+
+.df-overview-loading-transition > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.df-overview-loading-skeleton {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.df-overview-loading-transition[data-loading="true"]
+  .df-overview-loading-skeleton {
+  visibility: visible;
+  opacity: 1;
+}
+
+.df-overview-loading-transition[data-loading="true"]
+  .df-overview-loading-content {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .df-overview-loading-skeleton {
+    transition:
+      opacity 240ms ease-out,
+      visibility 0s linear 240ms;
+  }
+
+  .df-overview-loading-content {
+    transition: opacity var(--df-overview-loading-duration, 240ms) ease-out;
+  }
+
+  .df-overview-loading-transition[data-loading="true"] > * {
+    transition: none;
+  }
+
+  .df-overview-reveal {
+    animation: df-overview-reveal 220ms ease-out both;
+  }
+
+  .df-overview-reveal--attention {
+    animation-duration: 260ms;
+  }
+
+  @keyframes df-overview-reveal {
+    from {
+      opacity: 0.5;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,254 @@
+.df-first-scan-journey {
+  --sun-opening-width: 900px;
+  container: first-scan / inline-size;
+  width: min(100%, var(--sun-opening-width));
+  margin-inline: auto;
+  color: var(--color-text);
+}
+.df-first-scan-intro,
+.df-first-scan-receipt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 12px;
+  text-align: center;
+}
+.df-first-scan-intro {
+  padding-top: clamp(48px, 12vh, 112px);
+}
+.df-first-scan-greeting,
+.df-first-scan-receipt-description {
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.df-first-scan-greeting {
+  margin: 0 0 8px;
+}
+.df-first-scan-title {
+  margin: 0;
+  font-size: clamp(28px, 5.6cqi, 40px);
+  font-weight: 550;
+  letter-spacing: -0.043em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.df-first-scan-title:focus {
+  outline: none;
+}
+.df-first-scan-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 816px);
+  margin-top: 28px;
+}
+.df-first-scan-card {
+  display: flex;
+  flex: 1 1 0;
+  max-width: 264px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.df-first-scan-card svg,
+.df-first-scan-card-copy > span {
+  color: var(--color-text-secondary);
+}
+.df-first-scan-card-copy {
+  display: grid;
+  gap: 2px;
+}
+.df-first-scan-card-copy strong {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.df-first-scan-card-copy > span {
+  font-size: 14px;
+  line-height: 20px;
+}
+.df-first-scan-card:is(:hover, :focus-visible) {
+  background: var(--color-surface-secondary);
+  border-color: var(--color-border-strong);
+}
+.df-first-scan-horizon {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: clamp(6px, 1.8vh, 20px);
+  overflow: hidden;
+  transform-origin: center top;
+  pointer-events: none;
+  user-select: none;
+  --horizon-side-mask: linear-gradient(
+    90deg,
+    transparent,
+    black 19%,
+    black 81%,
+    transparent
+  );
+  mask-image: var(--horizon-side-mask);
+}
+.df-first-scan-horizon svg {
+  display: block;
+  flex: none;
+  width: 100%;
+  min-width: 460px;
+  height: auto;
+  max-width: none;
+  /* Zoom toward the sky above the rim, lowering its crest as the arc widens. */
+  transform-origin: 50% 20%;
+}
+.df-first-scan-journey:not([data-stage="choices"]) .df-first-scan-horizon svg {
+  transform: scale(1.34);
+  --sun-surface-edge: color-mix(
+    in srgb,
+    var(--color-surface) 91%,
+    var(--sun-ink)
+  );
+}
+.df-first-scan-journey:not([data-stage="choices"]) {
+  width: min(100%, 1110px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(100dvh - 96px);
+  isolation: isolate;
+}
+.df-first-scan-journey:not([data-stage="choices"]) > * {
+  grid-area: 1 / 1;
+}
+.df-first-scan-journey:not([data-stage="choices"]) .df-first-scan-panel {
+  z-index: 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(300px, 53dvh, 520px);
+  padding-bottom: 20px;
+}
+.df-first-scan-journey:not([data-stage="choices"]) .df-first-scan-horizon {
+  mask-image: var(--horizon-side-mask), linear-gradient(black 85%, transparent);
+  mask-composite: intersect;
+  position: sticky;
+  bottom: max(48px, env(safe-area-inset-bottom));
+  align-self: end;
+  margin-top: 0;
+}
+.df-first-scan-journey[data-stage="receipt"] {
+  grid-template-rows: 1fr auto;
+}
+.df-first-scan-journey[data-stage="receipt"] .df-first-scan-panel {
+  min-height: 0;
+  padding-block: 24px;
+  align-self: center;
+}
+.df-first-scan-journey[data-stage="receipt"] .df-first-scan-horizon {
+  grid-row: 2;
+}
+.df-first-scan-receipt-description {
+  margin: 14px 0 0;
+  max-width: 46ch;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.df-first-scan-receipt-description strong {
+  font-weight: 500;
+  color: var(--color-text);
+}
+.df-first-scan-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.df-first-scan-continue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  border-radius: 12px;
+  background: var(--color-surface-secondary);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+@container first-scan (max-width: 570px) {
+  .df-first-scan-actions {
+    flex-direction: column;
+    max-width: 420px;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .df-first-scan-card {
+    max-width: none;
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 16px;
+  }
+}
+@container first-scan (max-width: 460px) {
+  .df-first-scan-intro {
+    padding-top: clamp(40px, 9vh, 76px);
+  }
+  .df-first-scan-horizon {
+    --horizon-side-mask: linear-gradient(
+      90deg,
+      transparent,
+      black 6%,
+      black 94%,
+      transparent
+    );
+  }
+}
+@media (max-height: 720px) {
+  .df-first-scan-intro {
+    padding-top: clamp(28px, calc(50vh - 270px), 86px);
+  }
+  .df-workbench-shell:has(
+    > .df-first-scan-journey:not([data-stage="choices"])
+  ) {
+    --df-page-inset-bottom: 16px;
+  }
+  .df-first-scan-journey:not([data-stage="choices"]) {
+    min-height: calc(100dvh - 88px);
+  }
+  .df-first-scan-journey:not([data-stage="choices"]) .df-first-scan-horizon {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .df-first-scan-horizon stop {
+    transition: stop-color 540ms cubic-bezier(0.22, 0.7, 0.18, 1);
+  }
+  .df-first-scan-journey[data-stage="setup"] .df-first-scan-panel,
+  .df-first-scan-intro[data-returning] {
+    animation: df-first-scan-arrive 180ms ease-out;
+  }
+  @keyframes df-first-scan-arrive {
+    from {
+      opacity: 0.65;
+      transform: translateY(3px);
+    }
+  }
+  .df-first-scan-receipt {
+    animation: df-first-scan-confirm 220ms ease-out;
+  }
+  @keyframes df-first-scan-confirm {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

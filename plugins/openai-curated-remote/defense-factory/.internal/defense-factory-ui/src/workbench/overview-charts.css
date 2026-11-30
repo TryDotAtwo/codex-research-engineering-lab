@@ -1,0 +1,154 @@
+/* Data marks use the shared palette independently of text contrast. */
+:where(
+    .df-overview-chart,
+    .df-overview-severity-chart,
+    .df-pipeline-stages,
+    .df-findings-sankey
+  ) {
+  --df-chart-blue: light-dark(var(--blue-300), var(--blue-200));
+  --df-chart-green: light-dark(var(--green-500), var(--green-400));
+  --df-chart-red: light-dark(var(--red-500), var(--red-300));
+  --df-chart-orange: light-dark(var(--orange-500), var(--orange-300));
+  --df-chart-yellow: light-dark(var(--yellow-400), var(--yellow-300));
+}
+
+:where(
+    .df-overview-severity-chart,
+    .df-findings-sankey,
+    .df-usage-page
+  ) {
+  --df-chart-neutral: color-mix(
+    in srgb,
+    light-dark(var(--gray-850), var(--gray-1000)) 50%,
+    transparent
+  );
+}
+
+.df-pipeline-stages {
+  --df-pipeline-neutral: light-dark(var(--alpha-12), var(--alpha-16));
+  /* Wide bands need less emphasis than line and node marks in dark mode. */
+  --df-pipeline-blue: light-dark(
+    var(--df-chart-blue),
+    color-mix(in srgb, var(--df-chart-blue) 70%, transparent)
+  );
+  --df-pipeline-green: light-dark(
+    var(--df-chart-green),
+    color-mix(in srgb, var(--df-chart-green) 70%, transparent)
+  );
+}
+
+.df-overview-chart {
+  --df-discovery-color: var(--df-chart-red);
+  --df-fixed-color: var(--df-chart-green);
+}
+
+.df-chart-severity-critical {
+  background: var(--brand-red-500);
+}
+.df-chart-severity-high {
+  background: var(--orange-300);
+}
+.df-chart-severity-medium {
+  background: var(--brand-yellow-400);
+}
+.df-chart-severity-low {
+  background: var(--df-chart-blue);
+}
+.df-chart-severity-informational {
+  background: color-mix(in srgb, var(--gray-850) 65%, transparent);
+}
+.df-chart-severity-unknown {
+  background: var(--df-chart-neutral);
+}
+
+.df-activity-chart-plot {
+  touch-action: pan-y;
+}
+
+.df-activity-chart-plot:focus-visible {
+  outline: 2px solid var(--color-text-info);
+  outline-offset: 4px;
+}
+
+.df-activity-chart-line {
+  overflow: visible;
+}
+
+.df-activity-chart-fixed-area {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--df-fixed-color) 20%, transparent),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .df-activity-chart-marks[data-reveal="true"] {
+    animation: df-activity-reveal 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes df-activity-reveal {
+  from {
+    clip-path: inset(-5px 100% -5px -5px);
+  }
+  to {
+    clip-path: inset(-5px -5px -5px -5px);
+  }
+}
+
+.df-activity-chart-point {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-surface-elevated);
+  border-radius: 50%;
+  background: var(--df-discovery-color);
+  transform: translate(-50%, -50%);
+}
+
+.df-activity-chart-tooltip {
+  width: min(180px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-elevated);
+  box-shadow: var(--tooltip-box-shadow, 0 4px 8px -2px rgb(0 0 0 / 10%));
+  color: var(--color-text-emphasis);
+  pointer-events: auto;
+  transform: translateX(-50%);
+}
+
+.df-activity-chart-tooltip-date {
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.df-activity-chart-tooltip-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.df-activity-chart-tooltip-swatch {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  background: var(--df-discovery-color);
+}
+
+.df-chart-legend-swatch {
+  border-color: var(--df-discovery-color);
+  background: color-mix(in srgb, var(--df-discovery-color) 10%, transparent);
+}
+
+.df-activity-chart-point--fixed,
+.df-activity-chart-tooltip-swatch--fixed {
+  background: var(--df-fixed-color);
+}

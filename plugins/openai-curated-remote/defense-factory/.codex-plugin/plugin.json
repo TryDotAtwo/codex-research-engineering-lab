@@ -1,0 +1,48 @@
+{
+  "name": "defense-factory",
+  "version": "0.1.11",
+  "description": "Cloud security scans, findings, and continuous repository monitoring.",
+  "author": {
+    "name": "OpenAI"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "Daybreak Defense Factory",
+    "Codex Security Cloud",
+    "Security Cloud",
+    "security",
+    "cloud",
+    "vulnerabilities",
+    "repositories"
+  ],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": false,
+  "interface": {
+    "displayName": "Daybreak Defense Factory",
+    "shortDescription": "Find and fix vulnerabilities",
+    "longDescription": "Daybreak Defense Factory brings cloud security scans, findings, and continuous repository monitoring into your workspace.",
+    "developerName": "OpenAI",
+    "category": "Security",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Open Daybreak Defense Factory.",
+      "Show my cloud security findings.",
+      "Set up a cloud security scan."
+    ],
+    "brandColor": "#171717",
+    "composerIcon": "./assets/defense-factory-composer.svg",
+    "logo": "./assets/defense-factory.svg",
+    "logoDark": "./assets/defense-factory-dark.svg",
+    "websiteURL": "https://developers.openai.com/codex/security",
+    "supportURL": "https://help.openai.com/en/articles/20001107-codex-security",
+    "privacyPolicyURL": "https://openai.com/policies/row-privacy-policy/",
+    "termsOfServiceURL": "https://openai.com/policies/row-terms-of-use/"
+  },
+  "publicationPolicy": "INTERNAL_ONLY"
+}

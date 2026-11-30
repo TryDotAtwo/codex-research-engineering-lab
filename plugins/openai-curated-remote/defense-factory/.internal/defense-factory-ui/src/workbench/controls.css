@@ -1,0 +1,705 @@
+/* Keep the workbench density local while the shared controls own interaction. */
+.df-button,
+.df-control,
+.df-input,
+.df-input input,
+.df-search input {
+  font-size: var(--font-text-sm-size);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--font-text-sm-line-height);
+  letter-spacing: var(--font-text-sm-tracking);
+}
+
+.df-control,
+.df-input {
+  border-radius: 8px;
+}
+
+.df-control[data-pill] {
+  border-radius: 999px;
+}
+
+.df-control,
+.df-input {
+  --button-size: 34px;
+  --input-size: 34px;
+  height: 34px;
+  min-height: 34px;
+}
+
+.df-button {
+  --button-gutter: 8px;
+  --button-gap: 4px;
+  --button-icon-size: 16px;
+  --button-icon-offset: 0px;
+}
+
+.df-button-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  padding-inline: var(--button-gutter);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.df-button-link:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.df-button-link[data-workbench-size="compact"] {
+  --button-size: 28px;
+  height: 28px;
+  min-height: 28px;
+}
+
+.df-button-link[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.df-button-link[data-workbench-color="primary"] {
+  background: var(--color-background-primary-solid);
+  color: var(--color-text-primary-solid);
+}
+
+.df-button-link[data-workbench-color="primary"]:hover {
+  background: var(--color-background-primary-solid-hover);
+}
+
+.df-button-link[data-workbench-color="primary"]:active {
+  background: var(--color-background-primary-solid-active);
+}
+
+.df-button-link[data-workbench-color="dangerSolid"] {
+  background: var(--color-background-danger-solid);
+  color: var(--color-text-danger-solid);
+}
+
+.df-button-link[data-workbench-color="dangerSolid"]:hover {
+  background: var(--color-background-danger-solid-hover);
+}
+
+.df-button-link[data-workbench-color="dangerSolid"]:active {
+  background: var(--color-background-danger-solid-active);
+}
+
+.df-button-link[data-workbench-color="outlineSurface"] {
+  color: var(--color-text-primary-outline);
+  box-shadow: inset 0 0 0 1px var(--color-border-primary-outline);
+}
+
+.df-button-link[data-workbench-color="outlineSurface"]:hover {
+  background: var(--color-background-primary-outline-hover);
+}
+
+.df-button-link[data-workbench-color="outlineSurface"]:active {
+  background: var(--color-background-primary-outline-active);
+}
+
+.df-button-link[data-workbench-color="ghostSecondary"] {
+  color: var(--color-text-secondary-ghost);
+}
+
+.df-button-link[data-workbench-color="ghostSecondary"]:hover {
+  background: var(--color-background-secondary-ghost-hover);
+}
+
+.df-button-link[data-workbench-color="ghostSecondary"]:active {
+  background: var(--color-background-secondary-ghost-active);
+}
+
+.df-button[data-uniform] {
+  --button-gutter: 0px;
+}
+
+.df-button[data-workbench-size="toolbar"] {
+  --button-radius: 8px;
+}
+
+.df-button[data-workbench-size="compact"] {
+  --button-radius: 8px;
+}
+
+.df-button[data-workbench-color="outlineSurface"] {
+  background: var(--color-surface);
+}
+
+.df-button[data-workbench-color="primary"]:not([data-disabled]) {
+  color: var(--color-text-primary-solid);
+}
+
+.df-button[data-workbench-color="ghost"] {
+  --button-text-color: var(--color-text-tertiary);
+}
+
+/* DS centers its content wrapper; the repository picker needs its two ends apart. */
+.df-button.justify-between > span:last-child {
+  justify-content: space-between;
+}
+
+.df-input {
+  --input-gutter: 12px;
+  --input-radius: 8px;
+  --input-gap: 8px;
+  --input-font-size: var(--font-text-sm-size);
+}
+
+.df-search {
+  min-width: min(220px, 100%);
+}
+
+.df-toolbar > .df-search {
+  flex: 1 1 0;
+}
+
+.df-toolbar > .df-control {
+  flex: 0 0 auto;
+}
+
+.df-repositories-page {
+  container: repositories / inline-size;
+}
+
+/* Keep repository search on its own row in narrow layouts. */
+@container repositories (width < 512px) {
+  .df-toolbar > .df-search {
+    flex-basis: 100%;
+  }
+}
+
+.df-search-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.df-badge {
+  height: auto;
+}
+
+:where(.df-badge-default) {
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: var(--color-background-secondary-soft);
+  color: var(--color-text-secondary);
+  font-size: var(--font-text-sm-size);
+  line-height: 1;
+}
+
+:where(.df-badge-outline) {
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+:where(
+    .df-badge-success,
+    .df-badge-warning,
+    .df-badge-danger,
+    .df-badge-reserve
+  ) {
+  min-height: 20px;
+  border-radius: 999px;
+  padding-inline: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:where(.df-badge-success) {
+  background: var(--color-background-success-soft-alpha);
+  color: var(--color-text-success-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.df-badge-warning, .df-fix-status-badge[data-color="warning"]) {
+  background: var(--color-background-warning-soft-alpha);
+  /* Small warning labels need a lighter foreground on the dark tint. */
+  color: light-dark(var(--color-text-warning-soft-alpha), var(--orange-300));
+}
+
+:where(.df-badge-danger) {
+  background: var(--color-background-danger-soft-alpha);
+  color: var(--color-text-danger-surface);
+}
+
+:where(.df-badge-reserve) {
+  background: var(--color-background-caution-soft-alpha);
+  color: var(--color-text-caution-surface);
+}
+
+.df-collection-page {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+
+@media (max-width: 767px) {
+  .df-findings-table .df-table-footer > :first-child,
+  .df-fixes-page > .df-table-footer > :first-child {
+    flex-basis: 100%;
+  }
+}
+
+.df-findings-page-size {
+  width: 80px;
+  min-width: 80px;
+}
+
+.df-findings-page-size-label {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.df-toolbar {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.df-scans-import {
+  --button-gutter: var(--control-gutter-md);
+  --button-gap: 6px;
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .df-scans-import {
+    height: var(--control-size-lg);
+    min-height: var(--control-size-lg);
+  }
+}
+
+.df-native-scan-header {
+  display: flex;
+  min-width: 0;
+  min-height: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 8px;
+}
+
+.df-native-scan-header > nav {
+  margin-inline-end: auto;
+}
+
+.df-native-scan-header > .df-mobile-navigation-actions {
+  order: 1;
+}
+
+.df-scan-header-action {
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: end;
+}
+
+.df-scan-header-action > span {
+  display: flex;
+  min-width: 0;
+  justify-content: end;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.df-scan-header-action[inert] {
+  grid-template-columns: minmax(0, 0fr);
+  /* Collapse the gap beside the button along with its width. */
+  margin-inline-start: -8px;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .df-scan-header-action {
+    /* Make room early on entry so the pill can slide in at its natural width. */
+    --df-scan-space-easing: var(--cubic-enter);
+    transition-property:
+      opacity, transform, grid-template-columns, margin-inline-start;
+    transition-duration: var(--transition-duration-basic);
+    transition-timing-function:
+      var(--transition-ease-basic), var(--transition-ease-basic),
+      var(--df-scan-space-easing), var(--df-scan-space-easing);
+  }
+
+  .df-scan-header-action[inert] {
+    --df-scan-space-easing: var(--cubic-exit);
+    transform: translateX(6px);
+  }
+}
+
+@media (max-width: 639px) {
+  /* Inset the DS surface and focus ring inside the full phone hit target. */
+  .df-button.df-period-trigger,
+  .df-scan-footer-actions > .df-button {
+    &::before,
+    &::after {
+      inset-block: 6px;
+    }
+  }
+
+  /* Keep compact scan actions inside full phone touch targets. */
+  .df-workbench-shell .df-button.df-mobile-scan-action {
+    position: relative;
+    isolation: isolate;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    gap: 0;
+    padding: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .df-button.df-mobile-scan-action::before {
+    position: absolute;
+    z-index: -1;
+    inset: 6px;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--color-border-primary-outline);
+    pointer-events: none;
+    content: "";
+  }
+
+  /* Match the full-height repository picker in the embedded app toolbar. */
+  .df-navigation-repository-scope ~ .df-mobile-scan-action::before {
+    inset: 0;
+  }
+
+  /* The native buttons' insets already leave 12px between their outlines. */
+  .df-scans-import.df-mobile-scan-action + .df-scan-header-action {
+    margin-inline-start: -8px;
+  }
+
+  .df-button.df-mobile-scan-action:hover::before {
+    background: var(--color-background-primary-outline-hover);
+  }
+
+  .df-button.df-mobile-scan-action:active::before {
+    background: var(--color-background-primary-outline-active);
+  }
+
+  .df-request-retry,
+  .df-search button,
+  .df-pagination > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .df-toolbar > .df-search {
+    flex-basis: 100%;
+  }
+
+  .df-toolbar-compact > .df-search {
+    flex-basis: 0;
+    min-width: 0;
+  }
+
+  .df-toolbar-compact .df-button.df-toolbar-filter,
+  .df-toolbar-compact .df-button.df-toolbar-icon,
+  .df-mobile-navigation-scope > .df-button.df-toolbar-icon {
+    --button-radius: 999px;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+    gap: 0;
+    padding: 0;
+    border-radius: 999px;
+  }
+
+  :is(.df-findings-page, .df-repositories-page, .df-scans-page)
+    .df-toolbar-compact
+    .df-button:is(.df-toolbar-filter, .df-toolbar-icon) {
+    --button-radius: 8px;
+    border-radius: var(--button-radius);
+  }
+
+  .df-toolbar-compact .df-toolbar-filter-count {
+    position: absolute;
+    z-index: 1;
+    top: -2px;
+    inset-inline-end: -2px;
+    display: inline-flex;
+    height: 16px;
+    min-width: 16px;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 3px;
+    border-radius: 999px;
+    background: var(--color-background-primary-solid);
+    color: var(--color-text-primary-solid);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  /* Keep the localized label in the accessible name of icon-only filters. */
+  .df-toolbar-compact .df-toolbar-filter-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .df-control,
+  .df-input {
+    --button-size: 44px;
+    --input-size: 44px;
+    min-height: 44px;
+    height: 44px;
+  }
+
+  /* iOS zooms focused fields with smaller text, obscuring the surrounding UI. */
+  .df-input input,
+  .df-search input,
+  .df-rubric-editor textarea {
+    font-size: 16px;
+  }
+
+  .df-section-navigation {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .df-section-navigation a {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .df-mobile-navigation-scope {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .df-native-scan-header.df-mobile-navigation-scope {
+    row-gap: 16px;
+  }
+
+  .df-mobile-navigation-scope > .df-button {
+    flex: none;
+  }
+
+  .df-mobile-navigation-scope > nav {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .df-mobile-navigation-scope > nav > ol {
+    flex-wrap: nowrap;
+  }
+
+  /* Truncate a long repository name before the current page beside Import. */
+  .df-mobile-navigation-scope:has(> .df-scans-import) > nav li:last-child {
+    flex-shrink: 0;
+    max-width: 50%;
+  }
+
+  .df-embedded-navigation-actions,
+  .df-mobile-navigation-actions {
+    width: 100%;
+  }
+
+  .df-embedded-navigation-actions:empty,
+  .df-mobile-navigation-actions:empty {
+    display: none;
+  }
+
+  .df-navigation-repository-scope {
+    flex: 1 1 8rem;
+  }
+}
+
+.df-collection-table,
+.df-findings-table {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  /* Clip rounded corners without trapping headers in a new scroll container. */
+  overflow: clip;
+}
+
+.df-collection-table {
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+}
+
+.df-collection-table th {
+  height: 40px;
+  padding: 8px 16px;
+  font-size: var(--font-text-xs-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-text-xs-line-height);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.df-collection-table td {
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.df-table-footer {
+  color: var(--color-text-primary);
+  display: flex;
+  min-height: 56px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: var(--font-text-xs-size);
+  line-height: var(--font-text-xs-line-height);
+}
+
+.df-table-footer > :first-child {
+  color: var(--color-text-secondary);
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+}
+
+.df-status-badge {
+  min-height: 22px;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 13px;
+  line-height: 13px;
+}
+
+.df-billing-warning {
+  --button-text-color: color-mix(
+    in srgb,
+    var(--color-text-warning) 60%,
+    var(--color-text-secondary)
+  );
+  --button-border-color: color-mix(
+    in srgb,
+    var(--color-text-warning) 25%,
+    var(--color-border-secondary-outline)
+  );
+  --button-border-color-hover: var(--button-border-color);
+  --button-text-color-hover: var(--button-text-color);
+}
+
+.df-table-filter-mobile-options {
+  min-height: 0;
+  max-height: min(400px, 50dvh);
+  overflow-y: auto;
+}
+
+.df-table-filter-menu-mobile,
+.df-table-filter-mobile-section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.df-table-filter-menu-mobile {
+  overflow: hidden;
+}
+
+.df-table-filter-menu-mobile > :not(.df-table-filter-mobile-section),
+.df-table-filter-mobile-section > :not(.df-table-filter-mobile-options) {
+  flex-shrink: 0;
+}
+
+.df-table-filter-subtrigger-label {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.df-table-filter-subtrigger > div,
+.df-table-filter-category > div {
+  width: 100%;
+  text-align: left;
+}
+
+/* Keep English labels in reading order while Radix opens submenus to the left. */
+.df-table-filter-menu {
+  direction: ltr;
+}
+
+.df-table-filter-subtrigger > div {
+  direction: ltr;
+}
+
+.df-table-filter-subtrigger > div > svg {
+  order: -1;
+  flex-shrink: 0;
+  transform: rotate(180deg);
+  margin-right: 0;
+}
+
+.df-table-filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-item-gap);
+  padding: var(--menu-item-padding);
+  border-radius: var(--menu-item-radius);
+  color: var(--color-text);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.df-table-filter-checkbox[data-highlighted] {
+  background-color: var(--menu-item-background-color);
+}
+
+/* Suppress the design-system checkmark's starting-style transition until clicked. */
+.df-table-filter-checkbox-initial,
+.df-table-filter-checkbox-initial *,
+.df-table-filter-checkbox-initial *::before,
+.df-table-filter-checkbox-initial *::after {
+  transition: none;
+}
+
+.df-request-error {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-block: 8px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.df-request-error > button {
+  flex-shrink: 0;
+}

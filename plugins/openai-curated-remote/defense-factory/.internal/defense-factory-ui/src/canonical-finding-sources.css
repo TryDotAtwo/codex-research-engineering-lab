@@ -1,0 +1,114 @@
+.df-observations {
+  min-width: 680px;
+}
+
+.df-observations .df-table-header-cell {
+  position: static;
+  padding: 8px 12px;
+  background: var(--color-background-primary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.df-observations td {
+  padding: 12px;
+}
+
+.df-observation-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-background-info-soft);
+  font-size: 16px;
+}
+
+.df-observation-details {
+  background: var(--color-background-secondary);
+}
+
+.df-finding-observations {
+  min-width: 0;
+  padding-block-end: 20px;
+}
+
+.df-finding-observations > * + * {
+  margin-block-start: 8px;
+}
+
+.df-finding-observations > button + button {
+  margin-inline-start: 4px;
+}
+
+.df-observation-preview {
+  container: observation-table / inline-size;
+}
+
+.df-observation-locations {
+  overflow-wrap: anywhere;
+}
+
+.df-observation-location-count {
+  min-width: 24px;
+  min-height: 24px;
+  padding-inline: 4px;
+  color: var(--color-text-secondary);
+  background: var(--color-background-secondary-soft);
+}
+
+@container observation-table (max-width: 680px) {
+  .df-observations {
+    min-width: 0;
+  }
+
+  .df-observations .df-table-header-cell,
+  .df-observations td {
+    padding: 8px;
+  }
+
+  .df-observations th:nth-child(1) {
+    width: 27%;
+  }
+
+  .df-observations th:nth-child(2) {
+    width: max(84px, 20%);
+  }
+
+  .df-observations th:nth-child(3) {
+    width: 21%;
+  }
+
+  .df-observations .df-observation-avatar {
+    display: none;
+  }
+
+  .df-observations td:last-child p {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+@container observation-table (max-width: 340px) {
+  .df-observations table {
+    table-layout: auto;
+  }
+
+  .df-observations th.df-table-header-cell {
+    width: auto;
+  }
+}
+
+@container observation-table (max-width: 400px) {
+  .df-observations .df-table-header-cell,
+  .df-observations td {
+    padding-inline: 6px;
+  }
+
+  .df-observations .df-table-row td {
+    font-size: 13px;
+  }
+}

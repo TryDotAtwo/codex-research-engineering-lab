@@ -1,0 +1,98 @@
+/* Repository findings follow the Unified Security exploration's report/sidebar
+ * proportions. Keep this scoped so commit findings retain their own layout. */
+.df-repository-finding-grid {
+  grid-template-areas: "heading aside" "main aside";
+  grid-template-columns: minmax(0, 1fr) 208px;
+  grid-template-rows: auto 1fr;
+  column-gap: 40px;
+  row-gap: 32px;
+}
+
+.df-repository-finding-heading {
+  grid-area: heading;
+  min-width: 0;
+}
+
+.df-repository-finding-heading h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.48px;
+  overflow-wrap: anywhere;
+}
+
+.df-repository-finding-heading p {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.df-repository-finding-grid > .df-finding-detail-main {
+  grid-area: main;
+  width: 100%;
+  margin-inline: 0;
+  gap: 32px;
+}
+
+.df-repository-finding-grid > .df-finding-detail-aside {
+  grid-area: aside;
+}
+
+.df-repository-finding .df-finding-metadata {
+  gap: 24px;
+}
+
+.df-repository-finding .df-finding-metadata-row {
+  gap: 8px;
+}
+
+.df-repository-finding .df-finding-metadata-row dt {
+  font-weight: 400;
+}
+
+.df-repository-finding-evidence {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.df-repository-finding-evidence:empty {
+  display: none;
+}
+
+.df-repository-finding .df-finding-detail-actions .df-button {
+  border-radius: 999px;
+}
+
+@media (max-width: 800px) {
+  .df-repository-finding-grid {
+    grid-template-areas: "heading" "aside" "main";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 24px;
+  }
+
+  .df-repository-finding .df-finding-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .df-repository-finding-heading h1 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .df-repository-finding-evidence {
+    padding: 16px;
+  }
+}

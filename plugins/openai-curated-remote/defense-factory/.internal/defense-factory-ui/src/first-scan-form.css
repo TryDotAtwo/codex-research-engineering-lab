@@ -1,0 +1,249 @@
+.df-first-use-setup {
+  container-type: inline-size;
+  width: 100%;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.df-first-use-heading {
+  padding: clamp(24px, 5vh, 48px) 12px 0;
+  text-align: center;
+}
+
+.df-first-use-heading p {
+  max-width: 46ch;
+  margin: 0 auto;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.df-first-use-heading h1 {
+  margin: 8px 0;
+  color: var(--color-text);
+  font-size: clamp(28px, 5.6cqi, 40px);
+  font-weight: 550;
+  line-height: 1.12;
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+}
+
+.df-first-use-heading h1:focus {
+  outline: none;
+}
+
+.df-first-use-provider,
+.df-first-use-form {
+  box-sizing: border-box;
+  width: min(100%, 520px);
+  min-width: 0;
+  margin: 20px auto 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.df-first-use-provider {
+  padding: 20px;
+}
+.df-first-use-provider h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 550;
+}
+.df-first-use-provider h2 svg {
+  inline-size: 20px !important;
+  block-size: 20px !important;
+}
+.df-first-use-provider > p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.df-first-use-provider > [role="alert"] {
+  margin-top: 12px;
+}
+.df-first-use-provider-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.df-first-use-form .df-scan-body {
+  gap: 24px;
+  padding: 24px;
+}
+.df-first-use-form [data-scan-repository] {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.df-first-use-form .df-scan-repository-field > :first-child,
+.df-first-use-form .df-scan-field-label {
+  font-weight: 500;
+}
+.df-first-use-form .df-search .df-input {
+  --input-radius: 999px;
+  min-height: 36px;
+  border-radius: 999px;
+}
+.df-first-use-form .df-search {
+  max-width: none;
+  width: 100%;
+}
+.df-first-use-form .df-first-scan-repositories,
+.df-first-use-empty-repositories {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+}
+.df-first-use-form .df-first-scan-repositories {
+  max-height: clamp(150px, 30vh, 224px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.df-first-use-form .df-first-scan-repositories label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.df-first-use-form .df-first-scan-repositories label + label {
+  border-top: 1px solid var(--color-border-subtle);
+}
+.df-first-use-form
+  .df-first-scan-repositories
+  label:is(:hover, :has(:checked)) {
+  background: var(--color-surface-secondary);
+}
+.df-first-use-form .df-first-scan-repositories input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  cursor: inherit;
+}
+.df-first-use-form .df-first-scan-repositories input:checked {
+  border: 6px solid var(--color-text);
+}
+.df-first-use-form .df-first-scan-repositories label:has(:focus-visible) {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+.df-first-use-empty-repositories {
+  padding: 16px 12px;
+  color: var(--color-text-secondary);
+}
+.df-first-use-retained-repository {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+}
+.df-first-use-retained-repository strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.df-first-use-form .df-scan-field {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+.df-first-use-form .df-scan-scope {
+  width: 100%;
+}
+.df-first-use-fixed-scope {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.df-first-use-fixed-scope::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 6px solid var(--color-text);
+  border-radius: 50%;
+}
+.df-first-use-form .df-scan-scope [role="radiogroup"] {
+  gap: 8px;
+  --radio-group-item-gap: 10px;
+  --radio-group-indicator-size: 20px;
+  --radio-group-indicator-hole-size: 8px;
+}
+.df-first-use-form .df-scan-path-entry {
+  margin-inline-start: 30px;
+}
+.df-first-use-environment-summary,
+.df-first-use-form .df-scan-environment-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 17px;
+  text-align: start;
+  cursor: pointer;
+}
+.df-first-use-environment-editor {
+  margin: 8px 0 0 12px;
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid var(--color-border-subtle);
+}
+.df-first-use-form .df-scan-footer {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 64px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--color-border);
+}
+.df-first-use-form .df-scan-footer > .df-button {
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  line-height: 18px;
+}
+.df-first-use-form .df-scan-footer-model .df-scan-model-trigger {
+  max-width: 100%;
+  padding-inline: 4px;
+  font-size: 14px;
+}
+@container (max-width: 445px) {
+  .df-first-use-form .df-scan-body {
+    padding-inline: 16px;
+  }
+  .df-first-use-form .df-scan-footer {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .df-first-use-form .df-scan-footer > .df-button {
+    padding-inline: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .df-first-use-form .df-first-scan-repositories input {
+    appearance: auto;
+  }
+}

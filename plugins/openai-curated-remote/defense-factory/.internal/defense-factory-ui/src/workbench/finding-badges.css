@@ -1,0 +1,21 @@
+.df-finding-badge {
+  min-height: 22px;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: -0.16px;
+  white-space: nowrap;
+}
+
+.df-finding-badge-compact {
+  min-height: 20px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: var(--badge-tracking);
+}

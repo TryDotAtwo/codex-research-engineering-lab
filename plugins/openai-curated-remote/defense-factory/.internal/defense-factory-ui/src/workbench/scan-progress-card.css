@@ -1,0 +1,264 @@
+.df-scan-progress-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.df-scan-progress-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.df-scan-progress-card-heading h1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  color: var(--color-text-emphasis);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.45px;
+  overflow-wrap: anywhere;
+}
+
+.df-scan-progress-card-heading .df-status-badge {
+  min-height: 24px;
+  border-radius: 9999px;
+}
+
+.df-scan-progress-card-status {
+  display: grid;
+  justify-items: end;
+}
+
+/* Reserve the active label's intrinsic width without widening the Queued pill
+   or exposing a second status to assistive technology. Match the workbench
+   badge size overrides in controls.css as well as its design-system tokens. */
+.df-scan-progress-card-status::before {
+  content: attr(data-active-label);
+  visibility: hidden;
+  padding-inline: 6px;
+  font-size: 13px;
+  font-weight: var(--badge-font-weight-sm);
+  letter-spacing: var(--badge-tracking-sm);
+  white-space: nowrap;
+}
+
+.df-scan-progress-card-status::before,
+.df-scan-progress-card-status > div {
+  grid-area: 1 / 1;
+}
+
+.df-scan-progress-card-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.df-scan-progress-card-metadata > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.df-scan-progress-card-metadata dd {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-emphasis);
+}
+
+/* Size the queued placeholder to the hidden timestamp so starting the scan
+   preserves the layout without leaving extra space before Commit. */
+.df-scan-progress-started dd {
+  display: grid;
+  max-inline-size: 100%;
+}
+
+.df-scan-progress-started dd > span {
+  grid-area: 1 / 1;
+}
+
+/* Reserve space for the live duration while the scan is queued. */
+.df-scan-progress-duration dd {
+  inline-size: 15ch;
+  max-inline-size: 100%;
+}
+
+.df-scan-progress-card-metadata time {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.df-scan-progress-card-metadata .df-scan-commit {
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.df-scan-execution-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.df-scan-execution-source-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-surface-secondary);
+  font-size: 16px;
+}
+
+.df-scan-progress-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.df-scan-progress-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.df-scan-progress-step::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -50%;
+  top: 9px;
+  width: 100%;
+  border-top: 1px solid var(--color-border);
+}
+
+.df-scan-progress-step:first-child::before {
+  display: none;
+}
+
+.df-scan-progress-step[data-state="complete"]
+  + .df-scan-progress-step:is(
+    [data-state="active"],
+    [data-state="complete"]
+  )::before {
+  border-color: var(--color-text-success);
+}
+
+.df-scan-progress-marker {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--color-surface);
+  color: var(--color-text-info);
+  font-size: 18px;
+}
+
+.df-scan-progress-step[data-state="complete"] .df-scan-progress-marker {
+  color: var(--color-text-success);
+}
+
+.df-scan-progress-marker-pending {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.df-scan-progress-step[data-state="unreported"]
+  .df-scan-progress-marker-pending {
+  border-style: dashed;
+}
+
+.df-scan-progress-step-copy {
+  max-width: 260px;
+  padding-inline: 4px;
+}
+
+.df-scan-progress-step[data-state="active"],
+.df-scan-progress-step[data-state="complete"] {
+  color: var(--color-text-emphasis);
+}
+
+.df-scan-progress-step-copy p {
+  min-height: 32px;
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.df-scan-progress-step[data-state="active"] .df-scan-progress-step-copy > span {
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .df-scan-progress-card-status {
+    justify-items: start;
+  }
+
+  .df-scan-progress-steps {
+    --df-scan-progress-row-gap: 20px;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--df-scan-progress-row-gap);
+  }
+
+  .df-scan-progress-step {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .df-scan-progress-step::before {
+    display: none;
+  }
+
+  .df-scan-progress-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 9px;
+    top: 10px;
+    bottom: calc(-1 * var(--df-scan-progress-row-gap) - 10px);
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .df-scan-progress-step[data-state="complete"]::after {
+    border-color: var(--color-text-success);
+  }
+
+  .df-scan-progress-marker {
+    flex-shrink: 0;
+  }
+}

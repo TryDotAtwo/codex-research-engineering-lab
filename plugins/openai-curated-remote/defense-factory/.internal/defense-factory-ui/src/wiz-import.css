@@ -1,0 +1,143 @@
+.df-wiz-import,
+.df-wiz-preview,
+.df-scanner-field,
+.df-wiz-picker-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+.df-wiz-import {
+  gap: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.df-wiz-preview {
+  align-items: flex-start;
+  gap: 12px;
+}
+.df-wiz-connection,
+.df-wiz-method > div,
+.df-wiz-management > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.df-wiz-connection {
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+}
+.df-wiz-method legend,
+.df-scanner-field {
+  font-weight: 500;
+}
+.df-wiz-method legend {
+  margin-bottom: 6px;
+}
+.df-wiz-method label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-primary-outline);
+  border-radius: 8px;
+}
+.df-wiz-method label:has(input:checked) {
+  border-color: currentColor;
+}
+.df-wiz-method input {
+  appearance: auto;
+  accent-color: currentColor;
+}
+.df-scanner-field {
+  gap: 5px;
+}
+.df-scanner-field input,
+.df-scanner-field select,
+.df-wiz-picker > summary {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border-primary-outline);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  font: inherit;
+  font-weight: 400;
+}
+.df-scanner-field input[type="url"] {
+  text-overflow: ellipsis;
+}
+.df-scanner-field select {
+  appearance: auto;
+}
+.df-wiz-import :is(input, select, summary, button):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+.df-wiz-import summary {
+  cursor: pointer;
+  display: list-item;
+}
+.df-wiz-picker {
+  width: 100%;
+  min-width: 0;
+}
+.df-wiz-picker-content {
+  padding: 10px;
+  gap: 8px;
+  border: 1px solid var(--color-border-primary-outline);
+  border-radius: 8px;
+  margin-top: 4px;
+}
+.df-wiz-picker-content ul {
+  list-style: none;
+  max-height: 11rem;
+  overflow-y: auto;
+}
+.df-wiz-picker-content li button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 6px 8px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.df-wiz-picker-content
+  li
+  button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: var(--color-background-primary-outline-hover);
+}
+.df-wiz-management summary,
+.df-wiz-filters summary {
+  width: fit-content;
+  padding-block: 3px;
+}
+.df-wiz-management[open] {
+  flex-basis: 100%;
+}
+.df-wiz-management > div {
+  margin-top: 4px;
+}
+.df-wiz-filters {
+  width: 100%;
+}
+.df-wiz-filters[open] .df-wiz-filter-summary {
+  display: none;
+}
+.df-wiz-filter-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 12px;
+  padding-top: 8px;
+}
+.df-wiz-read-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}

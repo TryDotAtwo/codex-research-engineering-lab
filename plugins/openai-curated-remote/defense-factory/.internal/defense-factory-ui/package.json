@@ -1,0 +1,22 @@
+{
+  "name": "@oai/defense-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./contract": "./src/contract.ts",
+    "./native-imports": "./src/native-imports.ts"
+  },
+  "peerDependencies": {
+    "@oai/first-party-plugin-bridge": "*",
+    "zod": "^4.1.0"
+  },
+  "scripts": {
+    "build": "bazel build //api/sheep/packs/defense_factory/defense-factory-ui:cloud_html",
+    "test": "bazel test //api/sheep/packs/defense_factory/defense-factory-ui:resource_test"
+  },
+  "devDependencies": {
+    "@oai/first-party-plugin-bridge": "workspace:*",
+    "zod": "catalog:zod-4-4"
+  }
+}

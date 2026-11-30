@@ -1,0 +1,82 @@
+.df-first-use-review-body {
+  padding: 20px 24px;
+}
+.df-first-use-review-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 8px;
+}
+.df-first-use-review-title > span {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.df-first-use-review-label {
+  display: block;
+  font-weight: 550;
+}
+.df-first-use-review-body .df-search-input {
+  width: 100%;
+}
+.df-first-use-review-body [role="searchbox"] {
+  border-radius: 999px;
+}
+.df-first-use-review-list {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+}
+.df-first-use-review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding-inline: 12px;
+}
+.df-first-use-review-row > div:first-child {
+  flex: 1;
+  align-items: center;
+}
+.df-first-use-review-row label {
+  flex: 1;
+}
+.df-first-use-review-row + .df-first-use-review-row {
+  border-top: 1px solid var(--color-border-subtle);
+}
+.df-first-use-review-row:hover {
+  background: var(--color-surface-secondary);
+}
+.df-first-use-review-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.df-first-use-review-option > svg {
+  inline-size: 16px !important;
+  block-size: 16px !important;
+}
+.df-first-use-review-option strong,
+.df-first-use-review-option small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.df-first-use-review-option strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.df-first-use-review-option small {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.df-first-use-review-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 12px 20px;
+}

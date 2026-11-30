@@ -1,0 +1,89 @@
+@import "@oai/ds/styles";
+@import "./theme.css";
+@import "./wiz-import.css";
+@import "./workbench/figma-shell.css";
+@import "./workbench/controls.css";
+@import "./workbench/overview-charts.css";
+@import "./workbench/repositories.css";
+@import "./workbench/scans.css";
+
+@source "./**/*.{ts,tsx}";
+
+/* Prose links must wrap with their text, including formatted link labels. */
+.df-report a {
+  display: inline;
+}
+
+/* Flex task items turn inline Markdown into separate boxes and put nested
+   lists beside the text. Keep the checkbox and prose in normal document flow. */
+.df-report .contains-task-list > li {
+  display: list-item;
+}
+
+/* Keep scanner source controls mounted so editing a review preserves its pages and choices. */
+[data-scanner-import]:has([data-scanner-review]) [data-scanner-selection] {
+  display: none;
+}
+
+/* Modals portal to body, outside the workbench's safe-area padding. */
+.df-modal-portal {
+  inset: var(--df-safe-area-inset-top, 0px) var(--df-safe-area-inset-right, 0px)
+    var(--df-safe-area-inset-bottom, 0px) var(--df-safe-area-inset-left, 0px);
+}
+
+@media (min-width: 768px) {
+  /* Centered dialogs also need a safe viewport height when their body scrolls. */
+  .df-modal-portal:not(.df-scan-portal) [role="dialog"] {
+    max-height: min(
+      calc(95vh - 40px),
+      calc(
+        100dvh - var(--df-safe-area-inset-top, 0px) -
+          var(--df-safe-area-inset-bottom, 0px) - 2 *
+          var(--modal-container-inner-padding)
+      )
+    );
+  }
+}
+
+/* Red / orange / yellow distinguish severity without changing shared badges. */
+.df-finding-severity-medium {
+  background: var(--color-background-caution-soft-alpha);
+  color: var(--color-text-caution-surface);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Existing workbench utilities resolve to the shared semantic palette. */
+@theme inline {
+  --color-token-text-primary: var(--color-text-emphasis);
+  --color-token-text-secondary: var(--color-text-secondary);
+  --color-token-text-tertiary: var(--color-text-tertiary);
+  --color-token-text-accent: var(--color-text-info);
+  --color-token-icon-secondary: var(--color-text-secondary);
+  --color-token-border-light: var(--color-border);
+  --color-token-border-medium: var(--color-border-strong);
+  --color-token-border-default: var(--color-border);
+  --color-token-border-heavy: var(--color-border-strong);
+  --color-token-bg-primary: var(--color-surface);
+  --color-token-bg-secondary: var(--color-surface-secondary);
+  --color-token-bg-secondary-surface: var(--color-surface-secondary);
+  --color-token-bg-tertiary: var(--color-surface-tertiary);
+  --color-token-main-surface-primary: var(--color-surface);
+  --color-token-interactive-bg-tertiary-hover: var(
+    --color-background-secondary-ghost-hover
+  );
+}
+
+@utility icon-sm {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}

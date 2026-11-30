@@ -1,0 +1,40 @@
+{
+  "name": "mephi-hpc-work-rules",
+  "version": "0.1.2",
+  "description": "Operational safety rules for using NRNU MEPhI HPC from Codex.",
+  "author": {
+    "name": "Ivan Litvak"
+  },
+  "homepage": "https://it.mephi.ru/hpc/faq",
+  "license": "MIT",
+  "keywords": [
+    "mephi",
+    "hpc",
+    "slurm",
+    "ssh",
+    "operational-rules"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "MEPhI HPC Work Rules",
+    "shortDescription": "Keep Codex SSH and SLURM work on MEPhI HPC compliant.",
+    "longDescription": "A local operational-rules plugin for MEPhI HPC access. It enforces SSH key secrecy, SLURM-only compute execution, per-job work directories, partition discipline, and resource-selection rules for the vokirova account.",
+    "developerName": "Ivan Litvak",
+    "category": "Productivity",
+    "capabilities": [
+      "SSH operational safeguards",
+      "SLURM job submission discipline",
+      "MEPhI HPC partition and storage rules"
+    ],
+    "websiteURL": "https://it.mephi.ru/hpc/faq",
+    "privacyPolicyURL": "https://openai.com/policies/privacy-policy/",
+    "termsOfServiceURL": "https://it.mephi.ru/hpc/usage",
+    "defaultPrompt": [
+      "Apply the MEPhI HPC work rules before helping with cluster commands.",
+      "Prepare a safe SLURM sbatch workflow for a MEPhI HPC job.",
+      "Check whether this MEPhI HPC command violates the operational rules."
+    ],
+    "brandColor": "#0F766E",
+    "screenshots": []
+  }
+}

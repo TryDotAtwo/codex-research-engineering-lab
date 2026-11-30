@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "daybreak-local": {
+      "command": "./scripts/launch_codex_security_mcp",
+      "cwd": ".",
+      "enabled": false,
+      "enabled_tools": [],
+      "env_vars": [
+        "CODEX_BROWSER_USE_NODE_PATH",
+        "CODEX_CLI_PATH",
+        "CODEX_ELECTRON_RESOURCES_PATH",
+        "CODEX_HOME",
+        "CODEX_MCP_NODE_PATH",
+        "CODEX_SECURITY_STATE_DIR",
+        "LOCALAPPDATA",
+        "PYTHON",
+        "XDG_CACHE_HOME",
+        "CODEX_SQLITE_HOME"
+      ],
+      "startup_timeout_sec": 120,
+      "tool_timeout_sec": 349200
+    }
+  }
+}

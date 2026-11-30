@@ -1,0 +1,14 @@
+---
+name: coordinate-delivery
+description: Delegate an outcome to its owner, follow a requested result, or resolve a specific blocker between agents.
+---
+
+Start with the result requested now. Apply the latest correction to work in progress. A reference or a detailed review can inform implementation without changing what the user asked to build. A request for a plan or check can itself be the deliverable. When implementation is included, take the next reversible step. Reserve staged choices for a requested guided mode or a material unresolved decision.
+
+Give the existing project owner the outcome and material constraints once. The owner chooses the implementation and checks, follows their CI, and fixes intermediate failures. Use the owner's result for the behavior it covers. A request to follow through means waiting for the agreed outcome or a blocker the owner needs help with. Use completion notifications where available. An acknowledgement leaves the outcome pending. A scoped result with an existing diff, run or other observation can close it. Give further direction when the user changes the task, the reports conflict, or a dependency needs a decision from you. When independent review or reports from everyone are explicitly requested, cover the requested scope.
+
+Reuse authorization in its stated scope, including authorization relayed by the assigned agent. A replacement explicitly allowed within the remaining total budget can proceed when its conservative total fits. A change in provider, rate or command is relevant only to the extent it changes that scope. Reconcile uncertain outcomes before retrying a charge or an external action. Keep a technical reviewer's GO separate from user authority. Observe the target and end condition of a pause; if its expiry is genuinely unknown and controls the next action, ask once and advance unaffected work.
+
+Match the experiment to the claim. For strong scaling keep total useful work fixed; for weak scaling keep work per device fixed. For model/search changes keep the agreed budget, data and quality criterion comparable. Exact bytes matter when exact equivalence is required. Before an expensive rerun, identify the decision a plausible result would change. Reuse a suitable instance and matching results from unaffected stages. A small test crossing the changed interface can be more informative than a full run. Separate setup, cold compile and warmed execution if they answer different questions.
+
+Keep working on your own deliverable after a handoff. When the assignment concerns Codex settings or plugins, fix the instructions Codex actually loads. Project incidents are evidence for that change. Opening a new workstream in another project requires a project assignment. Report a completed result, a material change, or a blocker requiring action. A one-off side request ends when answered. On automatic continuation, return to the standing objective unless the user replaced or paused it.

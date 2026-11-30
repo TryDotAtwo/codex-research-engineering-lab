@@ -1,0 +1,344 @@
+.df-usage-page,
+.df-usage-chart-tooltip {
+  --usage-repository: light-dark(#2185ed, #6aafff);
+  --usage-commit: light-dark(#0059a5, #347fce);
+  --usage-free: light-dark(#2c917b, #6bc9b5);
+  --usage-billable: light-dark(#4675ce, #8caff2);
+  --usage-exempt: light-dark(#ad8039, #d7b26c);
+  --usage-text-secondary: var(--color-text-secondary);
+  --usage-grid: color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+.df-usage-page {
+  --usage-plot-height: 280px;
+  container-name: usage-page;
+  container-type: inline-size;
+  gap: 24px;
+}
+.df-usage-actions,
+.df-usage-filter,
+.df-usage-chart-heading {
+  display: flex;
+  align-items: center;
+}
+.df-usage-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+@media (max-width: 639px) {
+  .df-usage-actions {
+    justify-content: flex-start;
+  }
+}
+.df-usage-filter {
+  min-width: 0;
+  max-width: 100%;
+  gap: 8px;
+}
+.df-usage-filter > span {
+  color: var(--usage-text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.df-usage-chart-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.df-usage-page :is(select, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
+}
+.df-usage-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+.df-usage-metrics[data-columns="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.df-usage-metrics section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+.df-usage-metrics section + section {
+  border-inline-start: 1px solid var(--color-border);
+}
+.df-usage-metrics h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  line-height: 18px;
+  font-size: 13px;
+  color: var(--usage-text-secondary);
+  font-weight: 400;
+  letter-spacing: -0.08px;
+}
+.df-usage-metrics strong {
+  display: block;
+  font-size: 30px;
+  line-height: 34px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+.df-usage-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-secondary);
+  border-radius: 12px;
+  padding: 16px;
+}
+.df-usage-notice-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--usage-text-secondary);
+}
+.df-usage-notice h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.df-usage-notice p {
+  margin-top: 4px;
+  color: var(--usage-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+.df-usage-chart {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.df-usage-chart h2,
+.df-usage-table-section h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.df-usage-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  justify-content: center;
+  color: var(--usage-text-secondary);
+}
+.df-usage-legend span,
+.df-usage-chart-tooltip dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.df-usage-legend i,
+.df-usage-chart-tooltip dt i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="repository"],
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="repo-0"] {
+  background: var(--usage-repository);
+}
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="commit"],
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="repo-1"] {
+  background: var(--usage-commit);
+}
+:is(.df-usage-page, .df-usage-chart-tooltip)
+  [data-color="allowance_applied_usd"],
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="repo-2"] {
+  background: var(--usage-free);
+}
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="billable_usd"] {
+  background: var(--usage-billable);
+}
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="exempt_usd"] {
+  background: var(--usage-exempt);
+}
+.df-usage-plot {
+  display: flex;
+  gap: 12px;
+}
+.df-usage-axis {
+  position: relative;
+  height: var(--usage-plot-height);
+  font-size: 11px;
+  color: var(--usage-text-secondary);
+  min-width: 48px;
+  flex-shrink: 0;
+}
+.df-usage-axis span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+.df-usage-chart-scroll {
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+}
+.df-usage-bars {
+  position: relative;
+  display: flex;
+}
+.df-usage-bars::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--usage-plot-height);
+  border-bottom: 1px solid var(--color-border);
+  background-image: linear-gradient(var(--usage-grid) 1px, transparent 1px);
+  background-size: 100% calc(var(--usage-plot-height) / 2);
+  pointer-events: none;
+}
+.df-usage-day {
+  container-name: usage-day;
+  container-type: inline-size;
+  flex: 1;
+  min-width: 0;
+}
+.df-usage-day button {
+  display: flex;
+  flex-direction: column-reverse;
+  height: var(--usage-plot-height);
+  width: 100%;
+  position: relative;
+  cursor: pointer;
+}
+.df-usage-day button[data-selected="true"] {
+  background-color: color-mix(in srgb, var(--usage-repository) 6%, transparent);
+}
+.df-usage-day button > span {
+  display: block;
+  flex-shrink: 0;
+  width: min(100%, 48px);
+  align-self: center;
+}
+.df-usage-day .df-usage-pending-mark {
+  position: absolute;
+  bottom: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--df-chart-neutral) 0 2px,
+    var(--color-surface) 2px 4px
+  );
+}
+.df-usage-date {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--usage-text-secondary);
+}
+@container usage-day (max-width: 40px) {
+  .df-usage-day:first-child .df-usage-date {
+    text-align: start;
+    justify-content: flex-start;
+  }
+  .df-usage-day:last-child .df-usage-date {
+    text-align: end;
+    justify-content: flex-end;
+  }
+}
+.df-usage-table-scroll {
+  overflow-x: auto;
+}
+@container usage-page (max-width: 840px) {
+  .df-usage-metrics,
+  .df-usage-metrics[data-columns="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .df-usage-metrics section + section {
+    border-inline-start: 0;
+  }
+  .df-usage-metrics section:nth-child(even) {
+    border-inline-start: 1px solid var(--color-border);
+  }
+  .df-usage-metrics section:nth-child(n + 3) {
+    border-top: 1px solid var(--color-border);
+  }
+  .df-usage-metrics[data-columns="3"] section:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@container usage-page (max-width: 440px) {
+  .df-usage-metrics,
+  .df-usage-metrics[data-columns="4"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .df-usage-metrics section:nth-child(even) {
+    border-inline-start: 0;
+  }
+  .df-usage-metrics section + section {
+    border-top: 1px solid var(--color-border);
+  }
+  .df-usage-metrics[data-columns="3"] section:last-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 640px) {
+  .df-usage-page {
+    --usage-plot-height: 220px;
+  }
+}
+
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="repo-3"] {
+  background: light-dark(#b47a24, #d7b26c);
+}
+:is(.df-usage-page, .df-usage-chart-tooltip) [data-color="repo-4"] {
+  background: light-dark(#d35c92, #e99cbd);
+}
+.df-usage-page [data-color="other"] {
+  background: var(--df-chart-neutral);
+}
+/* The tooltip supplies a foreground for its own surface. */
+.df-usage-chart-tooltip [data-color="other"] {
+  background: var(--color-text-tertiary);
+}
+
+.df-usage-column-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+[data-radix-popper-content-wrapper]:has(> .df-usage-chart-tooltip) {
+  pointer-events: none;
+}
+.df-usage-chart-tooltip {
+  min-width: 220px;
+  font-size: 12px;
+}
+.df-usage-tooltip-total,
+.df-usage-chart-tooltip dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+.df-usage-chart-tooltip dl {
+  margin-top: 8px;
+}
+.df-usage-chart-tooltip dt {
+  overflow-wrap: anywhere;
+}
+.df-usage-chart-tooltip dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

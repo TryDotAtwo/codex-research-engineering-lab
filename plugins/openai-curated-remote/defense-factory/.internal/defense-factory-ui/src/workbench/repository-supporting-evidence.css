@@ -1,0 +1,155 @@
+.df-file-evidence-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.df-file-evidence-list > .df-file-evidence {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.df-file-evidence,
+.df-evidence-window {
+  min-width: 0;
+}
+
+.df-evidence-file-header h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.df-evidence-file-header h3 > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.df-evidence-file-header svg {
+  flex: none;
+}
+
+.df-evidence-file-header code {
+  font-weight: var(--font-text-sm-weight);
+}
+
+.df-evidence-window + .df-evidence-window {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.df-evidence-window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 12px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-text-xs-size);
+}
+
+.df-evidence-source-scroll {
+  overflow: auto;
+  background: var(--codeblock-background-color);
+}
+
+.df-evidence-source-grid {
+  --df-evidence-row-height: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 100%;
+  width: max-content;
+  padding-block: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: var(--df-evidence-row-height);
+}
+
+.df-evidence-line-markers,
+.df-evidence-source-grid pre.df-evidence-source-code {
+  grid-area: 1 / 1;
+}
+
+.df-evidence-source-grid pre.df-evidence-source-code {
+  /* Keep the shared syntax colors readable over the warning-tinted lines. */
+  --df-code-ink: var(--color-text) 25%;
+  --syntax1: color-mix(in srgb, var(--codeblock-syntax-1), var(--df-code-ink));
+  --syntax2: color-mix(in srgb, var(--codeblock-syntax-2), var(--df-code-ink));
+  --syntax3: color-mix(in srgb, var(--codeblock-syntax-3), var(--df-code-ink));
+  --syntax4: color-mix(in srgb, var(--codeblock-syntax-4), var(--df-code-ink));
+  --syntax5: color-mix(in srgb, var(--codeblock-syntax-5), var(--df-code-ink));
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 12px 0 calc(var(--df-evidence-gutter) + 12px);
+  overflow: visible;
+  background: transparent;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.df-evidence-source-code
+  .token:is(.comment, .prolog, .doctype, .cdata, .punctuation, .operator) {
+  color: var(--color-text-secondary);
+}
+
+.df-evidence-line-markers > div {
+  height: var(--df-evidence-row-height);
+  color: var(--color-text-tertiary);
+}
+
+.df-evidence-line-markers span {
+  display: inline-block;
+  width: var(--df-evidence-gutter);
+  text-align: end;
+}
+
+.df-evidence-line-markers [data-cited] {
+  background: var(--color-background-warning-soft-alpha);
+  box-shadow: inset 2px 0 var(--color-text-warning);
+  color: var(--color-text-emphasis);
+  font-weight: var(--font-weight-semibold);
+}
+
+.df-evidence-file-footer {
+  display: grid;
+  gap: 6px;
+  border-block-start: 1px solid var(--color-border);
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+
+.df-evidence-citation:empty,
+.df-evidence-file-footer:not(:has(> :not(:empty))) {
+  display: none;
+}
+
+.df-evidence-citation-title,
+.df-evidence-provenance {
+  font-size: var(--font-text-xs-size);
+  line-height: var(--font-text-xs-line-height);
+  color: var(--color-text-secondary);
+}
+
+.df-evidence-citation > .df-report {
+  margin-top: 4px;
+}
+
+.df-evidence-source-scroll:focus-visible,
+.df-file-evidence:focus-visible,
+.df-evidence-citation:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+
+@container finding-detail (max-width: 800px) {
+  .df-split-evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .df-split-evidence .df-scan-artifacts {
+    max-height: 180px;
+    overflow-y: auto;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--color-border);
+  }
+}

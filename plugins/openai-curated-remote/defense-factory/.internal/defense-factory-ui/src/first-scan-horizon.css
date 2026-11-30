@@ -1,0 +1,217 @@
+.df-welcome-sun {
+  --sun-surface-edge: color-mix(in srgb, var(--color-surface) 97%, #be8643);
+  --sun-halo: #eec09c;
+  --sun-light: #f1cda9;
+  --sun-rim: #d9bca0;
+  --sun-symbol-amber: #f28a1f;
+  --sun-ink: #916240;
+  --sun-backlight: #eea16b;
+  --sun-backlight-opacity: 0.6;
+}
+
+[data-theme="dark"] .df-welcome-sun {
+  --sun-surface-edge: color-mix(in srgb, var(--color-surface) 96%, #bf8643);
+  --sun-halo: #a96641;
+  --sun-light: #d3976b;
+  --sun-rim: #c89870;
+  --sun-symbol-amber: #ffad45;
+  --sun-ink: #dba983;
+  --sun-backlight: #e4a373;
+  --sun-backlight-opacity: 0.4;
+}
+
+.df-welcome-backlight {
+  opacity: var(--sun-backlight-opacity);
+}
+
+.df-welcome-sun[data-interactive] {
+  --sun-mark-fill: 0.86;
+  --sun-muted-ink: 0.636;
+}
+
+.df-welcome-sun:not([data-interactive]) .df-welcome-horizon-light {
+  opacity: 0.82;
+}
+.df-welcome-sun:not([data-interactive]) .df-welcome-corona-site {
+  --region-strength: 0.38;
+}
+.df-welcome-sun:not([data-interactive]) .df-welcome-corona-site[data-region="2"] {
+  --region-strength: 0.15;
+}
+
+.df-welcome-horizon-marks {
+  font: 500 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.df-welcome-horizon-marks text {
+  font: inherit;
+  fill: var(--sun-ink);
+}
+/* Leave more space between symbols until the orb zooms in for setup. */
+.df-welcome-sun[data-interactive]
+  .df-welcome-code-orbit:not([data-opening-symbol]) {
+  display: none;
+}
+.df-welcome-code-orbit[data-muted] {
+  fill-opacity: var(--sun-muted-ink, 0.592);
+}
+
+/* Each region has its own fixed origin on the rim. Warming the edge first
+   lets the softer air above it appear to rise from the same light. */
+.df-welcome-corona-site {
+  --region-strength: 0;
+}
+.df-welcome-corona-foot {
+  opacity: calc(0.1 + 0.48 * var(--region-strength));
+}
+.df-welcome-corona-rise {
+  opacity: calc(0.06 + 0.62 * var(--region-strength));
+  transform-origin: 0 0;
+  transform: scaleY(calc(0.12 + 0.88 * var(--region-strength)));
+}
+.df-welcome-sun .df-welcome-horizon-marks {
+  fill-opacity: var(--sun-mark-fill, 0.8);
+}
+
+.df-welcome-flank-rays {
+  opacity: calc(var(--sun-backlight-opacity) * 0.3);
+}
+.df-welcome-loop-pulse {
+  transform-box: fill-box;
+  offset-anchor: center;
+  offset-distance: 32%;
+  opacity: 0.54;
+}
+.df-welcome-loop-threads {
+  filter: blur(2px);
+  opacity: 0.45;
+}
+.df-welcome-sun:not([data-interactive]) .df-welcome-flank-rays {
+  opacity: var(--sun-backlight-opacity);
+}
+
+.df-welcome-review-orbit {
+  display: none;
+  fill-opacity: 0.6;
+}
+.df-welcome-review-orbit[data-selected],
+.df-welcome-review-orbit[data-rolling] {
+  display: inline;
+}
+
+@container first-scan (max-width: 980px) {
+  .df-welcome-review-orbit {
+    /* Follow the sloping rim into the exposed side bands as the form fills the view. */
+    --flank-distance: clamp(0px, calc((980px - 100cqw) / 3.5), 100px);
+    translate: calc(var(--flank-distance) * var(--flank-x))
+      calc(var(--flank-distance) * var(--flank-y));
+    fill-opacity: 0.76;
+  }
+}
+
+@container first-scan (max-width: 460px) {
+  .df-welcome-sun:not([data-interactive]) .df-welcome-horizon-marks,
+  .df-welcome-sun[data-interactive] .df-welcome-code-orbit[data-wide-only] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-welcome-code-orbit[data-lit] {
+    fill-opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .df-welcome-sun .df-welcome-horizon-rim-light {
+    animation: df-welcome-horizon-dawn 1.8s ease-in-out backwards;
+  }
+  .df-welcome-sun .df-welcome-horizon-halo {
+    animation: df-welcome-horizon-dawn 2.8s 0.25s ease-in-out backwards;
+  }
+  .df-first-scan-horizon[data-opening] [data-opening-symbol] {
+    animation: df-welcome-symbol-enter 850ms calc(2.6s + var(--symbol-stagger))
+      ease-in-out backwards;
+  }
+  /* A few scattered symbols cross first while the rest of the crest stays quiet. */
+  .df-first-scan-horizon[data-opening] [data-opening-symbol="lead"] {
+    animation-delay: 1.8s;
+  }
+  .df-welcome-flank-rays {
+    transition: opacity 540ms ease;
+  }
+  .df-welcome-loop-pulse {
+    animation: df-welcome-loop-passage 17s linear -3.5s infinite;
+  }
+  .df-welcome-corona-site[data-region="3"] .df-welcome-loop-pulse {
+    animation-delay: -12s;
+  }
+  .df-welcome-corona-foot {
+    transition: opacity 0.38s ease;
+  }
+  .df-welcome-corona-rise {
+    transition:
+      transform 1s cubic-bezier(0.25, 0.65, 0.3, 1),
+      opacity 0.75s ease;
+  }
+  .df-welcome-corona-wash {
+    transform-origin: 0 0;
+    animation: df-welcome-corona-warmth 14s ease-in-out infinite alternate;
+  }
+  .df-welcome-corona-site[data-region="2"] .df-welcome-corona-wash {
+    animation-delay: -5s;
+  }
+  .df-welcome-corona-site[data-region="3"] .df-welcome-corona-wash {
+    animation-delay: -9s;
+  }
+}
+
+/* Each layer fades to its own settled SVG opacity, starting at the rim. */
+@keyframes df-welcome-horizon-dawn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Fade the ink independently of each orbit's animated opacity. */
+@keyframes df-welcome-symbol-enter {
+  from {
+    fill-opacity: 0;
+  }
+}
+
+@keyframes df-welcome-corona-warmth {
+  from {
+    transform: scaleY(0.92);
+  }
+  to {
+    transform: scaleY(1.04);
+  }
+}
+
+/* Reveal only the light near its current position on the curve. Give the
+   rise more light, then let the returning tail dissolve into the halo. */
+@keyframes df-welcome-loop-passage {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15% {
+    offset-distance: 25%;
+    opacity: 0.94;
+  }
+  29% {
+    offset-distance: 49%;
+    opacity: 0.78;
+  }
+  43% {
+    offset-distance: 74%;
+    opacity: 0.34;
+  }
+  56%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}

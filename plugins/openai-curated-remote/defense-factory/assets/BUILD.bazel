@@ -1,0 +1,13 @@
+# gazelle:oai_disable py
+
+load("//project/bazel/rules:oai_metadata.bzl", "oai_package_metadata")
+
+oai_package_metadata(oai_owner_name = "security-products")
+
+exports_files(
+    [
+        "defense-factory-dark.svg",
+        "defense-factory.svg",
+    ],
+    visibility = ["//api/sheep/packs/defense_factory:__subpackages__"],
+)

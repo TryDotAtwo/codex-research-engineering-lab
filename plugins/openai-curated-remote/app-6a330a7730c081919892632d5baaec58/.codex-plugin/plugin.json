@@ -1,0 +1,46 @@
+{
+  "name": "app-6a330a7730c081919892632d5baaec58",
+  "version": "4.0.4",
+  "description": "Tools and guided workflows for discovering Devpost hackathons, registering, planning a project, preparing a submission, and submitting it with user confirmation.",
+  "author": {
+    "name": "Devpost",
+    "email": "support@devpost.com",
+    "url": "https://github.com/challengepost/codex-hackathon"
+  },
+  "homepage": "https://devpost.com/",
+  "repository": "https://github.com/challengepost/codex-hackathon",
+  "license": "UNLICENSED",
+  "keywords": [
+    "hackathon",
+    "devpost",
+    "codex",
+    "submission"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Devpost Hackathons",
+    "shortDescription": "Find and submit to hackathons",
+    "longDescription": "Devpost Hackathons helps participants discover hackathons, register, review requirements, plan and build a project, prepare a submission draft, and submit through Devpost when the required account access and event conditions are available. Live event data and account actions come from the Devpost MCP server. Registration and submission actions always require the participant's explicit confirmation.",
+    "developerName": "Devpost",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://devpost.com/",
+    "supportURL": "https://help.devpost.com/",
+    "privacyPolicyURL": "https://info.devpost.com/legal/privacy-policy",
+    "termsOfServiceURL": "https://info.devpost.com/legal/terms-of-service",
+    "logo": "./logo/256px icon - transparent.png",
+    "composerIcon": "./logo/256px icon - transparent.png",
+    "defaultPrompt": [
+      "Find open hackathons and review their requirements.",
+      "Show me hackathons I'm registered for.",
+      "Help me submit my project to a Devpost hackathon."
+    ],
+    "brandColor": "#003954"
+  },
+  "apps": "./.app.json"
+}

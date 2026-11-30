@@ -1,0 +1,72 @@
+.df-findings-sankey {
+  container-type: inline-size;
+}
+
+/* Mount ready content immediately while the decorative placeholder fades out. */
+.df-findings-sankey-transition {
+  display: grid;
+  min-width: 0;
+}
+
+.df-findings-sankey-transition > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.df-findings-sankey-skeleton {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.df-findings-sankey-transition[data-loading="true"]
+  .df-findings-sankey-skeleton {
+  visibility: visible;
+  opacity: 1;
+}
+
+.df-findings-sankey-transition[data-loading="true"]
+  .df-findings-sankey-content {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .df-findings-sankey-skeleton {
+    transition:
+      opacity 240ms ease-out,
+      visibility 0s linear 240ms;
+  }
+
+  .df-findings-sankey-content {
+    transition: opacity 240ms ease-out;
+  }
+
+  .df-findings-sankey-transition[data-loading="true"] > * {
+    transition: none;
+  }
+}
+
+.df-findings-sankey-band {
+  opacity: 0.16;
+}
+
+[data-theme="dark"] .df-findings-sankey-band {
+  opacity: 0.28;
+}
+
+.df-findings-sankey-chart {
+  /* Keep outcome labels inside the viewport without forcing a wide chart. */
+  --df-findings-sankey-label-width: 104px;
+  margin-right: var(--df-findings-sankey-label-width);
+}
+
+.df-findings-sankey-label {
+  font-size: 14px;
+}
+
+@container (max-width: 400px) {
+  .df-findings-sankey-label {
+    font-size: 12px;
+  }
+}

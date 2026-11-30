@@ -1,0 +1,13 @@
+{
+  "name": "qcc-research",
+  "version": "1.0.9",
+  "description": "Research notebook changes, competition rules and verified scoring contracts for Google Quantum AI's Verifiable Quantum Circuit Compilation competition.",
+  "author": {"name": "QCC research project"},
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "QCC Research",
+    "shortDescription": "Track public QCC methods, rules and score evidence.",
+    "category": "Productivity",
+    "defaultPrompt": "Use QCC Research to check what's new in public notebooks, trace the code that changes a circuit, and identify a measurable next experiment."
+  }
+}

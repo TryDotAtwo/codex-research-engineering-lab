@@ -1,0 +1,56 @@
+{
+  "name": "openai-developers",
+  "version": "1.3.16",
+  "description": "Develop AI apps and agents with OpenAI best practices",
+  "author": {
+    "name": "OpenAI",
+    "email": "support@openai.com",
+    "url": "https://openai.com/"
+  },
+  "homepage": "https://platform.openai.com/",
+  "repository": "https://github.com/openai/openai/tree/master/chatgpt/oai-maintained-plugins/plugins/openai-developers",
+  "license": "Proprietary",
+  "keywords": [
+    "openai-platform",
+    "api-key",
+    "agents-api",
+    "agents-sdk",
+    "agents",
+    "computer-use",
+    "mcp",
+    "codex",
+    "devday"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "OpenAI Developers",
+    "shortDescription": "Develop AI apps and agents with OpenAI best practices",
+    "longDescription": "Use OpenAI Developers to build AI applications and agents. Optimize your existing API integration with our latest models and best practices, and build multimodal experiences with voice and image models. Build agents with the Agents API and OpenAI-hosted sandboxes, and create voice agents with the new GPT Live bidirectional model. Build browser and desktop automation with OpenAI SDK tools. Get best practices to improve your prompts and diagnose API errors.",
+    "developerName": "OpenAI",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://platform.openai.com/",
+    "supportURL": "https://help.openai.com/en/collections/3675931-api",
+    "privacyPolicyURL": "https://openai.com/policies/privacy-policy/",
+    "termsOfServiceURL": "https://openai.com/policies/row-terms-of-use/",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png",
+    "defaultPrompt": [
+      "Create an OpenAI API key to use in this project",
+      "Build an agent with the Agents API",
+      "Help me diagnose an API error"
+    ],
+    "brandColor": "#10A37F"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md"
+    }
+  }
+}

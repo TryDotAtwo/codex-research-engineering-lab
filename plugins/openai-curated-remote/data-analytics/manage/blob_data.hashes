@@ -1,0 +1,55 @@
+[[file]]
+name = "assets/data-app-runtime/THIRD_PARTY_NOTICES.txt"
+hash = "9c35d834e6cf78672ab2f94cfc9531cc31cb5fb2fa76e150e31ab025997690d9"
+
+[[file]]
+name = "assets/data-app-runtime/app.js"
+hash = "916b94ce943116be361cec379e4d341661a4f1f18fee2be142cab27bacd2fa02"
+
+[[file]]
+name = "assets/data-app-runtime/compiler.cjs"
+hash = "ec65601079c80bef7210f2c9760ff7f2db6adef28516ffff280d4c86f91d4078"
+
+[[file]]
+name = "assets/data-app-runtime/print.css"
+hash = "a6b2fadd1297c9831586a8dad429a73ac221bbe688f79c1208ed9d744565d338"
+
+[[file]]
+name = "assets/data-app-runtime/receipt.js"
+hash = "5f12e040d70bfa279a305b599323909472f6ed74ce0a2d2cba90d80311f3e181"
+
+[[file]]
+name = "assets/data-app-runtime/styles.css"
+hash = "ad1e7fc4ec88284378379d1caea9fc2a686c2ca5a7f712513cabeb69be54efa7"
+
+[[file]]
+name = "assets/data-app-runtime/worker.mjs"
+hash = "759a6b23a5fb802e4a239ad3b2d6318af8550ecde09ba7792788fdf5f9e68646"
+
+[[file]]
+name = "assets/datascience.png"
+hash = "43494b72f2b1ca063b775ba114130ae85d378bf3b3f6257a2e0e44e4830863a1"
+
+[[file]]
+name = "assets/visualize-data/assets/chart-check.mjs"
+hash = "907b168c11db0d22cadb8ff95bd5198cc905fcef650ba517a5a5f4457feb3b5d"
+
+[[file]]
+name = "mcp/dist/THIRD_PARTY_NOTICES.txt"
+hash = "9216700856ab25ab94896b1d04c741da398dcbbc924024e61c51a0cd4965c753"
+
+[[file]]
+name = "mcp/dist/home.html"
+hash = "8b9356d888d1942c70d5185d931c2ee65af425aa5d753eed5dc745ab66056808"
+
+[[file]]
+name = "mcp/dist/manifest.json"
+hash = "d8c3ec3fafbbaf4fe70d6fd77c5acee019e8fe593244c0dd269aa05cc08296f7"
+
+[[file]]
+name = "mcp/dist/server.mjs"
+hash = "2b908f5d7f20a567f1ec220b74f8c713d04f89c3f7a7cc2897648cdb97b80af6"
+
+[[file]]
+name = "mcp/dist/sidebar-icon.svg"
+hash = "002ea4245b29e00576db49573f4b23a6f6ccda88e150653bbdcd4b2e7d861004"

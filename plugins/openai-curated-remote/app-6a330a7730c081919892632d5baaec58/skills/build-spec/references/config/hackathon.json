@@ -1,0 +1,47 @@
+{
+  "app": {
+    "display_name": "Devpost Hackathons",
+    "subtitle": "Find and submit to hackathons",
+    "description": "From Devpost, the leading hackathon platform. Find hackathons, register, build, and submit, all without leaving ChatGPT or Codex. An optional build assistant walks you through ideation, scoping, and planning to help you ship a strong project.",
+    "version": "1.0.0",
+    "developer": "Devpost"
+  },
+  "mcp": {
+    "server_name": "devpost",
+    "url": "https://devpost.com/mcp",
+    "auth": "OAuth (PKCE) via https://auth.devpost.com; scopes mcp:tools, mcp:read, mcp:write",
+    "tools": [
+      "get_hackathon_overview",
+      "get_key_dates",
+      "get_prizes",
+      "get_judging_criteria",
+      "get_submission_requirements",
+      "get_hackathon_rules",
+      "get_announcements",
+      "show_hackathon_stepper",
+      "whoami",
+      "list_my_projects",
+      "list_hackathons",
+      "list_open_hackathons",
+      "get_project",
+      "get_team_invite_link",
+      "get_registration_form",
+      "register_for_hackathon",
+      "create_project",
+      "update_project",
+      "upload_project_thumbnail",
+      "prepare_thumbnail_upload",
+      "submit_project"
+    ]
+  },
+  "links": {
+    "website": "https://devpost.com",
+    "browse_hackathons": "https://devpost.com/hackathons",
+    "help": "https://help.devpost.com/",
+    "privacy_policy": "https://info.devpost.com/legal/privacy-policy",
+    "terms_of_service": "https://info.devpost.com/legal/terms-of-service"
+  },
+  "notes": {
+    "source_of_truth": "This file mirrors the app's OpenAI App Store submission (devpost-hackathons v1.0.0). app.version tracks the SUBMISSION version, not .codex-plugin/plugin.json (the dev-install manifest, bumped per local change). When the submission changes, update this file to match. Live hackathon data always comes from the devpost MCP server, never from here."
+  }
+}

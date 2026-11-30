@@ -1,0 +1,11 @@
+@import "@oai/ds/styles";
+@import "./workbench/controls.css";
+@source "./proposed-fix-card.tsx";
+@source "./security-bootstrap.tsx";
+@source "./request-state.tsx";
+
+body {
+  margin: 0;
+  background: transparent;
+  font-family: var(--font-sans, system-ui), sans-serif;
+}

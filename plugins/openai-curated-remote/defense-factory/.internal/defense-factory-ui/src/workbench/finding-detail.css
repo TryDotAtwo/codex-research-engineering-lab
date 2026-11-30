@@ -1,0 +1,579 @@
+.df-finding-detail {
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 32px;
+  color: var(--color-text);
+}
+
+.df-finding-detail-toolbar {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.df-finding-back,
+.df-finding-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.df-finding-back {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.df-finding-back:hover {
+  color: var(--color-text);
+}
+
+.df-finding-detail-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.df-finding-detail .df-finding-toolbar-action {
+  --button-size: var(--control-size-md);
+  height: var(--button-size);
+  min-height: var(--button-size);
+}
+
+.df-finding-toolbar-action.df-button-link {
+  --button-gutter: var(--control-gutter-xl);
+}
+
+@media (max-width: 639px) {
+  .df-finding-detail .df-finding-toolbar-action {
+    --button-size: var(--control-size-2xl);
+  }
+}
+
+.df-finding-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 20%, 320px);
+  gap: 24px;
+  align-items: start;
+}
+
+.df-finding-detail-main,
+.df-finding-detail-aside {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Keep reports readable without narrowing the toolbar or metadata sidebar. */
+.df-finding-detail-main,
+.df-finding-detail-header {
+  width: min(100%, 80ch);
+  margin-inline: auto;
+}
+
+.df-finding-detail-editable-grid {
+  grid-template-areas: "heading aside" "main aside";
+  /* Keep sidebar height from expanding the heading row above the tabs. */
+  grid-template-rows: auto 1fr;
+  row-gap: 24px;
+}
+
+.df-finding-detail-header {
+  grid-area: heading;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.df-finding-detail-header,
+.df-finding-detail-main > .df-finding-detail-heading {
+  position: sticky;
+  top: var(--df-safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--color-surface);
+  /* Match the workbench's top inset without shifting the unscrolled layout. */
+  padding-top: 16px;
+  margin-top: -16px;
+  /* Cover the gap below the header as the report scrolls behind it. */
+  padding-bottom: 24px;
+  margin-bottom: -24px;
+}
+
+.df-finding-detail-editable-grid > .df-finding-detail-main {
+  grid-area: main;
+}
+
+.df-finding-detail-editable-grid > .df-finding-detail-aside {
+  grid-area: aside;
+}
+
+.df-finding-detail-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.df-finding-detail-title h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.32px;
+  overflow-wrap: anywhere;
+}
+
+.df-finding-updated {
+  margin-top: 2px;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.df-finding-metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.df-finding-metadata-row {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.df-finding-metadata-row dt {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+.df-finding-metadata-row dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.df-finding-edit-select,
+.df-finding-edit-value {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.df-finding-edit-value {
+  height: auto;
+  min-height: 28px;
+  justify-content: flex-start;
+  padding: 4px 6px;
+  margin-left: -6px;
+  text-align: left;
+  white-space: normal;
+}
+
+.df-finding-edit-value {
+  color: var(--color-text);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Keep the ghost background inside the scrolling sidebar, with space around
+   the badge on both sides instead of a clipped negative optical offset. */
+.df-finding-edit-badge {
+  margin-inline-start: 0;
+  padding-inline: 6px;
+}
+
+.df-finding-field-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.df-finding-field-editor [role="alert"],
+.df-finding-edit-error {
+  color: var(--color-text-danger);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.df-finding-detail > .df-finding-edit-error {
+  margin-bottom: 16px;
+}
+
+.df-finding-report-section {
+  min-width: 0;
+}
+
+.df-finding-report-section > h2 {
+  margin-bottom: 10px;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.df-finding-report-body {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.df-finding-report-body p + p {
+  margin-top: 16px;
+}
+
+.df-finding-report-body pre {
+  margin-block: 12px;
+}
+
+/* Repository evidence follows the desktop finding review's reading order. */
+.df-repository-finding {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.df-repository-finding .df-finding-detail-main {
+  width: 100%;
+  gap: 20px;
+}
+
+.df-repository-finding-header {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.df-repository-finding-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+.df-repository-context,
+.df-repository-context dd {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.df-repository-context {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.df-repository-context > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.df-repository-finding .df-finding-detail-main > .df-finding-report-section,
+.df-repository-finding-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.df-repository-finding-footer,
+.df-repository-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.df-repository-finding-footer {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.df-repository-finding .df-finding-report-section > h2,
+.df-evidence-toggle h2 {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.df-evidence-fields,
+.df-evidence-cards {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.df-evidence-cards {
+  gap: 24px;
+}
+
+.df-evidence-field {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+}
+
+.df-evidence-field > h3,
+.df-evidence-field > dt {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.df-evidence-field > dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.df-evidence-field .df-evidence-field {
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+
+.df-evidence-locations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.df-evidence-locations li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.df-evidence-locations li > a,
+.df-evidence-locations li > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.df-evidence-locations a:hover {
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+}
+
+.df-evidence-locations a:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+
+.df-evidence-locations code {
+  min-width: 0;
+  flex: 1;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.df-evidence-location-lines {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.df-evidence-toggle {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.df-evidence-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.df-evidence-toggle h2 {
+  margin: 0;
+}
+
+details:not([open]) > .df-evidence-toggle svg {
+  transform: rotate(-90deg);
+}
+
+.df-evidence-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.df-evidence-card h3 {
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.df-evidence-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.df-evidence-code {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.df-evidence-code-header {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 52px 0 16px;
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.df-evidence-code-icon {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+
+.df-evidence-code pre {
+  margin: 0;
+  padding: 12px 16px 16px;
+}
+
+.df-evidence-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.df-evidence-flow li {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+.df-evidence-flow li > span {
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-surface-secondary);
+}
+
+.df-evidence-flow svg {
+  color: var(--color-text-tertiary);
+}
+
+.df-evidence-raw {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.df-finding-detail-notice {
+  margin-bottom: 16px;
+}
+
+.df-finding-detail-notice:empty {
+  display: none;
+}
+
+@media (min-width: 801px) {
+  .df-finding-detail-aside {
+    position: sticky;
+    top: var(--df-safe-area-inset-top, 0px);
+    padding-top: 16px;
+    margin-top: -16px;
+    max-height: calc(
+      100dvh - var(--df-safe-area-inset-top, 0px) -
+        var(--df-safe-area-inset-bottom, 0px)
+    );
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+}
+
+@media (max-width: 800px) {
+  .df-finding-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .df-finding-detail {
+    padding-inline: 0;
+  }
+
+  .df-finding-detail-editable-grid {
+    grid-template-areas: "heading" "aside" "main";
+    grid-template-rows: auto auto auto;
+  }
+
+  .df-finding-detail-editable-grid .df-finding-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .df-finding-detail-title {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .df-finding-detail-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .df-evidence-field,
+  .df-evidence-field .df-evidence-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

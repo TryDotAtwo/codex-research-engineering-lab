@@ -1,0 +1,47 @@
+# Native Windows and MSVC evidence
+
+Read the [decompilation workflow](decompilation-workflow.md) for import, scope, and type recovery in a native image.
+
+## Native interfaces and lifetimes
+
+- For x86, confirm stack cleanup, register arguments, and return and error conventions at the caller. For virtual and COM calls, identify the receiver and slot, then check output assignment and release behavior on each outcome.
+- Trace native return, native effects, and wrapper result independently. Capture `GetLastError` immediately where the API contract makes it meaningful. A failed owner or generation check after re-entry may occur after the underlying API completed. Verify owner identity and generation on re-entry and preserve the native effect and subsequent error in the outcome.
+- Check post-call adoption separately from native success. If the native call writes directly into a caller-visible cell, confirm the actual address and output bytes. An adoption failure can occur after a reference or buffer is already visible. Keep the published reference owned until it can be retired safely, or revoke the publication under the verified lifetime contract before releasing it. Record the native outcome and any cleanup outcome independently. [COM reference counting](https://learn.microsoft.com/en-us/windows/win32/com/implementing-reference-counting)
+- Check partial construction, late failure, retries, and non-returning exits. A failure test should catch the expected exception only around the operation under test. Put outcome assertions outside that catch and use a known-success case to verify the harness rejects unexpected success. For a native failure or late wrapper error, compare side effects, output bytes, call count, error ordering, and resource state.
+- Diagnose a Windows fast-fail exit with its exception parameters and the first stack or stage tied to that exact build. In a user-mode `__fastfail`, the first parameter supplies the reason code. Pin the executable, symbols, and trace when distinguishing expected fail-stop controls from a production fault. [Microsoft fast-fail reference](https://learn.microsoft.com/en-us/cpp/intrinsics/fastfail?view=msvc-170)
+- When the requested desktop mode must stay unchanged, identify every reachable device creation, reset, and fallback on the executable under test. Establish that the mode is enforced on those paths before a run on the shared desktop. Mode sampling before, during, and after the run confirms observations. Use a test environment with a separate display session or record the runtime check as pending if the necessary protection cannot be established.
+
+## Qualify captured call targets
+
+- For each consequential indirect call, record the selected caller and operand, the address space, the target read point, and the live receiver and argument frame. For a PE import slot, distinguish the import lookup metadata, the addresses written by loader binding or delay load, and later application or compatibility-layer writes. Track the exact slot and module or export identity in the loaded environment when execution is in scope. [Microsoft PE format](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#import-address-table)
+- Follow every relevant writer and alias from publication through capture and use. Include initializers that rewrite their own target slot, callback record writes, COM queries that return other interfaces, and re-entry. A target held across calls must be qualified at the actual read point. Keep logged address values in their own guest or host address spaces. Match the continuation, stack and register effects, role, and owner lifetime before admitting a target.
+- Check the admitted target's dependencies as part of the same path. A branch that calls a verified body can still reach another unresolved indirect site or a diagnostic throw. Record the first remaining edge and its enabling condition. A partial diagnostic mapping is insufficient evidence for installing a provider for an entire shared ABI.
+- For a native thread callback, record the owner before entry and the ownership transfer when thread creation returns. Cover dispatch before publication, a suspended worker, resume failure, and capture of resources after native success. Establish quiescence on the same native thread handle before closing it and releasing the retained owner. [Windows thread creation](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread) · [WaitForSingleObject](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)
+- To protect the active display during a runtime test, account for calls through legacy COM vtables, dynamic exports, fallback backends and re-entry. Separate visibility of a method slot from authority to invoke it. Verify enforcement at the actual backend that can change the mode, including creation, reset, and fallback, or use an independently isolated display after authorization. A windowed command line and snapshots of the display mode alone do not establish that boundary. [IDirectDraw7 methods](https://learn.microsoft.com/en-us/windows/win32/api/ddraw/nn-ddraw-idirectdraw7) · [DXGI fullscreen transition](https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-setfullscreenstate)
+
+
+## Output provenance under re-entry
+
+- For each acquisition on the selected SDK path, determine whether native code gets a caller-visible output address or a private temporary. A live mapping or pinned span establishes address validity for its documented lifetime. It does not identify who last wrote the cell or which reference the SDK acquired.
+- For a caller-visible cell, trace writable aliases from entry into the API through capture and local publication. Cover callbacks on the same thread, unlocked concurrent access, ordinary memory writes, atomics, and exported raw pointers on the actual selected owner path. Preserve the address and visibility contract. Use a private temporary only where the contract permits delayed publication. Prove reference provenance before assigning ownership to an observed value.
+- Keep acquisition, publication and retirement explicit. Separate registration failure from a wrapper failure after registration committed. Retain the committed owner record and its cleanup obligation until the owner retires it. On rollback distinguish a confirmed release from an uncertain result. Preserve the primary failure and report cleanup separately. Preserve a distinct ownership generation if lease retirement can outlive the owner or reuse its address.
+- Add a deterministic control that writes a different object into the original cell before capture, along with one that overwrites after capture. Count acquisitions and releases on both objects independently. Test an already tracked object and partial rollback. Isolated tests establish their own scope. Use the selected provider to show which aliases and callbacks are reachable. [COM reference-count rules](https://learn.microsoft.com/en-us/windows/win32/com/rules-for-managing-reference-counts)
+
+## Build and link evidence
+
+- Use the [linked build verification](windows-linked-build.md) workflow to identify the selected definition and detect missing index entries, duplicate providers, and environment drift.
+- Record instruction bytes, relocations, data and section extent independently when comparing COFF objects. Compare relocation offsets, types, and canonical targets. Normalize a generated symbol or path only after verifying what it refers to and whether it affects the selected build. Include the raw and normalized outcomes when they differ.
+- Establish a full link from the linker status and fresh expected outputs of the declared target. Inspect the executable's imports, entry and architecture and check the map where available. Scope component tests to the artifact and entry they exercised.
+
+## MSVC unresolved-symbol logs
+
+Run the [bundled helper](../scripts/msvc_link_frontier.py) with one complete raw or MSBuild log per link target. Supply a second comparable log for a delta.
+
+    python scripts/msvc_link_frontier.py link.log
+    python scripts/msvc_link_frontier.py previous.log current.log
+    python scripts/msvc_link_frontier.py --encoding cp1251 link.log
+    python scripts/msvc_link_frontier.py --diagnostic-lines-only previous.log current.log
+
+For a mixed-encoding verbose log, the default reader falls back to decoding diagnostic rows strictly and preserves their original line numbers. Supply the encoding of the diagnostic rows when it differs from the default. The explicit diagnostic-only option skips the initial full-log decode for ASCII-compatible encodings. The helper reads UTF-16 logs as a whole. Keep the raw log for archive-selection evidence.
+
+The helper reconciles the exact English or Russian LNK2001 and LNK2019 symbol set with one LNK1120 summary. It reports printed requester labels and removes MSBuild prefixes and project suffixes from diagnostic parsing. The comparison requires reconciled logs from comparable link invocations. Missing or repeated summaries, unknown unresolved references, other linker errors such as LNK1181, and mixed MSBuild project labels or prefixes prevent an exact delta. A successful helper exit confirms the unresolved set. Establish build success with the actual linker status and output files. [Microsoft LNK1120 documentation](https://learn.microsoft.com/en-us/cpp/error-messages/tool-errors/linker-tools-error-lnk1120)

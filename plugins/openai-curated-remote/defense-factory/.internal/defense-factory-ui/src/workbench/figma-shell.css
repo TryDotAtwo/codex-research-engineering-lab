@@ -1,0 +1,30 @@
+/* Feature composition from the Figma frames; controls keep their shared variants. */
+.df-workbench-shell {
+  --df-page-inset: 24px;
+  --df-page-inset-top: 16px;
+  --df-page-inset-bottom: 48px;
+  padding: calc(var(--df-page-inset-top) + var(--df-safe-area-inset-top, 0px))
+    calc(var(--df-page-inset) + var(--df-safe-area-inset-right, 0px))
+    calc(var(--df-page-inset-bottom) + var(--df-safe-area-inset-bottom, 0px))
+    calc(var(--df-page-inset) + var(--df-safe-area-inset-left, 0px));
+}
+/* Settings without the shared mobile header uses equal top and side insets. */
+.df-workbench-shell:has(.df-settings-page):not(
+    :has(.df-mobile-navigation-scope)
+  ) {
+  --df-page-inset-top: var(--df-page-inset);
+}
+.df-repository-picker > input {
+  /* Let the selected repository name use the field instead of reserving an empty input's width. */
+  flex: 1;
+  width: 0;
+  min-width: 2ch;
+}
+@media (max-width: 640px) {
+  .df-workbench-shell {
+    --df-page-inset: 16px;
+    --df-page-inset-top: 12px;
+    --df-page-inset-bottom: 32px;
+    gap: 20px;
+  }
+}

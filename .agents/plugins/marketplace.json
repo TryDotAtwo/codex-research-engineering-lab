@@ -5,10 +5,70 @@
   },
   "plugins": [
     {
+      "name": "agent-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/agent-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "app-69fe0bf66c8481919c513d799406436e",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/app-69fe0bf66c8481919c513d799406436e"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "app-6a04f88a5fbc8191b8679c1ae31f2779",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/app-6a04f88a5fbc8191b8679c1ae31f2779"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "app-6a330a7730c081919892632d5baaec58",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/app-6a330a7730c081919892632d5baaec58"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "application-decompilation",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/application-decompilation"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "beam-search",
       "source": {
         "source": "local",
-        "path": "./plugins/beam-search"
+        "path": "./plugins/personal/beam-search"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -20,7 +80,7 @@
       "name": "beautiful-science",
       "source": {
         "source": "local",
-        "path": "./plugins/beautiful-science"
+        "path": "./plugins/personal/beautiful-science"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -32,7 +92,79 @@
       "name": "bfs",
       "source": {
         "source": "local",
-        "path": "./plugins/bfs"
+        "path": "./plugins/personal/bfs"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "browser",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-bundled/browser"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "build-web-apps",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/build-web-apps"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "build-web-data-visualization",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/build-web-data-visualization"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "chrome",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-bundled/chrome"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "cloud-environment",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/cloud-environment"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "cloudflare",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/cloudflare"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -44,7 +176,31 @@
       "name": "cnot-research",
       "source": {
         "source": "local",
-        "path": "./plugins/cnot-research"
+        "path": "./plugins/personal/cnot-research"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "codex-app-tools",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-bundled/codex-app-tools"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "codex-security",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/codex-security"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -56,7 +212,55 @@
       "name": "compute-platforms",
       "source": {
         "source": "local",
-        "path": "./plugins/compute-platforms"
+        "path": "./plugins/personal/compute-platforms"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "computer-use",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-bundled/computer-use"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "creative-production",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/creative-production"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "data-analytics",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/data-analytics"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "defense-factory",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/defense-factory"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -68,19 +272,91 @@
       "name": "docker",
       "source": {
         "source": "local",
-        "path": "./plugins/docker"
+        "path": "./plugins/personal/docker"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools"
+      "category": "Productivity"
     },
     {
       "name": "docker-workflows",
       "source": {
         "source": "local",
-        "path": "./plugins/docker-workflows"
+        "path": "./plugins/personal/docker-workflows"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "documents",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-primary-runtime/documents"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "github",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/github"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "gmail",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/gmail"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "google-calendar",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/google-calendar"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "google-contacts",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/google-contacts"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "google-drive",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/google-drive"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -92,31 +368,31 @@
       "name": "gpu-architecture",
       "source": {
         "source": "local",
-        "path": "./plugins/gpu-architecture"
+        "path": "./plugins/personal/gpu-architecture"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools"
+      "category": "Productivity"
     },
     {
       "name": "gpu-beam-search",
       "source": {
         "source": "local",
-        "path": "./plugins/gpu-beam-search"
+        "path": "./plugins/personal/gpu-beam-search"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools"
+      "category": "Productivity"
     },
     {
       "name": "gpu-engineering",
       "source": {
         "source": "local",
-        "path": "./plugins/gpu-engineering"
+        "path": "./plugins/personal/gpu-engineering"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -128,31 +404,55 @@
       "name": "gpu-neural-inference",
       "source": {
         "source": "local",
-        "path": "./plugins/gpu-neural-inference"
+        "path": "./plugins/personal/gpu-neural-inference"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools"
+      "category": "Productivity"
     },
     {
       "name": "highload-gpu",
       "source": {
         "source": "local",
-        "path": "./plugins/highload-gpu"
+        "path": "./plugins/personal/highload-gpu"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools"
+      "category": "Productivity"
+    },
+    {
+      "name": "hyperframes",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/hyperframes"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     },
     {
       "name": "kaggle",
       "source": {
         "source": "local",
-        "path": "./plugins/kaggle"
+        "path": "./plugins/personal/kaggle"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "latex",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-bundled/latex"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -164,7 +464,31 @@
       "name": "lean",
       "source": {
         "source": "local",
-        "path": "./plugins/lean"
+        "path": "./plugins/personal/lean"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "logika",
+      "source": {
+        "source": "local",
+        "path": "./plugins/logic/logika"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "mephi-hpc-work-rules",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/mephi-hpc-work-rules"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -176,7 +500,7 @@
       "name": "molab",
       "source": {
         "source": "local",
-        "path": "./plugins/molab"
+        "path": "./plugins/personal/molab"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -188,7 +512,139 @@
       "name": "mukha",
       "source": {
         "source": "local",
-        "path": "./plugins/mukha"
+        "path": "./plugins/personal/mukha"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "notion",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/notion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "nvidia",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/nvidia"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "openai-developers",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/openai-developers"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "openai-templates",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/openai-templates"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "pages",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/pages"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "pdf",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-primary-runtime/pdf"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "plugin-eval",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/plugin-eval"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "plugin-management",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/plugin-management"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "presentations",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-primary-runtime/presentations"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "product-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/product-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "qcc-research",
+      "source": {
+        "source": "local",
+        "path": "./plugins/qcc-local/qcc-research"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -200,7 +656,7 @@
       "name": "research-methods",
       "source": {
         "source": "local",
-        "path": "./plugins/research-methods"
+        "path": "./plugins/personal/research-methods"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -212,7 +668,79 @@
       "name": "scientific-writing",
       "source": {
         "source": "local",
-        "path": "./plugins/scientific-writing"
+        "path": "./plugins/personal/scientific-writing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "sites",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/sites"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "spreadsheets",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-primary-runtime/spreadsheets"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/superpowers"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "technical-style-editor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/logic/technical-style-editor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "template-creator",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-primary-runtime/template-creator"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "test-android-apps",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated/test-android-apps"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -224,7 +752,7 @@
       "name": "tpu-builder",
       "source": {
         "source": "local",
-        "path": "./plugins/tpu-builder"
+        "path": "./plugins/personal/tpu-builder"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -236,19 +764,67 @@
       "name": "tpu-coding",
       "source": {
         "source": "local",
-        "path": "./plugins/tpu-coding"
+        "path": "./plugins/personal/tpu-coding"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools"
+      "category": "Productivity"
     },
     {
       "name": "triz",
       "source": {
         "source": "local",
-        "path": "./plugins/triz"
+        "path": "./plugins/personal/triz"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "unified-computer-use",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-bundled/unified-computer-use"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "visualize",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-bundled/visualize"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "work-pets",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/work-pets"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "write-like-me",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai-curated-remote/write-like-me"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -260,7 +836,7 @@
       "name": "write-visual-research-papers",
       "source": {
         "source": "local",
-        "path": "./plugins/write-visual-research-papers"
+        "path": "./plugins/personal/write-visual-research-papers"
       },
       "policy": {
         "installation": "AVAILABLE",

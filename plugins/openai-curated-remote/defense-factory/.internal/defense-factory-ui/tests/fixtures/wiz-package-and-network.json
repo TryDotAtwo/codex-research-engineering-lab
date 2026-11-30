@@ -1,0 +1,25 @@
+{
+  "data": {
+    "vulnerabilityFindings": {
+      "pageInfo": { "hasNextPage": false },
+      "nodes": [
+        {
+          "id": "wiz-package",
+          "name": "CVE-2099-0001",
+          "detailedName": "example-package",
+          "version": "1.0",
+          "vulnerableAsset": {
+            "id": "example-repo",
+            "nativeType": "github#repositoryBranch"
+          }
+        },
+        {
+          "id": "wiz-network",
+          "name": "Network finding",
+          "detectionMethod": "EXTERNAL_NETWORK_SCAN",
+          "vulnerableAsset": { "id": "example-network" }
+        }
+      ]
+    }
+  }
+}

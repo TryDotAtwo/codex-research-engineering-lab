@@ -1,0 +1,317 @@
+.df-fix-detail {
+  min-width: 0;
+}
+
+.df-fix-detail:first-child {
+  margin-top: calc(-1 * var(--df-page-inset-top, 0px));
+}
+
+/* The light fills need darker text at badge sizes. Dark mode inherits the finding status colors. */
+[data-theme="light"] .df-fix-status-badge {
+  --color-text-info-soft: var(--blue-600);
+  --color-text-success-soft: var(--green-700);
+}
+
+[data-theme="dark"] .df-fix-status-badge[data-color="danger"] {
+  --color-text-danger-soft: var(--red-300);
+}
+
+.df-fix-page-header {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.df-fix-page-header nav ol {
+  flex-wrap: nowrap;
+}
+.df-fix-page-header nav li:first-child {
+  flex: none;
+}
+.df-fix-page-header [aria-current="page"] {
+  max-width: none;
+  color: var(--color-text-secondary);
+}
+.df-suggested-fix-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+.df-fix-page-header .df-fix-mark-as {
+  --button-icon-offset: 0px;
+  --button-border-color: var(--color-border);
+  min-width: 97px;
+  height: 32px;
+  gap: 6px;
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.df-fix-page-header[data-compact] nav li:last-child {
+  display: none;
+}
+.df-fix-page-header[data-compact] nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+}
+.df-fix-page-header .df-fix-compact {
+  height: 32px;
+  padding-inline: 14px;
+  font-size: 13px;
+}
+.df-fix-split {
+  display: inline-flex;
+  align-items: stretch;
+}
+:is(.df-fix-detail, .df-suggested-fix) [role="alert"] .df-control,
+.df-suggested-fix-actions .df-fix-review,
+.df-suggested-fix-actions .df-fix-primary,
+.df-suggested-fix-actions .df-fix-more {
+  --button-size: 32px;
+  height: 32px;
+  min-height: 32px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  line-height: 18px;
+}
+:is(.df-fix-detail, .df-suggested-fix) [role="alert"] .df-control,
+.df-suggested-fix-actions .df-fix-review {
+  padding-inline: 12px;
+}
+.df-suggested-fix-actions .df-fix-primary {
+  --button-icon-offset: 0px;
+  min-width: 94px;
+  gap: 4px;
+  padding-inline: 9px 4px;
+}
+.df-fix-split .df-fix-primary {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.df-suggested-fix-actions .df-fix-more {
+  width: 25px;
+  min-width: 25px;
+  padding-inline: 2px 7px;
+}
+.df-fix-split .df-fix-more {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.df-fix-primary[data-disabled] + .df-fix-more:enabled {
+  --button-background-color: var(--color-background-disabled);
+  --button-background-color-hover: var(
+    --color-background-primary-soft-alpha-hover
+  );
+  --button-background-color-active: var(
+    --color-background-primary-soft-alpha-active
+  );
+  --button-text-color: var(--color-text-secondary);
+}
+.df-suggested-fix {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 16px var(--df-page-inset, 24px) 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-rendering: geometricPrecision;
+}
+
+.df-suggested-fix > :not(:first-child) {
+  margin-top: 24px;
+}
+.df-suggested-fix-heading > h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+.df-suggested-fix-heading > time {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+.df-suggested-fix > .df-fix-properties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.df-fix-properties > div {
+  display: flex;
+  min-height: 78px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 16px;
+}
+.df-fix-properties > div + div {
+  border-inline-start: 1px solid var(--color-border);
+}
+.df-fix-properties dt {
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+.df-fix-properties dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.df-fix-properties a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: underline;
+}
+.df-fix-properties [role="status"] {
+  border-radius: 999px;
+  background: var(--color-surface-secondary);
+}
+.df-fix-previous-verification {
+  max-width: 715px;
+}
+.df-fix-summary > h2,
+.df-fix-section-heading > h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.df-fix-summary .df-report {
+  margin-top: 8px;
+  line-height: 23px;
+  overflow-wrap: anywhere;
+}
+.df-fix-summary .df-report > p > strong {
+  font-weight: 600;
+}
+.df-fix-summary .df-report ul,
+.df-fix-summary .df-report ol {
+  padding-inline-start: 20px;
+}
+.df-fix-summary .df-report li + li {
+  margin-top: 4px;
+}
+.df-fix-static-checks ul {
+  display: grid;
+  gap: 16px;
+  margin: 12px 0 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+  list-style: none;
+}
+.df-fix-static-checks h3 {
+  margin: 0;
+  font: inherit;
+}
+.df-fix-static-checks p {
+  margin: 0;
+}
+.df-fix-static-checks .df-badge {
+  gap: 4px;
+}
+.df-fix-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.df-fix-section-heading > span,
+.df-fix-static-checks p {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 21px;
+}
+.df-suggested-fix > .df-fix-static-checks,
+.df-suggested-fix > .df-fix-affected {
+  margin-top: 28px;
+}
+.df-fix-static-checks li,
+.df-fix-affected-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.df-fix-affected-card {
+  margin-top: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.df-fix-static-checks li > div,
+.df-fix-affected-card > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.df-fix-affected-card a {
+  text-decoration: underline;
+}
+.df-fix-finding-meta {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: 12px/18px var(--font-mono);
+}
+.df-fix-changes > h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .df-suggested-fix {
+    padding-inline: 0;
+  }
+  .df-fix-properties > div {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 390px) {
+  .df-suggested-fix > .df-fix-properties {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .df-fix-properties > div {
+    min-height: 0;
+  }
+  .df-fix-properties > div + div {
+    border-inline-start: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
+.df-suggested-fix .df-report {
+  line-height: 1.65;
+}
+.df-fix-previous-verification .df-report {
+  max-width: 75ch;
+}
+
+.df-fix-changes {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.df-fix-diff-file {
+  --diffs-font-size: 12px;
+  --diffs-line-height: 20px;
+  --diffs-header-font-family: var(--font-sans);
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.df-fix-diff-raw {
+  min-width: 0;
+  max-width: 100%;
+}

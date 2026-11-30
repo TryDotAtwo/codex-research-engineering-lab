@@ -1,0 +1,17 @@
+{
+  "name": "application-decompilation",
+  "version": "0.6.2",
+  "description": "Decompile authorized application binaries, verify native interfaces and link composition, and validate bounded runtime behavior.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Application Decompilation",
+    "shortDescription": "Decompile and verify application behavior",
+    "longDescription": "Check function boundaries and ABI, verify archive indexes and selected build inputs, reconcile linker logs, and validate observable application behavior against a pinned reference.",
+    "developerName": "Local developer",
+    "category": "Developer Tools",
+    "defaultPrompt": "Analyze this application's binary and show the evidence for its control flow, selected build inputs, and observable behavior."
+  }
+}

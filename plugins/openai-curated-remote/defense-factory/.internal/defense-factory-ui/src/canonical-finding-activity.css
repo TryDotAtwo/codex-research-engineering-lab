@@ -1,0 +1,57 @@
+.df-activity-feed {
+  margin: 0;
+  padding: 4px 0 0;
+  list-style: none;
+}
+
+.df-activity-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.df-activity-event:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 13.5px;
+  inset-block: 30px 2px;
+  border-inline-start: 1px solid var(--color-border-subtle);
+}
+
+.df-activity-marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-background-secondary-soft);
+  color: var(--color-text-secondary);
+}
+
+.df-activity-marker[data-fixed] {
+  color: var(--color-text-success-soft);
+  background: var(--color-background-success-soft-alpha);
+}
+
+.df-activity-marker svg {
+  width: 16px;
+  height: 16px;
+}
+
+.df-activity-headline {
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+}
+
+.df-activity-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin-block-start: 4px;
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}

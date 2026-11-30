@@ -1,0 +1,21 @@
+.df-private-finding label > select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  appearance: auto;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.df-private-finding label > select:enabled {
+  cursor: pointer;
+}
+
+/* The selected history row already shows this published observation's only location. */
+.df-private-finding:has(.df-published-assessment-actions):has([data-only-selected-location])
+  .df-private-reported-locations {
+  display: none;
+}

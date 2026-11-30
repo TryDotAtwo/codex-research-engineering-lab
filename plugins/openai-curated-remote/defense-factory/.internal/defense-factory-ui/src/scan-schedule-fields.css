@@ -1,0 +1,84 @@
+.df-schedule-cadence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(128px, 1fr);
+  align-items: start;
+  gap: 12px 8px;
+  margin-block-start: -12px;
+  margin-inline-start: 32px;
+}
+
+.df-schedule-cadence > .df-scan-field {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+}
+
+.df-schedule-cadence :is(.df-control, .df-input) {
+  height: 40px;
+  --button-size: 40px;
+  --input-size: 40px;
+}
+
+.df-schedule-join {
+  align-self: end;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 40px;
+}
+
+.df-schedule-cadence[data-frequency="weekly"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr) auto) minmax(128px, 1fr);
+}
+
+.df-schedule-cadence > .df-scan-field:last-of-type {
+  grid-column: 1 / -1;
+  inline-size: min(320px, 100%);
+}
+
+.df-schedule-cadence[data-frequency="custom"] {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 480px) {
+  .df-schedule-cadence[data-frequency="weekly"] {
+    grid-template-columns: max-content auto minmax(0, 1fr) auto minmax(
+        128px,
+        1fr
+      );
+  }
+}
+
+@media (max-width: 479px) {
+  .df-schedule-cadence {
+    grid-template-columns: 1fr;
+  }
+
+  .df-schedule-join {
+    display: none;
+  }
+
+  .df-schedule-cadence[data-frequency="weekly"] {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .df-schedule-cadence[data-frequency="weekly"]
+    > .df-schedule-join:first-of-type {
+    display: block;
+  }
+
+  .df-schedule-cadence[data-frequency="weekly"]
+    > .df-scan-field:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .df-schedule-cadence {
+    margin-inline-start: 0;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "apps": {
+    "defense-factory": {
+      "id": "connector_openai_defense_factory",
+      "required": true,
+      "category": "Code Hosting & Security Findings"
+    }
+  }
+}

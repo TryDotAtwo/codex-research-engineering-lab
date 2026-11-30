@@ -1,0 +1,33 @@
+{
+  "name": "technical-style-editor",
+  "version": "0.6.0",
+  "description": "Edit English and Russian technical writing and mathematical explanations for clear relationships, explicit referents, and readable syntax while preserving facts, terminology, notation, and implementation status.",
+  "author": {
+    "name": "Sergei Uskov",
+    "url": "https://github.com/snow-ghost"
+  },
+  "homepage": "https://github.com/snow-ghost/logic",
+  "repository": "https://github.com/snow-ghost/logic",
+  "keywords": [
+    "technical-writing",
+    "editing",
+    "russian",
+    "documentation",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Technical Style Editor",
+    "shortDescription": "Edit English or Russian technical prose with precision.",
+    "longDescription": "Edit English and Russian technical writing and mathematical explanations for clear relationships, explicit referents, and readable syntax while preserving facts, terminology, notation, and implementation status.",
+    "developerName": "Sergei Uskov",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Edit this technical text in a direct, evidence-based style.",
+      "Отредактируй этот технический текст в прямом доказательном стиле."
+    ],
+    "websiteURL": "https://github.com/snow-ghost/logic"
+  },
+  "license": "MIT"
+}

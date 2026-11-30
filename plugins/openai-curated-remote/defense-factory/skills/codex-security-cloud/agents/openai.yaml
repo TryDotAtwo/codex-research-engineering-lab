@@ -1,0 +1,3 @@
+interface:
+  display_name: "Daybreak Defense Factory"
+  short_description: "Run repository security scans and investigate findings"

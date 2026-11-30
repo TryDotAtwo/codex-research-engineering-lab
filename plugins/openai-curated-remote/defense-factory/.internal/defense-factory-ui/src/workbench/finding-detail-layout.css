@@ -1,0 +1,423 @@
+/* Opted into only by canonical findings and their read-only originals. */
+.df-finding-detail-modern {
+  container: finding-detail / inline-size;
+  max-width: none;
+}
+
+.df-finding-detail-modern .df-finding-detail-toolbar {
+  min-height: 40px;
+  margin-bottom: 24px;
+}
+
+.df-finding-layout {
+  grid-template-areas: "heading properties" "report properties";
+  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-rows: auto 1fr;
+  gap: 20px 24px;
+}
+
+.df-finding-layout-heading {
+  grid-area: heading;
+  min-width: 0;
+}
+
+.df-finding-layout-heading h1 {
+  font-size: 24px;
+  line-height: 34px;
+  letter-spacing: -0.48px;
+}
+
+.df-finding-layout > .df-finding-detail-main {
+  grid-area: report;
+  width: 100%;
+  margin: 0;
+  gap: 20px;
+}
+
+.df-finding-layout .df-finding-report-section > h2,
+.df-finding-layout .df-finding-metadata-row dt {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.df-finding-layout .df-finding-report-section > h2 {
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.df-finding-layout .df-finding-report-body {
+  line-height: 20px;
+}
+
+.df-finding-layout .df-repository-finding-evidence {
+  padding: 0;
+  border: 0;
+  gap: 20px;
+}
+
+.df-finding-properties {
+  grid-area: properties;
+  min-width: 0;
+}
+
+.df-finding-properties,
+.df-finding-properties-primary,
+.df-finding-properties-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.df-finding-layout .df-finding-metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.df-finding-layout .df-finding-metadata-row {
+  gap: 4px;
+}
+
+.df-finding-properties-toggle {
+  display: none;
+}
+
+.df-finding-properties-primary > * {
+  min-width: 0;
+}
+
+/* Keep the report and refresh notice centered without constraining the toolbar. */
+.df-canonical-detail > :is(.df-finding-layout, [role="status"]) {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* The iframe receives the DS type scale from the Web or Codex host. */
+.df-canonical-detail .df-finding-design-heading h1 {
+  font-size: var(--font-heading-lg-size);
+  line-height: var(--font-heading-lg-line-height);
+  font-weight: var(--font-heading-lg-weight);
+  letter-spacing: var(--font-heading-lg-tracking);
+}
+
+.df-canonical-detail .df-finding-layout h2:not(:where(.df-report *)) {
+  color: var(--color-text-emphasis);
+  font-size: var(--font-heading-sm-size);
+  line-height: var(--font-heading-sm-line-height);
+  font-weight: var(--font-heading-sm-weight);
+  letter-spacing: var(--font-heading-sm-tracking);
+  text-transform: none;
+}
+
+.df-canonical-detail .df-finding-report-heading,
+.df-canonical-detail [aria-labelledby="published-originals"] article > h3,
+.df-canonical-finding-intro .df-report :is(h1, h2) {
+  color: var(--color-text-emphasis);
+  font-size: var(--font-heading-xs-size);
+  line-height: var(--font-heading-xs-line-height);
+  font-weight: var(--font-heading-xs-weight);
+  letter-spacing: var(--font-heading-xs-tracking);
+}
+
+.df-canonical-detail .df-finding-report-section > .df-finding-report-heading {
+  margin-block-end: 8px;
+}
+
+.df-canonical-detail .df-finding-report-subheading,
+.df-canonical-detail
+  .df-finding-report-body
+  .df-report
+  :is(h1, h2, h3, h4, h5, h6),
+.df-canonical-finding-intro .df-report :is(h3, h4, h5, h6) {
+  color: var(--color-text-emphasis);
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--font-text-sm-tracking);
+}
+
+.df-canonical-detail .df-finding-report-body,
+.df-canonical-detail .df-finding-metadata-row dd,
+.df-canonical-detail .df-observations .df-table-row td {
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+  font-weight: var(--font-text-sm-weight);
+}
+
+.df-canonical-affected-areas ul,
+.df-canonical-detail .df-finding-metadata-row dt,
+.df-canonical-detail .df-evidence-field > dt,
+.df-canonical-detail .df-evidence-context,
+.df-canonical-detail .df-observations .df-table-header-cell,
+.df-canonical-detail .df-observations .text-xs,
+.df-canonical-finding-context {
+  font-size: var(--font-text-xs-size);
+  line-height: var(--font-text-xs-line-height);
+}
+
+.df-canonical-finding-intro {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.df-canonical-finding-intro > .df-report,
+.df-canonical-remediation .df-report {
+  max-width: 76ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-text-md-size);
+  line-height: var(--font-text-md-line-height);
+  font-weight: var(--font-text-md-weight);
+}
+
+.df-canonical-remediation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-secondary);
+}
+
+.df-canonical-remediation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.df-finding-disclosure > summary h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-text-emphasis);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.df-finding-disclosure {
+  min-width: 0;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.df-finding-disclosure > summary {
+  padding-block: 14px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.df-finding-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.df-finding-disclosure > summary svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.df-finding-disclosure[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .df-finding-disclosure {
+    --df-disclosure-motion: var(--transition-duration-relaxed, 300ms)
+      var(--ease-basic, ease);
+  }
+
+  .df-finding-disclosure > summary svg {
+    transition: transform var(--df-disclosure-motion);
+  }
+
+  @supports selector(details::details-content) and
+    (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    .df-finding-disclosure::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      min-block-size: 0;
+      overflow: clip;
+      transition: none;
+    }
+
+    .df-finding-disclosure[data-animate]::details-content {
+      transition:
+        block-size var(--df-disclosure-motion),
+        content-visibility var(--df-disclosure-motion) allow-discrete;
+    }
+
+    .df-finding-disclosure[open]::details-content {
+      block-size: auto;
+    }
+
+    /* Make opened content focusable immediately; only delay hiding it on close. */
+    .df-finding-disclosure[data-animate][open]::details-content {
+      transition-property: block-size;
+    }
+  }
+}
+
+.df-canonical-technical-report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 8px 16px;
+  container: technical-report / inline-size;
+}
+
+.df-canonical-detail
+  .df-canonical-technical-report
+  .df-repository-finding-evidence {
+  gap: 32px;
+}
+
+.df-canonical-technical-report .df-finding-report-body > .df-report,
+.df-canonical-evidence-stack > .df-report,
+.df-canonical-assessment > .df-report,
+.df-confidence-explanation,
+.df-attack-path-groups > .df-report {
+  max-width: 76ch;
+}
+
+.df-confidence-explanation:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-ring);
+  outline-offset: 4px;
+}
+
+.df-attack-path-groups,
+.df-canonical-evidence-stack,
+.df-canonical-assessment,
+.df-attack-path-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.df-attack-path-groups {
+  gap: 20px;
+}
+
+.df-assessment-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.df-assessment-level {
+  color: var(--color-text-secondary);
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+}
+
+.df-assessment-level::first-letter {
+  text-transform: uppercase;
+}
+
+.df-evidence-facts-frame {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.df-evidence-facts {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.df-evidence-facts tr + tr {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.df-evidence-facts :is(th, td) {
+  padding: 10px 14px;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.df-evidence-facts th {
+  width: 9rem;
+  padding-inline-end: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-text-xs-size);
+  line-height: var(--font-text-xs-line-height);
+  font-weight: var(--font-text-xs-weight);
+}
+
+@container technical-report (max-width: 520px) {
+  .df-evidence-facts tr {
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
+  .df-evidence-facts :is(th, td) {
+    width: auto;
+    padding: 0;
+  }
+
+  .df-attack-path-group .df-evidence-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+@container finding-detail (max-width: 800px) {
+  .df-finding-layout {
+    grid-template-areas: "heading" "properties" "report";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: 28px;
+  }
+
+  .df-finding-properties {
+    position: relative;
+    padding: 16px 16px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+  }
+
+  .df-finding-properties-primary,
+  .df-finding-properties .df-finding-metadata {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  .df-finding-properties-primary {
+    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  }
+
+  .df-finding-properties-primary > .df-finding-metadata {
+    display: contents;
+  }
+
+  .df-finding-properties[data-expanded="false"] .df-finding-properties-details {
+    display: none;
+  }
+
+  .df-finding-properties-toggle {
+    display: flex;
+    align-self: center;
+    margin-block: 0 -40px;
+    background: var(--color-surface);
+  }
+}
+
+@container finding-detail (max-width: 480px) {
+  .df-finding-properties .df-finding-metadata {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
