@@ -1,21 +1,33 @@
-# Codex Plugin Lab
+# Codex Research & Engineering Lab
 
-Snapshot of the Codex plugins present on 2026-11-30. The previous collection has been replaced by the current local plugin packages. The snapshot contains **85 package variants** and **70 distinct marketplace entries**.
+A plugin marketplace for people who use Codex to build software and do research. The collection grew out of GPU engineering. It now covers work from choosing an experiment or formalizing a proof to building an app and writing up results.
 
-Packages are stored under `plugins/<source>/<name>/`; their manifests, skills, assets and runtime files are retained. Variants with the same name are kept separately:
+## Find a plugin by task
 
-- `logic`: 2
-- `openai-bundled`: 7
-- `openai-curated`: 13
-- `openai-curated-remote`: 28
-- `openai-primary-runtime`: 5
-- `personal`: 29
-- `qcc-local`: 1
+| What you want to do | Where to start |
+| --- | --- |
+| Split work between agents and choose a test that catches the failure you care about | [Agent Workflow](plugins/personal/agent-workflow/) |
+| Build a web app and test its interface in a browser | [Build Web Apps](plugins/personal/build-web-apps/) |
+| Profile a CUDA workload, tune beam search, or run an experiment on Kaggle, Molab, or a TPU | [GPU Engineering](plugins/personal/gpu-engineering/), [Beam Search](plugins/personal/beam-search/), [Compute Platforms](plugins/personal/compute-platforms/) |
+| Choose a research direction, formalize a proof in Lean, or reason about shortest paths | [Research Methods](plugins/personal/research-methods/), [Lean](plugins/personal/lean/), [BFS](plugins/personal/bfs/) |
+| Investigate a dataset and share the findings in a workbook or a slide deck | [Data Analytics](plugins/openai-curated-remote/data-analytics/), [Spreadsheets](plugins/openai-primary-runtime/spreadsheets/), [Presentations](plugins/openai-primary-runtime/presentations/) |
+| Draft a scientific paper, edit a document, or compile LaTeX | [Scientific Writing](plugins/personal/scientific-writing/), [Documents](plugins/openai-primary-runtime/documents/), [LaTeX](plugins/openai-bundled/latex/) |
 
-The root [marketplace](.agents/plugins/marketplace.json) selects one package for each name. An explicitly enabled package takes precedence; ties prefer personal packages, then the remaining sources as recorded in the inventory. Other variants remain in `plugins/` and are described in [PLUGIN_INVENTORY.json](PLUGIN_INVENTORY.json). The `enabled_in_config` flag reflects explicit local Codex configuration only: `null` means no explicit entry, not that a plugin is disabled. Configured plugins for which no cached package was available are listed separately in that inventory.
+The [full marketplace catalog](.agents/plugins/marketplace.json) lists every installable plugin name and its package path.
 
-Use the repository as a Codex marketplace in the usual way. A marketplace entry makes the files available for installation; it does not reproduce account connections, access tokens, app-service backends or built-in Codex runtime services. Some plugins require those services or external dependencies. Disabled and cached packages are included for a faithful inventory, but are not thereby enabled in Codex.
+## Install a plugin
 
-Package licenses are recorded in their own manifests and included license files. Personal, third-party and platform packages retain their original ownership and terms; no single repository-wide license is asserted for every package. Generated Python caches, transient installation/backup folders and the duplicate `latest` alias are excluded. Authentication settings and account credentials are not exported.
+To install Agent Workflow with the Codex CLI, add the marketplace and select the plugin.
 
-`PLUGIN_FILES_SHA256.json` records the byte-level SHA-256 of every exported plugin file. Run `python scripts/verify_snapshot.py` from the repository root to verify the inventory, hashes and marketplace paths.
+```sh
+codex plugin marketplace add TryDotAtwo/highload-gpu-codex-lab
+codex plugin add agent-workflow@highload-gpu-codex-lab
+```
+
+Use the same `@highload-gpu-codex-lab` suffix for other entries, such as `research-methods` or `gpu-engineering`. Each plugin's directory contains its manifest and any bundled skills or tools. Plugins that use external services or Codex platform features also require the corresponding connection, local tool, or runtime in your environment.
+
+## What's in the snapshot
+
+The November 30, 2026 snapshot contains **70 marketplace entries** and **85 package variants** from seven sources. The marketplace selects one variant per plugin name, preferring explicitly enabled packages and then personal variants in a tie. The [package inventory](PLUGIN_INVENTORY.json) records every exported variant's source, version, path, and explicit enablement setting. A value of `null` for `enabled_in_config` means the source configuration had no explicit entry. Packages are kept under `plugins/<source>/<name>/` with their own manifests and license terms. Account credentials and connection settings are excluded.
+
+To check a local copy against the [snapshot hashes](PLUGIN_FILES_SHA256.json), run `python scripts/verify_snapshot.py` from the repository root.
