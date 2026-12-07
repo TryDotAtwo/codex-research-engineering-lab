@@ -34,6 +34,12 @@ For an integral universal bound B + C, lowering C by one requires ruling out equ
 
 When audits disagree, match their statements, hypotheses, and source revisions. Carry later corrections through the dependencies they affect. Cite a disputed step by file and equation so a correction reaches the right claim.
 
+## Preserve the continuation interface
+
+If two partial solutions produce the same projected result, identify the state the unchanged continuation actually sees. Do not keep the cheaper prefix merely because its projected output agrees. To discard one prefix for every continuation, show that the retained prefix can reach each outgoing interface of the discarded one for no more cost and then reuse its continuation. If the interface itself admits paid movement, compare after including the cheapest such movement. With a fixed continuation, test that specific suffix instead of requiring universal dominance.
+
+For a regression, keep the start and projected prefix fixed and choose two legal suffixes. In a three-generator graph route with two commuting swaps, one suffix gives costs 16 and 18 for the two orders, while a different suffix gives 16 and 14. The two words reach the same literal endpoint within each comparison. A preferred order independent of the continuation loses in one of them.
+
 ## Surrogate minima and budget tests
 
 When a witness has cost `Q + 2G`, optimizing `Q` alone can select the wrong witness. For example, `(Q,G) = (38,5)` costs 48 and `(40,3)` costs 46. Check `ΔQ + 2ΔG`, including near-minimizers of `Q`. If `Q*` is a lower bound on `Q` and `G ≥ 0`, a strict improvement below budget `U` can only come from `Q − Q* < U − Q*`. This restriction leaves the full-price comparison to prove.
