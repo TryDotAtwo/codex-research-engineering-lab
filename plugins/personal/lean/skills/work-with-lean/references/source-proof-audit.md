@@ -19,18 +19,6 @@ A definition imposing a gate-by-gate protocol mask is a modeling premise. Preser
 
 When a helper assumes a desired property, trace who supplies that assumption in the final theorem. Conditional infrastructure is useful if its outstanding hypothesis remains explicit. Check that the accepted final result discharges it rather than silently treating it as established.
 
-For a construction through lifted, projected, or compiled witnesses, state a costed compiler lemma. A legal certificate for the given input produces a route under the original transition rules, starting at the actual initial state and reaching the exact target. Its price includes every original operation. Carry the same witness into the all-input budget lemma, including any phase, cursor access, and final restoration. For an equality between the model minimum and true distance, also show that every original route gives a model witness of at most its cost. The compiler and the all-input budget suffice for an upper bound.
-
-When an optimizer or dual certificate supplies the price, identify which objective it certifies and the direction of the bound. A certified minimum of the mandatory part is a lower bound on the full model price when the surcharge is nonnegative. To derive an integer cost at most `U − 1`, check that the same decoded witness has a fully paid price less than `U`, or prove an upper bound strictly below `U` by a valid averaging argument. An optimality proof for the mandatory part cannot discharge this compiler and budget obligation.
-
-When transferring an equality argument between witnesses, carry the selection rule and the invariants of each repair as explicit hypotheses. A fact from a minimum with secondary score minimized does not also hold at one with that score maximized. For certificate replay after a rewrite, prove preservation of the unchanged prefix, then derive reachability from the new rules before charging another step. Do not reuse the old reachable set beyond the first modified dependency.
-
-For an integral bound proved with several complete witnesses, derive each residue on the full cost, including endpoint corrections and access. Check the strict inequality against the corresponding weighted feasible floor. Keep auxiliary names used in counting separate from the executable witness. If a simplification reduces the cost, prove that the same executable witness preserves its endpoint and that a simultaneous reduction does not reuse any charged operation.
-
-For a new integer lift of the same terminal residue, prove the exact change of mandatory cost and verify access on the new lift. When two charge counts share events, give the signed balance after removing those events and prove that the remaining supports have the claimed multiplicities. If a bound relies on omitting low-credit representatives, prove that the omissions fit together within one certificate.
-
-When the requested argument is analytic, formalize the construction and the general inequality using the given quantifiers. Keep any permitted finite algebra checks scoped to the lemmas they discharge.
-
 ## 2. Measure the requested domain of a finite certificate
 
 Before timing or expanding a pilot block, determine its mathematical domain. Count separately:

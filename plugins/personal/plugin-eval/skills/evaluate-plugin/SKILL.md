@@ -5,6 +5,8 @@ description: Evaluate a local Codex plugin in engineer-friendly language. Use wh
 
 # Evaluate Plugin
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this skill when the target is a plugin root with `.codex-plugin/plugin.json`.
 
 Use this installation's CLI, `node <plugin-root>/scripts/plugin-eval.js`, for the commands below. When the requested operation and target are known, run it directly. The optional `start` router helps disambiguate an unclear operation.

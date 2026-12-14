@@ -1,0 +1,28 @@
+# Resident SNN inference
+
+## Map a full tick
+
+Fix the graph and its timing contract first. If designing the graph itself, a fragment layout can suggest connectivity. Changing that connectivity in a trained network changes the model. Include current, voltage, threshold, reset and the next tick's spikes in one update. Count only neurons actually advanced, excluding padding.
+
+In the RTX 3070 Laptop experiment, each independent warp held four groups of 128 neurons. A 16 by 16 signed weight tile was reused across eight columns. One FP16 m16n8k16 MMA per group consumed the previous spike fragment and accumulated into a drive initialized from bias. Each lane owned four values per group as two packed pairs. The warp formed all old-spike contributions before replacing any needed spike. A half2 epilogue updated the 16 neurons per lane, tested threshold and formed reset voltages and zero/one spikes in the next input layout. Weights entered before the tick loop. Results left at the end. Added filters, adaptation, unique weights per column or cross-warp edges change this budget.
+
+For an existing kernel, ask whether the same values can stay resident without changing the model. Static indices and short live ranges can remove address arithmetic and spills. Inspect the compiled hot loop. For the four-group case the archived SASS summary has four FP16 HMMA, eight HFMA2 and no explicit shuffles, barriers, shared, local or global loads or stores in the loop. This does not exclude constant operands, initial loading or the final write.
+
+## What the measurements establish
+
+The local SNN project contains `fast_warp_half.cuh` and the following tables under `results/`. These observations describe one laptop and the named graphs.
+
+- `fast_warp/summary.csv`, `fast_warp/finalists.csv`, `fast_warp/sass_final.csv`. The T=4, K=1, state=3, ten-warps-per-block case sustained 2.119 trillion neuron updates/s in the initial series and 1.927 trillion/s in the interleaved final series. The final median was 0.425062 microseconds per tick for 40 SMs × 40 warps × 512 neurons = 819,200 neurons. Timing covered 30,000 ticks per kernel, including initial loads and final stores, excluding allocation and host transfer. The final series interleaved 25 timing runs per configuration. Profiling ran separately. Independent warps do not form one 819,200-neuron connected graph.
+- `hybrid_add/placements_fixed_cta.csv` and `hybrid_add/placements_final.csv`. On the mixed T=12, C=7, E=2 graph, staging two 32-bit weight words per Tensor tile per lane in shared memory moved the kernel from 158 to 128 registers. At 480 warps, the same state digest and 844,800 neurons, throughput rose from 1.343 to 1.441 trillion/s. At capacity, 12 to 16 resident warps per SM changed the number of neurons too. Distinguish the fixed-work result from 1,126,400 neurons at 1.601 trillion/s.
+- `hybrid_ring/global_stride_pilot.csv`. Forty independent writers published one 32-bit word each. Ring strides of 4, 32 and 128 bytes gave 0.664, 1.532 and 1.530 trillion/s. Separating writers was worth testing even though the buffer grew. These were asynchronous samples with potentially different spike histories. Do not prescribe large padding for bulk coalesced reads.
+- `hybrid_ring/relay_final.csv`. At 872,960 neurons, direct versus relay gave 1.450 versus 1.518 trillion/s. At 952,320, direct versus relay gave 1.598 versus 1.066. Check whether the extra warp displaces computation or forces repeated weight reads. Measure freshness when a newer sample can supersede an earlier one.
+
+For communication costs keep the same ports in an own-mask control. Test the smallest independent work that can run between the load and first dependent use. A latest-value channel can lose or repeat spikes by design. Only use it when the requested dynamics allow that. For exact delivery preserve every event, its time, multiplicity and ownership until consumed.
+
+## Connected networks and input cost
+
+When a kernel handles several region counts, compare completion times by warp role. A few spilling warps can determine the block time. Move a small subset of values or shorten their live range before imposing a global register cap. Overlap incoming loads with independent arithmetic. If a binary spike selects between two fixed contributions, consider precomputing the two possible biases. Check the range, rounding and accumulator order for the actual weights. Moving an addition across an MMA can change a threshold crossing.
+
+The connected synthetic desktop RTX 3070 benchmark used 46 blocks, each with 12 compute warps and one relay, for 1,059,840 neurons. Seven runs of three million ticks at seed 37 gave median rates of 1.873 and 1.915 trillion updates/s. The latter schedule selected precomputed biases for four pairs with weights on a 1/64 grid. Its remote masks could be superseded. The local evidence is under SNN/results/region_graph/register_relay/vast_3070/inside_warp_63878452. Compare inside_final/stress_seed37.csv and inside_warptime/cta_tail.csv for timing and the separate warp-tail experiment.
+
+For a trained checkpoint account for input packing, recurrent state, adaptation and readout. In SNN/results/shd/lattice_hotpath_vast_64067059/factors.csv the same checkpoint rose from 0.724 to 0.801 trillion kernel updates/s with one-tick input prefetch and to 0.820 with paired input reads. The combined variant reached 0.822 in the kernel and 0.819 end to end. Caching biases alone slowed that baseline. Keep synthetic resident throughput separate from task throughput. Compare actual predictions if a change can alter spike timing, and preserve the input ordering of an online workload.

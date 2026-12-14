@@ -5,6 +5,8 @@ description: Use when sizing GPU/host/disk memory for beam frontier, capacities,
 
 # Plan Beam Memory
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Build an exact `StaticMemoryPlan` before launching the production depth loop.
 
 ## Separate Budgets
@@ -16,11 +18,13 @@ Build an exact `StaticMemoryPlan` before launching the production depth loop.
 - sort/reduce/scan temporary storage;
 - final materialization and rank exchange;
 - BFS-touch tables;
-- history RAM/disk staging;
+- history records during device exchange, transfer to the host, and storage in RAM or on disk, using the byte size at each boundary;
 - solved-result capacity and collect-all payloads;
 - library/runtime reserve.
 
-Use checked integer arithmetic and actual struct sizes/alignment. Account for double buffering and per-rank replication. Gate both static allocation and non-static runtime reserve against real free memory.
+Use checked integer arithmetic and actual struct sizes/alignment. Compute the peak from buffers live together on each rank during a full-width input-to-output layer, including double buffering. Release selection scratch once the winners no longer depend on it. Reuse a parent slot only after its last local read or remote send has finished using it, or the consumer owns a separate copy. Preserve the old state if rollback still requires it. Gate both static allocation and non-static runtime reserve against real free memory.
+
+For packed parent links, size the index for the largest addressable parent slot on any rank. Include the move and rank fields needed for replay and any reserved codes. Choose the narrowest supported format that fits. A single layout per run simplifies replay. If the layout changes by depth, keep the layout used to write each layer.
 
 ## Owner occupancy and exchange reserve
 

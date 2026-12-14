@@ -5,6 +5,8 @@ description: Use when tuning beam width, outer candidate batch, inference microb
 
 # Tune GPU Beam Profiles
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 ## Name Both Batch Levels
 
 Never write only `B_MICRO` in analysis. Record:
@@ -14,6 +16,12 @@ Never write only `B_MICRO` in analysis. Record:
 
 For Piece Transformer, `B_MICRO`/outer batch and `BEAM_STREAM1_TRANSFORMER_MICRO`/model microbatch are distinct. A large outer slot can require many small Transformer forwards.
 
+If a sparse layer takes time proportional to allocated capacity, count fully
+masked scorer microbatches. Skip an empty forward only if no caller needs its outputs,
+side effects or collective participation. Keep mixed batches and live row order intact.
+Compare selected live candidates and their order on the same input, and time
+the layer including mask checks and synchronization.
+
 ## Sweep Order
 
 When an existing profile matches the hardware, model and workload, start with the measured bottleneck and reuse its verified settings. Use the full sequence when establishing a new profile. A targeted fix needs the affected stage and an end-to-end comparison adequate for the performance claim.
@@ -22,7 +30,7 @@ When an existing profile matches the hardware, model and workload, start with th
 2. Tune model inference microbatch and scorer concurrency in isolation.
 3. Choose accumulator size to reduce downstream jobs without exceeding memory or delaying overlap.
 4. Sweep physical ring slots from two upward using queue-wait evidence.
-5. Sweep shards and downstream concurrency.
+5. When an owner bank is too small, compare a deeper bank with more shards at the same beam width. Account for the resulting ring count, exchange traffic and peak memory. If the trade-off could change the choice, time the feasible layouts on the same full-width layer.
 6. Tune capacity margin, final materialization, history, BFS, and solution buffers separately.
 7. Re-run the whole depth loop.
 

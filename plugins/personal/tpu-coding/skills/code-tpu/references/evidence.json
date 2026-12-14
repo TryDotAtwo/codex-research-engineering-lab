@@ -226,6 +226,16 @@
       "checked_on": "2026-11-21",
       "recheck_when": "Frontier allocation, gather primitives, tile shape or padding changes.",
       "regression_case": "With distinguishable 1,025 physical rows and 256-row windows, the first live lane of the last window must contain row 1,024 and retain absolute ID 1,024. Include a smaller-than-window allocation if supported."
+    },
+    {
+      "id": "D-DONATION-LOOP-COPIES",
+      "status": "documented",
+      "claim": "XLA input/output aliasing and runtime buffer donation describe reuse at the program boundary. Internal loop traffic requires inspecting the compiled body.",
+      "scope": "XLA aliasing contract. The number of internal copies and any timing benefit depend on the compiled workload.",
+      "source_urls": ["https://openxla.org/xla/aliasing","https://docs.jax.dev/en/latest/buffer_donation.html"],
+      "checked_on": "2026-12-02",
+      "recheck_when": "The aliasing contract changes or a new lowering changes the loop copies.",
+      "regression_case": "For a conditional buffer update, check state on accepted and rejected work and collective participation. Use the optimized body and a warmed full-step timing to test a proposed copy reduction."
     }
   ]
 }

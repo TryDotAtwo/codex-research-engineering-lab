@@ -5,6 +5,8 @@ description: Prepare and submit TPU Builders Program activity reports or Google 
 
 # TPU Builders program work
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this skill for TPU Builders membership, monthly activity reports, credit requests, and related onboarding. Read [references/program.md](references/program.md) for the last verified process and links. Reopen the current handbook and forms before acting because fields and policies can change.
 
 ## Activity reports

@@ -5,6 +5,8 @@ description: Use when validating GPU beam-search correctness, first-solution ver
 
 # Validate Beam Search Results
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 ## Required Layers
 
 1. **Structural:** both ranks started, expected hardware, no fatal/OOM/overflow, requested/effective beam and capacities logged.

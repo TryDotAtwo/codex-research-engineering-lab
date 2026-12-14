@@ -5,6 +5,8 @@ description: Use when optimizing, benchmarking, quantizing, exporting, or valida
 
 # GpuNeuralInference
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Router for model execution. Use HighloadGpu for generic CUDA/profiling and GpuBeamSearch for frontier/search pipeline semantics.
 
 ## Route
@@ -13,6 +15,8 @@ Router for model execution. Use HighloadGpu for generic CUDA/profiling and GpuBe
 - QKV/attention/FFN/residual/LayerNorm fusion and persistent scheduling: `optimize-transformer-hot-paths`
 - FP32/FP16/NVFP4/MXFP4 artifacts and SM120 kernels: `build-blockscaled-inference`
 - Numerical diagnostics and task-level quality: `validate-inference-quality`
+
+For kernel design, use the register and warp analysis in `write-cuda-hot-paths`. Map the actual MMA result fragment into the vector epilogue and the next input. Check what must be exchanged across lanes and what can stay packed. Preserve the trained connectivity, rounding points and output identities. A change to shared weights or fan-in is a model change.
 
 ## Invariants
 

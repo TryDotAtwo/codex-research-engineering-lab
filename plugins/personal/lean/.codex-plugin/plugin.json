@@ -1,6 +1,6 @@
 {
   "name": "lean",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lean 4 and Mathlib formalization, proof debugging, exact certificates, and source-bound verification evidence.",
   "author": {
     "name": "Personal"

@@ -5,6 +5,8 @@ description: Use when tuning beam width, outer candidate batch, inference microb
 
 # Tune GPU Beam Profiles
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 ## Name Both Batch Levels
 
 Never write only `B_MICRO` in analysis. Record:

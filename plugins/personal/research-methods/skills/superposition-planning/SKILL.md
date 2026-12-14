@@ -5,6 +5,8 @@ description: Use when the user requests Superposition Planning, Суперпоз
 
 # Superposition Planning
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Plan a decision tree through three separate phases at every scope. This is a planning aid, not a truth test. Use the user's language, stable path IDs (`[1]`, `[1.1]`, `[1.1.1]`), and the following state contract. Read [the worked example](references/example.md) when a nested transition needs clarification.
 
 ## State and response contract

@@ -1,6 +1,6 @@
 {
   "name": "gpu-engineering",
-  "version": "0.1.16",
+  "version": "0.1.31",
   "description": "GPU architecture, CUDA implementation, inference quality, profiling, and performance measurement skills.",
   "author": {
     "name": "Local developer"

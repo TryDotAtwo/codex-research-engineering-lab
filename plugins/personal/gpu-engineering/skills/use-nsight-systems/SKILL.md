@@ -5,6 +5,8 @@ description: Use when analyzing GPU timelines.
 
 # Use Nsight Systems
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use Nsight Systems for stream idle gaps, CPU launch/sync blocks, and NCCL/compute overlap.
 
 ```bash

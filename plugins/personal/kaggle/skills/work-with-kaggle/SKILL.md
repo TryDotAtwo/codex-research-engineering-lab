@@ -5,6 +5,8 @@ description: Use when the user asks Codex to work with Kaggle, kaggle.com, Kaggl
 
 # Work With Kaggle
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this skill whenever the task involves Kaggle notebooks, kernels, datasets, or GPU validation runs.
 
 ## Project Memory First

@@ -5,6 +5,8 @@ description: Use when choosing GPU stack boundaries.
 
 # Choose Stack Boundaries
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Default split:
 
 | Layer | Owner |
@@ -23,6 +25,12 @@ Rust session as the owner of rank supervision, reusable plans, cancellation,
 and terminal results. C++ owns device contexts, model handles, streams, events,
 graphs, NCCL, and launch ordering inside a compute stage. Use a coarse,
 versioned ABI with explicit capabilities, data lifetimes, and error propagation.
+
+When cancellation can race with preparation or backend handoff, give one
+owner the decision to accept cancellation or transfer the request. Once it
+accepts cancellation, preparation must finish without launching ranks or a
+fallback. After handoff, report the receiving backend's actual cancellation
+capability.
 
 Represent user choices, resolved capacities, and process launch identity as
 different types. For example, a requested width can be `Exact(u64)` or

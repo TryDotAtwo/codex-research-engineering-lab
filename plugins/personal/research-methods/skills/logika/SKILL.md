@@ -16,6 +16,8 @@ description: >
 
 # Logika / Логика
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Choose the instruction language from the text or exercise being analyzed. If no
 source text is present, use the user's requested language, otherwise the language
 of their request. Explicit language instructions take precedence.

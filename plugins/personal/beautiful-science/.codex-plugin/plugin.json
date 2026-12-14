@@ -1,6 +1,6 @@
 {
   "name": "beautiful-science",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Evidence-based choices for scientific research paths: continue, test, redirect, or park with scope and costs explicit.",
   "skills": "./skills/",
   "interface": {

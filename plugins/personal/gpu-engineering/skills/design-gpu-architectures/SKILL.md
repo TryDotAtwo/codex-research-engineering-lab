@@ -5,6 +5,8 @@ description: Design or audit a complete CUDA/GPU execution architecture before i
 
 # Design GPU Architectures
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Build an architecture that can be implemented without inventing missing semantics. The result must be explicit about data, ownership, readiness, capacity, and evidence. Do not confuse a plausible proposal with an accepted design or an implemented system.
 
 ## Read The Relevant Guidance
@@ -26,7 +28,7 @@ Build an architecture that can be implemented without inventing missing semantic
 2. Freeze semantics before scheduling: exact output, approximation policy, duplicate identity, ordering, determinism, collision policy, termination, and failure behavior.
 3. Name every unit of work and give its formula: logical element, model microbatch, producer slot, downstream batch, ring, shard job, rank-local frontier, global frontier, and finalization unit. Never let one name or counter silently mean two physical resources.
 4. Design one producer-consumer boundary at a time. For every boundary define the representation, valid range, producer, publication event, consumer, reuse condition, and overflow behavior.
-5. Lay out all persistent and scratch memory before choosing kernels. Compute exact bytes using real ABI sizes, alignment, library temporary storage, replication, and double buffering.
+5. Derive the hot layout from one useful update. Assign inputs, current state, accumulators and outputs to lanes and register fragments. Follow one result into the next consumer. Then decide which values cross a warp, a block and a device. Use the [locality analysis](references/dataflow-and-memory.md#start-inside-one-warp) before fixing global buffers. Size persistent and scratch bytes from the surviving layout, including alignment, library storage, replication and buffering.
 6. Map work to resources: dense algebra to tensor-core libraries; irregular transforms, sort, scan, select, and compaction to CUDA/CCCL; transfers to copy engines and NCCL. Overlap jobs only where their resource demands and dependencies permit it.
 7. Define the readiness-driven job graph, its CUDA Graph templates, host/device dispatcher responsibilities, and the single point where a global barrier or finalization is semantically required.
 8. Define rank ownership separately from local sharding. Group communication into contiguous destination ranges and make collective ordering and capacities explicit.

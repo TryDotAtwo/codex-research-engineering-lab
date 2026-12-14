@@ -49,5 +49,5 @@
   "name": "nvidia",
   "repository": "https://github.com/NVIDIA/skills",
   "skills": "./skills/",
-  "version": "1.4.0+personal.1"
+  "version": "1.4.0+personal.2"
 }

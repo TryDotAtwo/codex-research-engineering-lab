@@ -5,6 +5,8 @@ description: Use when writing or optimizing CUDA kernels, memory layouts, and GP
 
 # Write CUDA Hot Paths
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Primary skill for CUDA code-writing. Hot paths are fixed-capacity, allocation-free, profiler-driven, and explicit about layout, alignment, ownership, and synchronization.
 
 ## Workflow

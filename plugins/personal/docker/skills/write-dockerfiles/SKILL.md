@@ -5,6 +5,8 @@ description: Use when writing Dockerfiles.
 
 # Write Dockerfiles
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use official Dockerfile reference: https://docs.docker.com/reference/dockerfile/
 
 ## Rules

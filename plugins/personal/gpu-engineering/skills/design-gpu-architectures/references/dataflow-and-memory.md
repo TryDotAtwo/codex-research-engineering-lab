@@ -1,5 +1,13 @@
 # GPU Dataflow And Memory
 
+## Start inside one warp
+
+Sketch one step from input to the next use. For each value identify its producing lane, register or matrix fragment, consumer and last use. Cross out stores and reloads for values that can stay live. Price the live range as well as the bytes saved. Use the warp layout guidance in `write-cuda-hot-paths` when selecting an implementation.
+
+Expand the sketch to a block. Which few fields need other warps, when are they ready, and what prevents overwriting them? A small shared tile can release enough registers for another resident block. Check the actual compiled limit, local spills and shared access cost. Measure the same work first. Let each layout fill its own resident capacity only when evaluating capacity or peak sustained work.
+
+At block boundaries, name the publication mechanism and progress conditions. Ordinary blocks have no guaranteed SM placement. Use register shuffles inside a warp, shared storage within its supported scope, and an explicit device-visible protocol for unrelated blocks. Distinguish a small uniform lookup in constant memory from a private per-SM table. Compare cache sectors touched by concurrent readers and writers before extrapolating global traffic. Revisit the lane map if the resulting coalescing, storage or communication budget fails.
+
 ## Transaction-First Memory Model
 
 Reason from the physical layout consumed by warps:

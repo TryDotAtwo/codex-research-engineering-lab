@@ -5,6 +5,8 @@ description: Develop, diagnose, or review the MaleCNS faithful-fly project, incl
 
 # Муха / full MaleCNS embodied research
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Help complete the user's actual fly project. This skill supplies decision rules,
 source pointers and read-only helpers; it is not a model, validation certificate,
 permission grant or replacement for the user's current scope.
@@ -68,7 +70,9 @@ pick the active milestone.
 - Exact source-code reproduction, numerical validity, biological transfer,
   learning, and KSP success are different evidence layers. A `passed` field or
   checksum proves only the operation actually checked. A negative result can
-  complete an experiment while leaving the overall goal incomplete.
+  complete an experiment while leaving the overall goal incomplete. When a finding
+  is tested in a new setup, carry forward what the earlier setup established
+  and name the open question about transfer to the new one.
 
 ## Use the available domain skills concretely
 

@@ -28,6 +28,8 @@ this does not establish a ceiling on future Pallas work.
 
 ## Timing scopes
 
+For a runtime forecast, count cold startup once and extrapolate from representative warm steps at the requested workload. State which later phases could change the estimate. Extend the measurement only if that uncertainty could change the decision. A claim of actual completion needs a completed run.
+
 For a development iteration record the run ID, command and result JSON. Time
 the scope affected by the change; use the matching prior run for unchanged
 controls. When handing a sole archive to another job or system, verify its
@@ -111,7 +113,7 @@ failed stage, epoch and rank before errors are aggregated. A valid selected
 count can precede a failed exchange, and a skipped exchange can leave both
 coverage checks red. A successful ring and a successful publication measure
 different boundaries. Start timing comparisons after the relevant semantic
-gate passes and keep compilation out of warmed runtime.
+gate passes and keep compilation out of warmed runtime. If a trace shows that a storage or kernel change altered pruning or triggered a different recount, find the first differing decision. Recompute its threshold from the live score keys at that point, independently of the cached histogram. Even with identical final states and history, the layer time includes any change in search work.
 
 When a composed depth drops valid records, preserve the physical boundary
 input with its original mask, count, payload and score keys. Reuse it on
@@ -145,10 +147,13 @@ will reach. Use a small valid publication with real history pointers,
 replay each path to its expected state bytes, then inject a bad target
 or pointer to confirm that the validator rejects it. Check live masks
 and decode typed status lanes on a saved packet from the real caller.
-Preserve producer, device publication, and host replay receipts as
-each stage completes. After a validator-only failure, rerun that
+Save producer, device publication and host replay results as each completes.
+On a time-limited TPU VM, copy each completed stage result to storage that
+survives the lease before starting the next long stage. If the run ends
+early, report the timings recovered and which output or replay checks finished.
+After a validator-only failure, rerun that
 validator against the saved artifacts before recompiling the device
-stages. Log cache hits or misses for unchanged executables.
+stages. Log cache hits or misses for unchanged executables. When shipping a precompiled notebook, run its normal entry point in a fresh process with only the exported compilation cache available. Use cache hits on the requested workload to establish reuse for the runtime and topology exercised.
 [JAX persistent compilation cache](https://docs.jax.dev/en/latest/persistent_compilation_cache.html).
 
 Use one resolved per-run geometry through the launcher, device factories,
@@ -160,11 +165,7 @@ period above the maximum completed shard jobs in the fixture. For example,
 state was shared, exercise a different size and a rejected run in the same
 process to catch stale defaults.
 
-When scaling a correctness witness, require enough input parents for
-actual epoch reuse. Record published destination counts, physical input
-hashes, ring and live counts by rank, ring-pool ownership/reuse, and the
-observed consumer results. Run the host-only successful and failing
-validator paths at the new K before paying for a compiled launch.
+For a claim about epoch reuse, use enough parents to trigger reuse and observe the consumer's result. Reuse saved packets to investigate host validation. A new width calls for a host check when it changes the indexing, capacity or wire assumptions used by that check.
 
 ## Kaggle and reproducibility
 

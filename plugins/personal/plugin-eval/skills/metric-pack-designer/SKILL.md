@@ -5,6 +5,8 @@ description: Design custom metric packs for plugin-eval so teams can add local e
 
 # Metric Pack Designer
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this skill when the user wants to extend `plugin-eval` with a local rubric.
 
 ## Workflow

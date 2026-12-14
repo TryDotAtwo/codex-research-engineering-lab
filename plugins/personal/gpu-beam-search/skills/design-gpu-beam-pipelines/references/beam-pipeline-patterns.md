@@ -23,14 +23,6 @@ Prefer deterministic bulk primitives:
 
 Fine-grained global hash insertion can combine random traffic, contention, capacity ambiguity, and nondeterminism. Use it only with evidence and an explicit overflow contract.
 
-## GPU-Native Frontier Layout
-
-- Keep frontier states, keys, payload indices, and candidates in a few flat, aligned SoA arenas. A logical shard or bucket is a sorted or radix-partitioned range, not a page list or pointer-linked container.
-- Prefer deterministic bulk sort, partition, scan, and compaction even when this adds another linear pass. Do not avoid a cheap GPU sort by importing CPU container or allocator patterns.
-- Sort compact keys and indices when moving full states through every radix pass would waste bandwidth; gather the chosen states once afterward.
-- Read offsets or other metadata once per grouped run or tile and reuse them across the work unit. A directory fitting in L2 does not justify per-candidate scattered reads.
-- Accept indirection or random traffic only after target-hardware profiling shows memory transaction efficiency and an end-to-end win.
-
 ## Multi-Rank Meaning
 
 Log both local and global values. In an even two-rank split, a local frontier of `beam / 2` can be exactly correct. Verify the all-rank sum and ownership mapping before diagnosing underfill.

@@ -5,6 +5,8 @@ description: Use when designing GPU frontier expansion, scorer-to-selection flow
 
 # Design GPU Beam Pipelines
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Load `references/beam-pipeline-patterns.md`. For CayleyPy/MultiGPUBeamSearch also load `references/cayleypy-stream-contract.md`, `references/beam-experiment-ledger.md`, and `references/beam-failure-catalog.md`.
 
 ## Define Ownership First

@@ -40,6 +40,8 @@ communication and the bottleneck rank. Requested parameters alone do not
 establish the steady geometry. Keep startup, admission, probe and application
 times separate. A censored probe contributes only its validated completed work.
 
+Under a shared tuning deadline, allow for measured startup and enough useful work to compare a candidate with its reference. If the full set cannot fit, compare fewer candidates or reuse compatible warm workers when the target is warm execution. If no comparison finishes, keep the fallback and report that the relative speed is unknown.
+
 For a ranked geometry change, use the same candidate work, live storage
 constraints, artifact, topology and warmed transport. Vary queue width,
 active lanes and retry recovery separately, or cross them in a small

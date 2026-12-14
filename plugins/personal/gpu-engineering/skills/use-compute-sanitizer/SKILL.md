@@ -5,6 +5,8 @@ description: Use when debugging CUDA memory or race errors.
 
 # Use Compute Sanitizer
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 | Symptom | Tool |
 | --- | --- |
 | Illegal/out-of-bounds/misaligned access | `memcheck` |

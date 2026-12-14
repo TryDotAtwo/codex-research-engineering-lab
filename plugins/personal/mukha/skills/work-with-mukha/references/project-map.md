@@ -4,7 +4,7 @@ This project has two active roots. Verify their exact paths in the current sessi
 
 - `D:/Муха` contains the native C++/CUDA/Rust implementation, connectome tools
   and its own documentation.
-- `C:/Users/Иван Литвак/Documents/ChatGPT/Муха` contains current remote
+- `~/Documents/ChatGPT/Муха` contains current remote
   orchestration in `remote_work/`, biological protocols, results and a stage
   ledger in `docs/`.
 - The private HF archive identifies which source, build, inputs and results

@@ -8,6 +8,12 @@ ETag followed by unconditional GETs is not immutable retrieval. For large remote
 Arrow/Feather data, range reads and filtered shards can avoid filling local disk;
 budget RAM, network bytes, caching and result size before launching.
 
+When a large trace could exhaust the output volume, save the computed metrics
+and their time windows before serializing the trace. Record which trace data
+actually finished writing. After interruption, use a prespecified window only
+when the surviving samples cover it for every comparison arm and their timing
+and identity can be established. Leave missing windows open.
+
 A robust extraction publishes a completely written, hashed shard before an atomic
 manifest update. On restart, verify committed parts and handle an orphan from the
 write/commit gap by validating its expected batch/source identity or regenerating

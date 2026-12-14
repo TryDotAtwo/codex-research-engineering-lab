@@ -12,7 +12,10 @@ pointers. Check for newer results and the run's archived revisions.
   process with different step chunks, and compatibility with the intended
   reader. Use a trusted input digest for any migration. Use the original
   build for byte-exact historical replay. For a migrated format, compare
-  the declared state and event outputs.
+  the declared state and event outputs. To exercise a pending delivery on restart,
+  use the saved cursor, delay and update phase to identify an event still due
+  after the snapshot. Compare its delivery with the uninterrupted run. A history
+  ring can remain occupied after delivery.
 - The CPU and CUDA fixtures in `docs/NATIVE_CHECKPOINT_GATE_RESULT_20261120.md`
   and `docs/CUDA_CHECKPOINT_GATE_RESULT_20261120.md` cover bounded setups.
   Each T4 ran its own fixture matrix. Full-graph continuation and inter-rank
@@ -51,6 +54,10 @@ pointers. Check for newer results and the run's archived revisions.
   declared simulation. Record arrived versus accepted input, including
   refractory effects, and use only calibrated units for comparisons to
   recordings. A group cut can justify a narrower test on the archived model.
+  When a stimulus and a pathway cut start together, early divergence can
+  reflect lost baseline drive. For stimulus-specific latency, compare the
+  intact–cut difference under stimulation with the same difference under
+  baseline input at matched times. Reuse suitable saved traces.
 - For Kenyon-cell inference, define the observation operator from a model
   state to measured soma voltage. Evaluate timing, counts, response and
   baseline together on unseen cells or protocols. See

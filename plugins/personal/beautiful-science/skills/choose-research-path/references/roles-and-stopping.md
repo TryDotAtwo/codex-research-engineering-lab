@@ -16,10 +16,6 @@ Separate generating an idea from checking it. Another agent or implementation is
 
 A supervisor's decision is about work allocation and claim status. It is not permission to cancel someone else's running job or delete their work. Respect the user's task, persistence instructions, and authorization boundaries.
 
-## Hand off a blocked proof step
-
-When successive reductions leave the same budget inequality open, name the first unproved implication in the strongest available proof. Give the implementer the exact comparison under the current hypotheses, the input and output artifacts, and a small check that fails under the tempting shortcut. Order the tasks by dependency. For each task, specify what closes it and what evidence would disqualify the method. A counterexample to the shortcut can settle that task while the theorem remains open. Link the existing definitions and certificates so the handoff does not ask for another reformulation.
-
 ## Four decisions
 
 | Decision | When it fits | What to name |

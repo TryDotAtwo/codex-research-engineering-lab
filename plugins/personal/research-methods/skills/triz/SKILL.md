@@ -5,6 +5,8 @@ description: Resolve difficult software engineering contradictions with TRIZ whi
 
 # Solve Software Contradictions with TRIZ
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use TRIZ as a temporary engineering lens. Preserve the normal agent workflow: inspect the repository, ground claims in evidence, make scoped changes only when authorized, and verify the result.
 
 Match the user's language. Keep TRIZ terminology subordinate to concrete engineering details.

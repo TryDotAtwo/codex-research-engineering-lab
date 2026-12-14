@@ -1,9 +1,11 @@
 ---
 name: shorten-cnot-programs
-description: Use when improving this project's shared-basis CNOT synthesizer, auditing or profiling the Rust/CUDA trainer, training or evaluating a full-matrix transformer or action head, generating random walks and diffusion features, comparing verified program lengths, or validating its pinned checkpoint in a native CNOT search consumer.
+description: Use when improving this project's shared-basis CNOT synthesizer, auditing or profiling the Rust/CUDA trainer, training or evaluating a full-matrix transformer or action head, generating random walks and diffusion features, comparing verified program lengths, testing proposed CNOT diameter witnesses, or validating its pinned checkpoint in a native CNOT search consumer.
 ---
 
 # Shorten CNOT programs
+
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
 
 ## Start with evidence
 
@@ -34,7 +36,8 @@ stage17/Python producer.
 | Transformer, Bellman gradient, replay, action approximation | [Learning](references/learning.md) |
 | Random walks from I and location in the group | [Diffusion](references/diffusion.md) |
 | Reproduce or audit a result | [Runbook](references/runbook.md), [source map](references/source-map.md) |
-| Decide which improvement to implement next | [Plan](references/implementation-plan.md) |
+| Explore new synthesis ideas | Use `research-methods:choose-research-path`. Pursue at least three distinct ideas in parallel. Replace any idea after 20 minutes of active work without a proof or a major advance toward the target hypothesis. |
+| Implement a selected improvement | [Plan](references/implementation-plan.md) |
 | Validate a pinned checkpoint in a native search consumer | [Checkpoint consumer](references/checkpoint-consumer.md) |
 
 ## Non-negotiable mathematical meaning
@@ -45,6 +48,7 @@ stage17/Python producer.
 - Known program lengths, including reversed random walks, are upper bounds.
   Exact labels require BFS or a proved matching lower bound. Never restore the
   invalid certificate-suffix distance ranking (`basis_rank_weight`).
+- When carrying a synthesis insight over to the worst-case diameter D(n), state the bridge. For a proposed witness at distance greater than r, first look for an existing circuit of length at most r for that target or a cost-preserving relabeling. Such a circuit rules out the witness. For a general change of basis, include the cost of implementing the transformation and its inverse before using the bound. An upper bound on the diameter needs a construction for every target in the stated gate model. For a lower bound, a counting argument can restrict both sides to targets whose every circuit must satisfy the same gate-role condition. A strict deficit at radius r gives a target at distance at least r+1.
 - Preserve exact V(I)=0, full-matrix inputs and gradients through both sides of
   the selected Bellman branch. Full local backup is not enumeration of GL(n,2).
 - Paid basis preparation/core/uncompute, neural scalar field, action proposal,

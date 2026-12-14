@@ -5,6 +5,8 @@ description: Design or audit a complete CUDA/GPU execution architecture before i
 
 # Design GPU Architectures
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Build an architecture that can be implemented without inventing missing semantics. The result must be explicit about data, ownership, readiness, capacity, and evidence. Do not confuse a plausible proposal with an accepted design or an implemented system.
 
 ## Read The Relevant Guidance

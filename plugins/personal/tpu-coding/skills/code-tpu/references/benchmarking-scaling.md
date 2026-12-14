@@ -28,12 +28,18 @@ this does not establish a ceiling on future Pallas work.
 
 ## Timing scopes
 
+For a runtime forecast, count cold startup once and extrapolate from representative warm steps at the requested workload. State which later phases could change the estimate. Extend the measurement only if that uncertainty could change the decision. A claim of actual completion needs a completed run.
+
 For a development iteration record the run ID, command and result JSON. Time
 the scope affected by the change and reuse the matching prior result for
 unchanged controls. Bind immutable inputs once where their identity matters.
 Check the cheap runtime invariants at the actual caller before a long compile.
 For example, verify the effective DMA chunk, reserve, and a pressure-only
 refresh period measured in completed shard jobs.
+
+On a time-limited TPU VM, copy each completed stage result to storage that
+survives the lease before starting the next long stage. If the run ends
+early, report the timings recovered and which output or replay checks finished.
 
 For a comparison spanning several scopes, distinguish: tracing/lowering/compile; placement/transfers; first
 execution; warmed synchronized device execution; full model; actual chunked
@@ -91,7 +97,7 @@ under the guard. Measure intentional checkpoint traffic separately.
 Keep a stable executable signature during repeated validation and
 record real compile-cache hits. A running VM supplies the same
 hardware allocation. Reuse of the compiled executable also depends on
-the lowered computation, runtime, topology and compiler options.
+the lowered computation, runtime, topology and compiler options. When shipping a precompiled notebook, run its normal entry point in a fresh process with only the exported compilation cache available. Use cache hits on the requested workload to establish reuse for the runtime and topology exercised.
 [JAX persistent compilation cache](https://docs.jax.dev/en/latest/persistent_compilation_cache.html).
 
 ## Kaggle and reproducibility

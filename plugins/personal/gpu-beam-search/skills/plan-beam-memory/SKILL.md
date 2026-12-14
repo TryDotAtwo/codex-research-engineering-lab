@@ -5,6 +5,8 @@ description: Use when sizing GPU/host/disk memory for beam frontier, capacities,
 
 # Plan Beam Memory
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Build an exact `StaticMemoryPlan` before launching the production depth loop.
 
 ## Separate Budgets

@@ -5,6 +5,8 @@ description: Use when scaling CUDA workloads across multiple GPUs, ranks, or nod
 
 # Design Multi-GPU Systems
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use only when a workload needs multiple devices, ranks, or nodes. Keep domain algorithms in their dedicated plugins. Load `references/multigpu-patterns.md` when implementation details are needed.
 
 ## Core Rules

@@ -2,6 +2,16 @@
 
 Let G=(V,E) be a finite directed unit-cost graph, and S a nonempty set of sources.
 
+## Comparing a layer table with a conjecture
+
+A layer table belongs to its edge relation and source set. If a summary
+omits the starting state or the moves, look for them in the original run's
+result, saved input or the constructor it actually used. A default from
+another graph family or matching early layer sizes cannot identify the run.
+A rooted graph isomorphism does justify transfer: it preserves path lengths
+in both directions. In a finite strongly connected graph, the last depth
+from one source is its eccentricity and gives a lower bound on the diameter.
+
 ## Path upper bounds
 
 A walk of length L from S to t proves delta_S(t)<=L, by the definition of a minimum. It does not prove equality. In the graph s->a->t together with s->t, the length-2 path exists but delta_s(t)=1.

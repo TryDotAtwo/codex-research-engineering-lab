@@ -1,6 +1,6 @@
 {
   "name": "highload-gpu",
-  "version": "0.1.0+codex.20260905082405",
+  "version": "0.1.1",
   "description": "General CUDA and high-performance GPU engineering guidance, including Blackwell SM120.",
   "author": {
     "name": "Ivan Litvak"

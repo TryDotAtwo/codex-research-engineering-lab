@@ -5,6 +5,8 @@ description: Use when enabling Docker GPU access.
 
 # Use Docker GPU
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use official docs:
 
 - Docker GPU access: https://docs.docker.com/engine/containers/gpu/

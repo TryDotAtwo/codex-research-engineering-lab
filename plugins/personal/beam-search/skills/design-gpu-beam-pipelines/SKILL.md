@@ -5,9 +5,15 @@ description: Use when designing GPU frontier expansion, scorer-to-selection flow
 
 # Design GPU Beam Pipelines
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use `references/beam-pipeline-patterns.md` for design patterns. For CayleyPy/MultiGPUBeamSearch, use `references/cayleypy-stream-contract.md` for stage semantics, `references/beam-experiment-ledger.md` for a prior configuration, or `references/beam-failure-catalog.md` for a matching failure.
 
-## Define Ownership First
+## Start with one expansion and its consumer
+
+After fixing the exact search rules, map one parent, its moves and the emitted records to registers and lanes. Follow the [warp-to-frontier example](references/beam-pipeline-patterns.md#one-parent-through-the-warp). Derive the block exchange, rank-local layout and global buffer sizes from fields that survive. For TPU use the vector tile and actual layout constraints of the backend.
+
+## Define Ownership
 
 For every buffer and event state who allocates, writes, publishes, consumes, reuses, and frees it. Separate:
 

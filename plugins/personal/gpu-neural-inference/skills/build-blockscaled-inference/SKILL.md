@@ -5,6 +5,8 @@ description: Use when designing offline encoded FP8, MXFP8, MXFP4, or NVFP4 weig
 
 # Build Blockscaled Inference
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Load `references/sm120-blockscaled-inference.md` and, for the historical fixed-shape case, `references/sm120-case-study.md`. For the complete measured campaign also load `references/sm120-low-precision-experiment-ledger.md` and `references/rejected-paths-and-open-gates.md`.
 
 ## Precision Ladder

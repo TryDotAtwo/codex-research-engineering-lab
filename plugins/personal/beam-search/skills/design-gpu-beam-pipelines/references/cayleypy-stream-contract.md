@@ -41,6 +41,9 @@ verify ordered state and parent/move records after redistribution.
 [CUDA final union](https://github.com/TryDotAtwo/MultiGPUBeamSearch/blob/14ed310060999295b8e1068f2c7901200793589e/cuda/dispatcher.cu#L4397-L4432),
 [duplicate winner](https://github.com/TryDotAtwo/MultiGPUBeamSearch/blob/14ed310060999295b8e1068f2c7901200793589e/cuda/stream4.cu#L25-L43)
 
+At CUDA revision `3afd74a`, `BEAM_FINAL_BIRTH_PLACEMENT=1` changes where already selected winners are materialized. Each birth rank retains as many winners as its destination quota allows. Only its surplus requires full states on another rank. Balanced birth counts can therefore yield zero remote full-state responses while requests and history still have their own routes. Record history at the assigned destination slot with the original logical parent and move. For in-place writes, apply the [parent-buffer lifetime rules](../../plan-beam-memory/SKILL.md#separate-budgets). Physical slot numbers can differ between placement policies. The full-state count alone cannot predict elapsed time.
+[CUDA final placement planner](https://github.com/TryDotAtwo/MultiGPUBeamSearch/blob/3afd74a7354c0922546bbf9c2582063db5e14529/src/final_placement.hpp) · [Dispatcher call](https://github.com/TryDotAtwo/MultiGPUBeamSearch/blob/3afd74a7354c0922546bbf9c2582063db5e14529/cuda/dispatcher.cu#L5063-L5093)
+
 Distinguish host control, bulk payload and durable history. At this pin,
 request agreement includes a small device-to-host copy and a stream wait.
 Candidate payloads are exchanged device-side. Compare the readback size,

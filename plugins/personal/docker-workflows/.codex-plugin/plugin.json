@@ -1,6 +1,6 @@
 {
   "name": "docker-workflows",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Docker images, Compose workflows, GPU containers, and debugging skills.",
   "author": {
     "name": "Local developer"

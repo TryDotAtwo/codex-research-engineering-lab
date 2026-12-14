@@ -5,6 +5,8 @@ description: Turn plugin-eval findings into a concrete rewrite brief for a Codex
 
 # Improve Skill
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this skill after `plugin-eval` has already produced findings for a local skill.
 
 ## Workflow

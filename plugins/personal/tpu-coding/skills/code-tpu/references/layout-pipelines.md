@@ -3,6 +3,19 @@
 Checked: 2026-08-31. Use for Pallas block geometry, normalization padding,
 reductions, DMA or VMEM allocation questions.
 
+## Start with the consuming tile
+
+For a TPU hot path, borrow the locality question from a resident CUDA warp. Which values can go straight into the next instruction or iteration? Derive the answer from the TPU core and lowered layout. A CUDA lane count, occupancy rule, cache sector or warp mailbox does not determine it.
+
+1. **Vector and matrix work.** Map each logical element, packed field and validity bit to its tile coordinates and next consumer. Pick trailing dimensions from the vector operation or MXU input and accumulator. Consider whether the output can feed the next epilogue directly. Count tile padding and the permutations, reductions and conversions needed to get there. Preserve the graph and rounding points. Check the cost of transposes and singleton broadcasts on this layout.
+2. **Live state.** Trace one tile from first read to last use. Keep the recurrent state or partial reduction local when possible. Price old and new values that coexist, vector spills, VMEM scratch and pipeline buffers. Use scalar memory for suitable small controls on the chosen backend. Compare a shorter live range or a smaller tile if a resource threshold is crossed. Compiler allocation and required reloads matter more than source-level variable count.
+3. **DMA and exchange.** Issue an eligible transfer early, execute independent work, and wait before the first dependent read. Keep a source live through send completion and protect the receive slot until its last consumer. A small descriptor can replace a full record only if the receiver can recover the exact value. Preserve order and common failure handling in collectives. Latest-value sampling from an asynchronous neural model would lose events in an exact search.
+4. **HBM and full step.** Count full passes, temporary layouts, actual aliases, simultaneous outputs and the largest per-core allocation. Check what survived through the next compiled caller. For instance, a request with four logical words can keep six physical planes live when it aliases a selection buffer. Slicing the first four can retain the original or create a copy. Inspect the producer, routing and materialization together before claiming a saving.
+
+When deciding between shapes, compare the same useful input, valid tail and consumer first. Separate that timing from the largest legal shape of each implementation. Inspect a short relevant trace for overlap and use an untraced synchronized full step for speed. For a memory fault, isolate the first failing allocation and its live predecessors. Equal-sized arrays need allocation evidence to tell them apart.
+
+[TPU execution and vector layout](https://docs.jax.dev/en/latest/pallas/tpu/details.html) · [Pallas distributed transfers](https://docs.jax.dev/en/latest/pallas/tpu/distributed.html)
+
 ## Three shape contracts
 
 Keep logical model dimensions, allocated storage dimensions and kernel tiles
@@ -72,6 +85,13 @@ guaranteed HBM. Default pipelines already stage transfers; explicit double
 buffering or lookahead is an A/B candidate, not an automatic improvement.
 Wait for asynchronous transfers before consuming destinations or reusing
 sources/buffers/semaphores. See [TPU pipelining](https://docs.jax.dev/en/latest/pallas/tpu/pipelining.html).
+
+[Buffer donation](https://openxla.org/xla/aliasing) concerns a computation's inputs
+and outputs. If a trace shows large copies inside a hot loop, locate their producer
+in the optimized loop body. If an admission branch returns an entire unchanged
+buffer, try gating the work count or writes while carrying the buffer once.
+A refused iteration must preserve state and required collective participation.
+Measure the change on the warmed full step; copy events can overlap other work.
 
 Ordinary TPU `pallas_call` grid traversal is sequential lexicographic execution,
 except explicitly parallel multicore dimensions. Consecutive input-window

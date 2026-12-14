@@ -1,6 +1,6 @@
 {
   "name": "gpu-beam-search",
-  "version": "0.1.0+codex.20260828-deep-history-audit",
+  "version": "0.1.1",
   "description": "Design, tune, and validate fixed-capacity GPU beam-search pipelines.",
   "author": {
     "name": "Ivan Litvak"

@@ -12,19 +12,6 @@ Reason from the physical layout consumed by warps:
 - the number of full passes over each byte;
 - read/write amplification caused by materialization or repacking.
 
-Count passes over a whole iteration, not only one incoming batch. If each of
-R batches scans the same H historical records, the cost includes R*H. If each
-batch appends b survivors by rewriting the entire accepted prefix, total prefix
-output is b*R*(R+1)/2 records. Coalescing does not remove this amplification.
-Compare indexed membership, bounded sorted runs, and bulk merging under the
-actual batch-to-history ratio, duplicate rate, load factor, and memory budget.
-
-Across library boundaries, inventory buffer identities: borrowed view, necessary
-layout conversion, ownership copy, and redundant same-layout copy. Removing a
-copy requires a proved lifetime/reuse contract. Count GEMM intermediates and
-adapter buffers as well as final outputs. Logical bytes read/written are not
-measured DRAM bytes; caches and repeated probes require hardware counters.
-
 Do not begin with CPU-style pages, linked nodes, per-object allocation, or pointer chasing. GPU global memory is byte-addressable, but performance is governed by coalesced transactions, locality, and bulk work. A random access is not automatically fatal; it must be isolated, bounded, and measured. A design that can first partition or sort work into contiguous ranges is usually easier to reason about and exchange.
 
 ## Buffer Contract
@@ -170,14 +157,3 @@ Global deduplication, selection, thresholds, and balancing must retain their glo
 ## Host And Disk
 
 Keep Python, CPU reconstruction, logging, and disk writes outside the GPU data plane unless the architecture explicitly needs them. Use preallocated pinned host buffers and asynchronous copies for archival or history. Measure the full drain rate. If the chosen contract forbids backpressure, capacity exhaustion must be an explicit failure, not an unnoticed GPU stall or data loss.
-
-Track archival ownership separately: GPU source may be reused after D2H ends;
-the pinned slot remains owned until its downstream consumer is finished. A
-successful pipe write/flush is a handoff, not evidence of disk or remote-service
-durability. Name timers and commit markers for the boundary actually observed.
-
-For a finite no-backpressure ring, budget maximum outstanding bytes: the maximum
-cumulative production minus cumulative completed consumption over the run,
-including bursts and downstream stalls. A background worker hides latency only
-within this budget; sustained production above consumption eventually exhausts
-any finite ring. Check final drain and failed/stalled-consumer shutdown too.

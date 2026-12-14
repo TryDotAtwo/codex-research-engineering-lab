@@ -1,6 +1,6 @@
 {
   "name": "compute-platforms",
-  "version": "0.1.15",
+  "version": "0.1.25",
   "description": "Workflows for Molab, Kaggle, and TPU compute platforms.",
   "author": {
     "name": "Local developer"

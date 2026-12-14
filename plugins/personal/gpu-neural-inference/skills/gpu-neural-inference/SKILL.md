@@ -5,6 +5,8 @@ description: Use when optimizing, benchmarking, quantizing, exporting, or valida
 
 # GpuNeuralInference
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Router for model execution. Use HighloadGpu for generic CUDA/profiling and GpuBeamSearch for frontier/search pipeline semantics.
 
 ## Route

@@ -34,6 +34,8 @@ If one of these answers is missing, mark it `open`. Scheduling cannot repair und
 
 ## 3. Name Dimensions Before Buffers
 
+Start the physical design [inside one warp](dataflow-and-memory.md#start-inside-one-warp). Derive the smallest useful producer and consumer first, then the block resources and the fields exchanged outside each block. Let that mapping inform global dimensions. Keep enough flexibility to revisit it if capacity or transport dominates.
+
 Define symbols and formulas for every scale. Typical examples:
 
 ```text

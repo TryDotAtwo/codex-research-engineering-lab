@@ -5,6 +5,8 @@ description: Use when reusing Docker images or logs.
 
 # Reuse Docker Images And Log Output
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this skill to keep Docker workspaces clean and observable. Load
 `references/reuse-and-logs.md` when a detailed checklist is needed.
 
@@ -24,8 +26,4 @@ Long-running containers must write useful progress to stdout/stderr so `docker l
 - Use unbuffered Python or explicit flushing for live logs.
 - Use `exec "$@"` in shell entrypoints.
 
-## Review Checklist
-
-- Explain any new image name.
-- Confirm dependency/toolchain cache reuse.
-- Confirm progress is visible through `docker logs` or Compose logs.
+Use the build output to answer a cache-reuse question. Inspect container logs when progress visibility is the question.

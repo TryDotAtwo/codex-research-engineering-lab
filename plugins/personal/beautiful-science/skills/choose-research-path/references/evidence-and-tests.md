@@ -26,38 +26,6 @@ For a suspect bridge, look for the smallest instance where its assumptions break
 
 For computational work, separate generator, certificate, checker, exhaustive coverage, and connection to the intended proposition. A small independent checker can establish a certificate while the generator remains opaque. A list of successful search results is not automatically a complete search or a universal proof.
 
-## Audit a projected cost bound
-
-For a witness w on a reduced instance, write the lifted cost as cost(w) + lift_cost(w). Prove that for each original input x, one witness has lifted cost at most the proposed bound B(x). A bound on the attained reduced minimum controls cost(w) for a minimizing witness. To use it in the original bound, prove the lifting estimate for that witness or bound the cost of a witness in the class where the lift works. Preserve the actual initial state, including a cursor or frame when present, and the exact target. Account for each original operation and justify any reserve shared by multiple charges.
-
-For an integral universal bound B + C, lowering C by one requires ruling out equality at B + C on every input under the certified baseline. A sharper formula for the cost of a fixed witness leaves the all-input selection step open. If an example refutes a sufficient test, record the failed implication and identify which information the test discarded.
-
-When audits disagree, match their statements, hypotheses, and source revisions. Carry later corrections through the dependencies they affect. Cite a disputed step by file and equation so a correction reaches the right claim.
-
-## Surrogate minima and budget tests
-
-When a witness has cost `Q + 2G`, optimizing `Q` alone can select the wrong witness. For example, `(Q,G) = (38,5)` costs 48 and `(40,3)` costs 46. Check `ΔQ + 2ΔG`, including near-minimizers of `Q`. If `Q*` is a lower bound on `Q` and `G ≥ 0`, a strict improvement below budget `U` can only come from `Q − Q* < U − Q*`. This restriction leaves the full-price comparison to prove.
-
-Before counting a discount from an auxiliary upper bound `B`, check that the same valid witness or certified average satisfies the original target after the discount. For integer cost and a target of `U − 1`, a new real upper bound `B − δ` must be strictly below `U`. Where useful, include an independently checked example where the cheaper mandatory cost gives the more expensive completed witness.
-
-## Keep equality witnesses compatible
-
-Attach each equality consequence to its witness and secondary selection rule. A primary minimum can have distinct witnesses that minimize and maximize the secondary cost. Keep separate conclusions unless a common optimizer is proved to exist. A repair sequence can transfer facts if it records the exact change in every budget component and preserves the quantity used by the next argument.
-
-For a local repair, close the new witness under its own zero-cost rules before charging an access step. Replay only the prefix that uses unchanged rules. Check the first paid step against the new closure, and use one negative control where the preceding budget missed a strict gain. Purchases shared inside one replay may be charged once there. Alternative completed witnesses each carry their own execution cost.
-
-## Integer budgets and moving boundaries
-
-When a repair moves the boundary or changes the reference frame, derive the net credit for the new witness. Carry the gross credit, the newly incurred losses, and the paid endpoint terms through the same identity. A lower bound on gross credit in the old frame gives no lower bound on net credit in the new one without a transfer lemma. Use a negative control that isolates the charge introduced by the move.
-
-For a strict improvement of an integer upper bound U, derive the residue of each fully paid witness from its own invariants. A witness with known parity has a smallest possible price at or above U. Compare a weighted upper bound to the weighted sum of these floors. Apply any proved savings to the witness that realizes them. Combine charges or savings counted in different frames only after proving disjointness on a common witness or applying one common averaging rule to every term.
-
-## Reconcile counts that share events
-
-When two costs use some of the same events, identify the common events and their signed contributions to each local balance. Remove the common events before bounding the remaining flow. The absolute net flow and its parity can give a strict integer saving that a maximum of the gross counts discards.
-
-When a certificate allows a choice of representatives, prove that all low-credit representatives can be omitted together within its actual allowance. Bound the total use of each retained item by its credit and carry the unused credit forward. For a change of integer lift, check an instance where eliminating a paid surcharge is exactly offset by added mandatory movement.
-
 ## Empirical falsification
 
 A failed prediction implicates the hypothesis together with auxiliary assumptions, calibration, and design. Test plausible shared artifacts when they could explain the result; do not indefinitely demand unspecified confounds to protect a favorite model. A constrained repair must make new risky predictions and disclose its extra assumptions. Independent fitted constants for every observation can remove predictive content.

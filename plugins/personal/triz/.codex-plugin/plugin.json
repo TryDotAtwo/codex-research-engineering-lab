@@ -1,6 +1,6 @@
 {
   "name": "triz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Resolve software engineering contradictions with a testable, evidence-first TRIZ workflow.",
   "author": {
     "name": "snow-ghost",

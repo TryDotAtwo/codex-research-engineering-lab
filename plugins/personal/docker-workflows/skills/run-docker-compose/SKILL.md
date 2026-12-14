@@ -5,6 +5,8 @@ description: Use when editing Docker Compose.
 
 # Run Docker Compose
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use Compose docs: https://docs.docker.com/compose/ and GPU Compose docs: https://docs.docker.com/compose/how-tos/gpu-support/
 
 ## Rules

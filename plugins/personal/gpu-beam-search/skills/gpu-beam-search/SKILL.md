@@ -5,6 +5,8 @@ description: Use when designing, implementing, tuning, debugging, or validating 
 
 # GpuBeamSearch
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Router for the beam-search domain. Use HighloadGpu for generic CUDA profiling and GpuNeuralInference for model execution.
 
 ## Route

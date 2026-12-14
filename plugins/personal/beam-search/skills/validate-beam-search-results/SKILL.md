@@ -5,6 +5,8 @@ description: Use when validating GPU beam-search correctness, first-solution ver
 
 # Validate Beam Search Results
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use the affected case for a development change and the full set of relevant
 layers for a release or joint acceptance claim. Reuse upstream results on the
 same pinned inputs and executable for unaffected checks. Repeat the dependent
@@ -24,7 +26,7 @@ Report logical expansions or scorer evaluations and physical scorer slots
 separately. Fixed-shape padding can cost work after the logical terminal layer.
 Check actual stopping behavior and record the stopping reason in timing reports.
 
-Intermediate score, top-k, frontier-hash, and rank-correlation checks are diagnostic. The final acceptance metric is replay-valid task output and solution quality.
+When loss improves but solves stall, compare the scorers on the same recorded candidate stream with the original order and deduplication. On layers where pruning occurs, check whether a best reference child survives the actual cutoff. Use each scorer's own search at the agreed budget to establish solve rate and replay-valid solution quality.
 
 For a failing real search, include an exact underfilled layer with known legal
 children and no intended pruning. Verify that each valid unique child reaches
@@ -115,6 +117,12 @@ case through its normal writer, snapshot reader and search entry. Derive the
 packed length from the row count and words per row, and check lane bounds at
 decoding. A direct replay-helper test covers only the last part of that path.
 
+For distributed search, bind the ordered generators and their move IDs at
+graph load. Bind the effective start and target after overrides, when ranks
+receive the request. In a reused session this can happen after startup. Exercise
+equal-shaped jobs that differ in move order or start, and a matching request
+that should succeed. Reuse existing agreement on immutable graph data.
+
 Within one CI run, results can reference a single immutable panel artifact.
 Bind its identity at ingestion. The training result, search manifest, receipt
 and locked comparison may reference the same validated panel and parsed data.
@@ -160,19 +168,6 @@ implementation. Treat an isolated primitive probe, an environment flag and a
 worker count as evidence of their respective scope. Keep any compatibility
 route visible in reports and add a missing-capability case for strict acceptance.
 
-Exercise the actual acceptance validator on a producer-shaped receipt before
-using paid hardware. Check one complete invocation and reject missing or
-duplicate rank evidence, a mismatched ABI, and evidence from another case or
-attempt. Bind every required dispatch to the case's run, source, worker,
-device, and result. Keep logs from repeated invocations separate.
-For a joint verdict, enumerate the required cases across all engine paths
-and apply the evidence contract to each case. A verified CNOT result cannot
-supply missing permutation evidence, or vice versa. Bind the run, source,
-wheel, configuration, observed worker activity and result digest to each
-case. Check the digest during aggregation and use the same parsed body for
-the remaining checks. Require each expected topology and ordered survivor
-digest explicitly. Reject a required case that only reports its requested
-GPU count, even if the rest of the campaign passes. Test that failure, edits
-made after validation and missing data on both sides of a pair.
+Use the existing public search assertion or worker result when it settles acceptance. For a verdict spanning independent runs, associate each required case with its actual backend, participating ranks and observed output once. Reuse that association when assembling the report. If the validator or its input contract changes, exercise the affected case with a producer-shaped result. A successful CNOT run covers only its own search path.
 
 Use cheap 10–100-state small-beam cohorts for regression curves, then a few large-beam/deep confirmations. Preserve all configs, seeds, puzzle IDs, logs, and artifacts needed to reproduce the comparison.

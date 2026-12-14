@@ -40,6 +40,23 @@ using checked arithmetic. For i=0, i=n-2, every parent and every adjacent
 swap in a small S_n, compare against a fresh independent rank. A general
 positional generator or a multiset rank requires its own update proof.
 
+## Exact distance for binary edge swaps
+
+Suppose each unit-cost move swaps the endpoints of one edge in an undirected
+position graph. Two binary states are mutually reachable exactly when each
+connected component has the same number of ones in both states. Within each
+component match surplus ones to missing ones at minimum total graph distance.
+The sum is the exact distance.
+
+Each swap moves at most one token by one edge, so every legal sequence
+costs at least the minimum transport cost. For the converse, orient shortest paths of an
+optimal matching as an integral flow. A positive-flow path from a surplus
+to a deficit starts occupied and ends empty. Swap across any occupied-to-empty
+edge of that path and subtract its unit of flow. The remaining flow has the
+right balance for the new state. Repeat to obtain a shortest word in the
+original swaps. The unit-cost assumption matters. If one move swaps two
+disjoint edges at once, it can move two ones for the price of one.
+
 ## Canonical parents for the full adjacent-transposition graph
 
 In the graph on distinct permutations with all adjacent swaps, relabel the

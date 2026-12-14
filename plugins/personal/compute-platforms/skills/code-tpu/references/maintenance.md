@@ -40,9 +40,9 @@ does not erase or silently relabel raw JSON.
    developer's decision, exercise the affected scenario. Use a fresh context and
    a matched no-skill baseline for a claimed change in agent behavior. Preserve
    the raw input and actual answers; a single pass is not statistical evidence.
-5. Validate the manifest/skill with the available Codex creator validators and
-   run this package's integrity checks and tests. Re-run runnable examples after
-   API changes. Interpretation and local CPU checks remain separately labeled.
+5. Check the affected example, link or evidence in the edited source. Run the
+   checker's own tests when its behavior changes. At release, validate the
+   package being shipped once. Keep CPU and hardware claims scoped to their runs.
 6. Bump strict semantic version for content changes; the local creator's
    cachebuster adds build metadata when refreshing an installed plugin. Publish
    a scoped commit under the current project's authorization and reinstall the
@@ -57,7 +57,7 @@ top-K; ties and insufficient valid candidates; real versus categorical inputs;
 captured/runtime parameters; VMEM rejection; matched-tile versus tuned selection;
 weak/strong/search scaling; stale `pallas_call`/`pl.kernel` examples.
 
-For the preserved original package integrity checks, extract `../assets/source-plugin.zip` relative to this reference file into a task working directory, then run from its root. This checks the bundled source package, not later edits to the standalone installed skill:
+Only when changing or investigating the archived source package itself, extract `../assets/source-plugin.zip` relative to this reference file into a task working directory, then run from its root. This checks the bundled source package, not later edits to the standalone installed skill:
 
 ```text
 python scripts/check_package.py .

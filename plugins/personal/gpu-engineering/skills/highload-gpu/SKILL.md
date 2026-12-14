@@ -5,7 +5,11 @@ description: Use when solving general CUDA, GPU performance, GPU profiling, mult
 
 # HighloadGpu
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Router for general CUDA code-writing and high-performance GPU engineering. Default to a measured single-GPU hot path first. Keep domain algorithms in their dedicated plugins.
+
+For a new hot path, establish the required result and then work outward from one lane and one warp. Use `write-cuda-hot-paths` for the register map, block resources and the first boundary that actually needs communication. Size persistent storage and multi-GPU transport from that design. A known capacity limit can eliminate a design early.
 
 ## Pick The Sub-Skill
 

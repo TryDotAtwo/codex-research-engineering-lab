@@ -79,25 +79,6 @@ Change this order when dependencies require it, but keep every slice independent
 
 ## Acceptance Ledger
 
-For an existing system, first trace one real execution path:
-
-```text
-user configuration -> executable/feature flags -> runtime dispatch
--> library/kernel calls -> completion/output contract -> matching test
-```
-
-Record the source revision, dirty-file scope, and binary/config used by each
-test. A scheduler model, implemented leaf kernel, captured owner graph, and
-production dispatcher are different acceptance scopes. Search actual callers;
-the presence of a type, option, or passing isolated test does not prove runtime
-integration. Recheck findings when another worker changes the inspected code.
-
-Audit synchronization transitively through FFI and utility wrappers, including
-host-returned counts and buffer uploads. Classify semantic layer boundaries,
-host waits, GPU event dependencies, and device-team rendezvous separately.
-Moving a collective onto the GPU removes neither its participants nor its
-ordering constraints. Capture success is not proof of overlap in a real run.
-
 For every slice record:
 
 ```text
@@ -137,19 +118,12 @@ At minimum cover:
 - event visibility, bank reuse, and stale metadata across iterations;
 - one-rank protocol path;
 - at least two ranks with asymmetric and empty-peer traffic;
-- asymmetric startup/allocation failures, a delayed rank, and repeated slot reuse;
 - complete iteration and multi-iteration semantics;
 - maximum intended capacity or an analytically justified scaled test;
 - Nsight Systems timeline for overlap, gaps, collectives, and host stalls;
 - Nsight Compute for the actual hot kernel only after system correctness.
 
 The target hardware matters. A local RTX build may validate CUDA code generation but not a two-T4 NCCL path, an NVLink topology, or a Blackwell-specific kernel.
-
-When an output crosses a process or service boundary, test the named completion
-contract: GPU source reusable, host copy complete, local file durable, and remote
-artifact committed are different events. Checksums establish byte integrity;
-layer histograms establish counts; neither alone establishes full-state BFS
-identity or uniqueness. Keep those evidence claims separate.
 
 ## Architecture Review Result
 

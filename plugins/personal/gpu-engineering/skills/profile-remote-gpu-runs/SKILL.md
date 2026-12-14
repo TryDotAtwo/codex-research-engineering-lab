@@ -5,6 +5,8 @@ description: Use when collecting reproducible GPU performance evidence on remote
 
 # Profile Remote GPU Runs
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 ## Routing
 
 Use the platform plugin for login, session lifecycle, uploads, execution, persistence, and downloads. Use HighloadGpu only for architecture and profiling decisions.
@@ -35,7 +37,7 @@ on the host when retrieval cannot fit. Verify that a known owned resource
 can still be stopped if the primary runner never publishes its preflight
 outputs.
 
-For a controller-managed rental whose cancellation or runner loss could exceed the authorized spend, use the established unattended stop mechanism. Reuse a verified provider-enforced deadline when its scope covers the instance and associated charges. For a new or changed GitHub stop controller, verify deployment and delivery of its events before handing it that responsibility. GitHub Actions schedule and workflow-run triggers require the
+For a controller-managed rental whose cancellation or runner loss could exceed the authorized spend, use the established unattended stop mechanism. Reuse a verified provider-enforced deadline when its scope covers the instance and associated charges. For a new or changed external stop controller, check that the deadline for the intended lease remains armed after the launching process exits. For a GitHub controller, also verify deployment and event delivery. GitHub Actions schedule and workflow-run triggers require the
 controller workflow on the default branch. Scheduled events can be delayed or
 dropped, so exercise the runner-loss path and keep a deadline mechanism whose
 timing fits the cleanup reserve.
@@ -45,8 +47,7 @@ by each planned target, including vendored headers and workspace members.
 Reject an archive missing a required file in a fixture. Keep dependency
 coverage consistent across the remote payload, any wheel source bundle, and
 the native build fingerprint. Check that a changed dependency invalidates
-the cached binary. Record lazy dependencies and validate the pinned versions
-on the host before expensive work. This gate establishes source staging.
+the cached binary. If a paid launch stalls or fails on a dependency download, stage the remaining runtime dependencies for that workload together before the next rental, or use a matching prebuilt image. Choose a transfer route that can handle the bundle size. On the host, resolve only dependencies that still depend on its environment.
 
 For a new or changed transport, exercise result retrieval before paid compute. Reuse its passing fixture on the same transport and payload contract. Test successful and failed
 remote commands with synthetic artifacts, including recovery of partial logs.
@@ -83,7 +84,7 @@ measured wall and billed clocks, including charges that outlive computation.
 
 For a training-quality curve, record checkpoint identity, accepted/rejected
 updates, examples, evaluation scope and actual elapsed/billed amounts at each
-point. Bind continuation to sampler and optimizer state. Put projections and
+point. For a run that needs to resume, save the latest training weights with optimizer state and data position independently of the validation-best checkpoint. Count updates along the restored model's history when reporting its training progress. Put projections and
 their tariff date alongside measurements. A pilot establishes throughput on its
 sampled workload. The required amount of training is determined by measured
 checkpoint quality.

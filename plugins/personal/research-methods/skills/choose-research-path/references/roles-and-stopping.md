@@ -24,7 +24,7 @@ When successive reductions leave the same budget inequality open, name the first
 
 | Decision | When it fits | What to name |
 |---|---|---|
-| Continue | A live path has concrete progress and a relevant feasible next obligation | The incremental result and reassessment event |
+| Continue | A live path is within its 20-minute window and has a feasible next step toward the target | The incremental result and reassessment event |
 | Bounded test | A specific uncertainty can change the choice | The discriminator, validity conditions, outcome branches, and evidence-derived effort |
 | Change method | The target remains valuable but this method has a diagnosed obstruction or dominated cost | The obstruction, surviving assets, and a materially different mechanism |
 | Park this claim/path | The claim is refuted in scope, currently non-identifiable, infeasible for the objective, or lacks an informative next step | Exact scope being parked and a concrete condition for reopening |
@@ -38,7 +38,7 @@ When successive reductions leave the same budget inequality open, name the first
 3. Estimate resources from that evidence: case count and certificate cost, complexity bound, pilot variance and detectable effect, simulation of the proposed measurement, or the user's actual resource constraint
 4. State observable outcomes and their implications before spending the next allocation
 
-For statistics, use an appropriate prespecified fixed-sample or sequential design; account for dependence, repeated looks, multiplicity, and practical effect size. If variance or feasible effect separation is unknown, estimate it first. Do not fabricate a universal run count, timebox, Bayes factor, or threshold.
+For statistics, use an appropriate prespecified fixed-sample or sequential design; account for dependence, repeated looks, multiplicity, and practical effect size. If variance or feasible effect separation is unknown, estimate it first. The 20-minute rule allocates research effort to an idea. Derive sample sizes and evidentiary thresholds from the question.
 
 For proofs, use a finite obligation or a structural milestone rather than a made-up number of failed attempts. A proof problem can remain difficult and fruitful for a long time. If no resource estimate is possible, say so and offer the smallest useful formalization or feasibility check rather than disguising ignorance as a budget.
 
@@ -54,7 +54,7 @@ Practical review signals:
 - Testing is repeatedly deferred → identify the prerequisite and why it is necessary
 - Each failure introduces an independent rescue assumption → evaluate the revised model and its new prediction
 - Benchmark numbers change without a changed hypothesis → inspect variance, selection, and full pipeline
-- Long work produces checked lemmas, constraints, or tools → recognize progress, even before the final breakthrough
+- A checked lemma or constraint warrants more time when it substantially narrows what remains to establish the target hypothesis
 - A simple model works only after deleting hard cases → restore the target scope or state the narrower claim
 
 Record failed predictions and abandoned branches alongside successes. A compact dated note of the initial expectation and actual outcome prevents hindsight from converting every success into evidence that taste was always right.

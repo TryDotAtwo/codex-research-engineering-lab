@@ -23,11 +23,33 @@ Prefer deterministic bulk primitives:
 
 Fine-grained global hash insertion can combine random traffic, contention, capacity ambiguity, and nondeterminism. Use it only with evidence and an explicit overflow contract.
 
+## One parent through the warp
+
+For a 30-action Q head, consider a warp owning one parent with two inactive action lanes. Compare with a warp spanning several parents if scorer outputs are laid out differently. Prefer the mapping that feeds the next operation without a transpose. For small action metadata the lane responsible can hold the action, score and original ordinal. Stream large parent fields in the fragments actually reused across actions. Do not replicate the full state in every lane by default.
+
+When a warp owns a consecutive run of candidates, compact an already legal mask with a ballot and per-lane rank. All named lanes must execute the vote at a converged point. Compute the global base from exclusive counts in logical producer order when order affects ties. For example, with physical lane IDs 0 through 31 and a valid participation mask:
+
+```cuda
+unsigned live = __ballot_sync(participants, keep);
+unsigned before = __popc(live & ((1u << lane) - 1u));
+if (keep) out[base + before] = record;
+```
+
+This assumes the destination interval is already reserved. The vote preserves order within the warp. An atomic append across warps alone does not establish ordered publication. Preserve the original parent, action and tie fields across compaction. Evaluate required goal hits before pruning as specified by the donor.
+
+Pass counts or compact descriptors between warps. Deduplicate locally only with the same winner and tie policy as the enclosing stage. Resolve duplicates across warps, rings and sibling banks at their mandated boundaries. Separate independently hot control words if sectors contend. Keep bulk peer payloads contiguous. Verify logical records, rounded transfers, lifetime through completion and the ready frontier plus history. A lossy latest-value mailbox cannot carry exact candidates, counts, stop/error agreements or acknowledgements.
+
 ## GPU-Native Frontier Layout
 
 - Keep frontier states, keys, payload indices, and candidates in a few flat, aligned SoA arenas. A logical shard or bucket is a sorted or radix-partitioned range, not a page list or pointer-linked container.
 - Prefer deterministic bulk sort, partition, scan, and compaction even when this adds another linear pass. Do not avoid a cheap GPU sort by importing CPU container or allocator patterns.
-- Sort compact keys and indices when moving full states through every radix pass would waste bandwidth; gather the chosen states once afterward.
+- Sort keys with their original indices and gather selected states afterward.
+  To omit low words from an exact sort, preserve the tie-breaker and check
+  the omitted words across all live entries sharing the retained prefix.
+  A segment with different low words needs the full order before publishing
+  winners, offsets or payloads. In a route/hash/score sort, form segments by
+  route and hash prefix even when scores differ. Compare with the full sort
+  on a forced prefix collision containing masked entries.
 - Read offsets or other metadata once per grouped run or tile and reuse them across the work unit. A directory fitting in L2 does not justify per-candidate scattered reads.
 - Accept indirection or random traffic only after target-hardware profiling shows memory transaction efficiency and an end-to-end win.
 

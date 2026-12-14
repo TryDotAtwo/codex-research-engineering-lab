@@ -1,6 +1,6 @@
 {
   "name": "cnot-research",
-  "version": "0.1.6",
+  "version": "0.1.10",
   "description": "Project knowledge and evidence for paid shared-basis CNOT synthesis, full-matrix transformers, verified search and diffusion experiments.",
   "author": {
     "name": "TheQuantumProject"

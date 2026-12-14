@@ -5,6 +5,8 @@ description: Use when writing, reviewing, compiling, or benchmarking CUDA for co
 
 # Work With SM120 Blackwell
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Load `references/sm120-rtx-pro-6000-blackwell.md` before architecture-specific design. For a long optimization campaign also load `references/experiment-method-and-failure-taxonomy.md` so compile, runtime, component, and end-to-end evidence are not conflated.
 
 ## First Principles

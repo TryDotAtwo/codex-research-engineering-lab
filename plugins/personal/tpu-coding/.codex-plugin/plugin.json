@@ -1,6 +1,6 @@
 {
   "name": "tpu-coding",
-  "version": "0.1.7",
+  "version": "0.1.14",
   "description": "Evidence-backed TPU coding with JAX and Pallas: layout, pipelines, numerical validation and benchmarking.",
   "author": {
     "name": "TPUBeamSearch contributors",

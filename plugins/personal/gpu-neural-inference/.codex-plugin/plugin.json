@@ -1,6 +1,6 @@
 {
   "name": "gpu-neural-inference",
-  "version": "0.1.0+codex.20260905082405",
+  "version": "0.1.1",
   "description": "Optimize and validate MLP and Transformer inference on NVIDIA GPUs.",
   "author": {
     "name": "Ivan Litvak"

@@ -5,6 +5,8 @@ description: Use when the user asks Codex to work with Kaggle, kaggle.com, Kaggl
 
 # Work With Kaggle
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this skill whenever the task involves Kaggle notebooks, kernels, datasets, or GPU validation runs.
 
 ## Project Memory First
@@ -53,6 +55,9 @@ When reporting command output to the user, summarize the important status/versio
 - When a diagnostic is numerical, validate metric presence, domains and
   tolerances in the run's result. Use a separate receipt only if an existing
   consumer or the requested deliverable requires one.
+- For an authorized large checkpoint export, prefer direct upload from the live
+  notebook when it can reach the destination without displacing running work.
+  A relay is useful while the source kernel is busy or lacks a direct route.
 - When exporting verified evidence to a separate archive, freeze the exact
   input bytes and keep the expected manifest digest before uploading. If a
   write response is lost, look up that manifest in the likely committed
@@ -77,7 +82,9 @@ For solver notebooks in this project:
 - Keep build/checkouts and large transient trees under `/tmp` where possible. Use `/kaggle/working` for logs, CSVs, summaries, and final artifacts.
 - Add a preflight cell for large runs: compute local/global beam, world size, shard capacity, Stream1/3/4 guards, static history RAM/disk budgets, and free disk under `/tmp` before clone/build/run.
 - For static-hybrid history, reuse the job's private scratch path. Clean only regenerable history owned by that job after its readers have finished.
-- For long multi-rank runs, stream selected rank logs live while writing full rank logs to disk.
+- For long multi-rank runs, stream selected rank logs live while writing full rank logs to disk. When resuming a notebook, check the
+  executable and arguments used by the resume cell for the requested output.
+  Confirm the first expected message when that phase starts in the normal run.
 - Final cells should summarize results and produce user-useful CSV/PNG artifacts, for example solved counts and solution-length histograms.
 
 ## Torchrun And Multi-GPU Rules
@@ -90,6 +97,8 @@ For solver notebooks in this project:
 - Derive `WORLD_SIZE` from torchrun topology settings, not from `torch.cuda.device_count()` alone.
 - For C++ multi-rank runs, torchrun or Python launchers should only start processes. C++ reads `RANK`, `LOCAL_RANK`, and `WORLD_SIZE`, calls `cudaSetDevice(LOCAL_RANK)`, and creates NCCL communicators itself.
 - H100 and T4 notebooks may differ by CUDA architecture/build directory and hardware-specific config, but should otherwise stay comparable when the user asks for paired notebooks.
+
+For cross-provider training comparisons, use matching timing intervals from the logs. If one rate includes writing checkpoints and the other measures only model updates, report each rate with its scope. Their ratio cannot isolate a hardware speed difference.
 
 ## Monitoring And Stop Rules
 

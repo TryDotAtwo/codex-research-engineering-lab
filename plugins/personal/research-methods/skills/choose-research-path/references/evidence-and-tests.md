@@ -24,6 +24,8 @@ Write the exact quantifiers and dependencies. In H ⇒ P, the proof of the impli
 
 For a suspect bridge, look for the smallest instance where its assumptions break: an articulation point after deletion, a degenerate parameter, a singular limit, a boundary condition, or an omitted orbit. First establish whether this refutes the theorem, only the proof step, or only the implementation.
 
+When a recurrence groups histories across a change of rule, trace one history on each side of the boundary from the original definition. Give the adjacent transitions distinct weights so an index shift affects the result. Compare each contribution with the grouped recurrence. An exact merge must preserve their weighted contributions. A bound may use a common factor if the required inequality holds for both histories.
+
 For computational work, separate generator, certificate, checker, exhaustive coverage, and connection to the intended proposition. A small independent checker can establish a certificate while the generator remains opaque. A list of successful search results is not automatically a complete search or a universal proof.
 
 ## Audit a projected cost bound

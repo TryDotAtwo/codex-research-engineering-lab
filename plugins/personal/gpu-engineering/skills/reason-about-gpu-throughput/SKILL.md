@@ -5,6 +5,8 @@ description: Use when interpreting GPU TFLOP/s, utilization, rooflines, theoreti
 
 # Reason About GPU Throughput
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Do not optimize a ratio before defining its numerator and denominator.
 
 For adaptive tuning windows, stalled optimization campaigns or feasibility

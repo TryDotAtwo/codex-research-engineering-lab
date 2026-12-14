@@ -5,6 +5,8 @@ description: Use when interpreting GPU TFLOP/s, utilization, rooflines, theoreti
 
 # Reason About GPU Throughput
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Do not optimize a ratio before defining its numerator and denominator.
 
 For stalled optimization campaigns or feasibility claims, read
@@ -29,22 +31,6 @@ Never present one as another. Theoretical peak is a ceiling for a compatible ins
 5. Explain the gap between levels using measured bytes, instructions, launches, or idle intervals.
 
 ## Common Traps
-
-For incremental deduplication/merge, derive the cost over the complete layer:
-R scans of H historical records cost O(R*H), and rewriting a prefix growing by
-b records per batch writes b*R*(R+1)/2 records. Sequential access can still lose
-to an indexed lookup because it does much more total work. Measure the relevant
-batch/history ratio, duplicate rate, index load factor, and memory footprint;
-do not declare either sorted merging or random-access hashing universally best.
-
-For GEMM pipelines, list padded instruction work, useful application work,
-intermediate accumulators, epilogue traffic, and library-adapter copies. Occupied
-tensor cores do not establish an end-to-end gain. Label static byte-pass counts
-as logical traffic until hardware counters establish cache/DRAM behavior.
-
-Attribute stalls using a matched search interval and critical-path timeline.
-Summed CUDA API durations across threads/ranks can overlap and are not a
-percentage of BFS wall time. A timeout is censored, not a measured runtime.
 
 - Losing the fastest eligible incumbent while reporting incremental wins on a
   much slower prototype. Keep both comparisons visible with matched scope.

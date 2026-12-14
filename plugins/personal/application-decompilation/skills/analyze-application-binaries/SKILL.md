@@ -5,6 +5,8 @@ description: Decompile and analyze authorized application binaries for maintenan
 
 # Analyze application binaries
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Start with the requested outcome and one connected part of the application. Pick an entry point, the state it must reach, and the evidence that will show it reached that state. Useful boundaries include initialization through the first usable window and opening a resource through its final release.
 
 ## Establish the reference

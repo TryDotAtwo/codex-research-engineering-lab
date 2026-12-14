@@ -1,6 +1,6 @@
 {
   "name": "beam-search",
-  "version": "0.1.14",
+  "version": "0.1.24",
   "description": "GPU beam-search pipelines, frontier memory planning, tuning, and correctness validation skills.",
   "author": {
     "name": "Local developer"

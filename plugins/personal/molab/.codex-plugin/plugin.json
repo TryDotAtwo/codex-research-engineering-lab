@@ -1,6 +1,6 @@
 {
   "name": "molab",
-  "version": "0.1.0+codex.20260924084302",
+  "version": "0.1.1",
   "description": "Operate Molab notebooks through native marimo pairing with safe foreground jobs and artifact persistence.",
   "author": {
     "name": "Ivan Litvak"

@@ -5,6 +5,8 @@ description: Use when solving general CUDA, GPU performance, GPU profiling, mult
 
 # HighloadGpu
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Router for general CUDA code-writing and high-performance GPU engineering. Default to a measured single-GPU hot path first. Keep domain algorithms in their dedicated plugins.
 
 ## Pick The Sub-Skill

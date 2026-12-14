@@ -5,6 +5,8 @@ description: Use when drafting, restructuring, editing, or reviewing scientific 
 
 # Write Visual Research Papers
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Make the result, exact model, assumptions, and strength of evidence clear immediately. Explain the argument with substantive diagrams, equations, tables, and compact prose beside the step they explain. Preserve technical depth; remove repetition rather than mathematical substance.
 
 ## Manuscript workflow integration
@@ -20,7 +22,7 @@ For preparation or substantial editing of an article, book, report, or LaTeX man
 5. Design figures alongside the argument. Give every scheme one precise explanatory job. Prefer native TikZ or SVG for mathematical geometry and exact labels. Use tables for comparisons and counts, equations for identities, diagrams for dependencies and transformations. Put each beside its first substantive explanation.
 6. For algorithmic or HPC claims, apply [asymptotics.md](references/asymptotics.md): time AND memory, scaling variables, communication, imbalance, retained history, expected versus worst case, and measured versus modeled quantities.
 7. Run [figure-qa.md](references/figure-qa.md) on EVERY figure separately at 100–150% of its final size, then inspect EVERY page of the final PDF. Compilation and a contact sheet do not satisfy visual QA. Fix and rerender defects before claiming readiness.
-8. Follow [delivery.md](references/delivery.md). Bind the final source set, build, PDF, and attachments by hashes and version. Distinguish drafted, compiled, visually checked, saved, and published. Obtain publication approval separately from draft approval.
+8. Follow [delivery.md](references/delivery.md). Identify the final source, build and outputs through the existing build record. Reuse its hashes if the delivery requires byte-level provenance. Distinguish drafted, compiled, visually checked, saved, and published. Obtain publication approval separately from draft approval.
 
 ## Evidence boundaries
 

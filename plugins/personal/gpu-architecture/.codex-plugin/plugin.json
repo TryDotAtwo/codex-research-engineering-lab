@@ -1,6 +1,6 @@
 {
   "name": "gpu-architecture",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design and audit complete GPU execution architectures from algorithm semantics through memory, concurrency, communication, and staged validation.",
   "author": {
     "name": "Ivan Litvak"

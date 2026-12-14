@@ -5,6 +5,8 @@ description: Use when optimizing fixed-shape Transformer QKV, attention, FFN, re
 
 # Optimize Transformer Hot Paths
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Load `references/fixed-shape-transformer.md`. For the measured SM120 progression and negative branches also load `references/transformer-hot-path-experiment-ledger.md` and `references/rejected-paths-and-open-gates.md`.
 
 ## Work From The Graph

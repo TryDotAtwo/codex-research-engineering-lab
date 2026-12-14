@@ -1,6 +1,6 @@
 {
   "name": "write-visual-research-papers",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Rigorous visual-first scientific manuscripts with explicit proof boundaries, HPC scaling, and rendered figure QA.",
   "keywords": [
     "scientific-writing",

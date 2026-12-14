@@ -5,6 +5,8 @@ description: Help engineers evaluate a local skill or plugin, explain why it sco
 
 # Plugin Eval
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this as the beginner-friendly umbrella entrypoint for local Codex skill and plugin evaluation.
 
 Use this installation's CLI, `node <plugin-root>/scripts/plugin-eval.js`, for the commands below. When the requested operation and target are known, run it directly. The optional `start` router helps disambiguate an unclear operation.

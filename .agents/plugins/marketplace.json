@@ -89,6 +89,18 @@
       "category": "Productivity"
     },
     {
+      "name": "beauty-and-ideas",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/beauty-and-ideas"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "bfs",
       "source": {
         "source": "local",
@@ -681,6 +693,18 @@
       "source": {
         "source": "local",
         "path": "./plugins/openai-curated-remote/sites"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "snn",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal/snn"
       },
       "policy": {
         "installation": "AVAILABLE",

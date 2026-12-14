@@ -133,6 +133,11 @@ baseline estimate. Use hardware counters for physical link traffic.
 Check count copies, waits, payload completion, and consumer readiness
 on the timeline before claiming overlap.
 
+For a scheduler that predicts transfer cost, associate each observed batch
+with its source, destination and size. Use the elapsed time for comparable
+batches on that route, or fit startup and per-byte costs from different sizes.
+Adding a per-byte charge to a measured batch total counts transfer work twice.
+
 ## Distribution and rank-local capacity
 
 - Define a canonical exact key, a deterministic owner map, and the storage
@@ -147,9 +152,12 @@ on the timeline before claiming overlap.
   of the resource that fails.
 - A reversible bucket or page mapping can spread structured keys while
   retaining compact owner addresses. Account for partial final stripes and
-  non-power-of-two rank counts, measure added exchange, and keep the admitted
-  map fixed for a job. Changes to an active map require a coordinated complete
-  ownership migration. Pass an immutable, versioned descriptor with the job.
+  non-power-of-two rank counts and measure added exchange. Keep each map
+  version immutable and coordinate a complete migration before switching.
+  When considering a repeat migration, use fresh layers on the current map
+  and the observed transfer cost for a comparable route and payload. Switch
+  for speed only if the expected saving on the critical rank over the remaining
+  work pays for the move and temporary storage fits.
 - Separate capacity admission from throughput control. Bound production by
   validated queue and receive capacity. Recover a reduced batch after quiet
   epochs with rank agreement and hysteresis. Preserve work exactly across
@@ -179,6 +187,11 @@ communicator only after all ranks agree on the generation and report success.
 On any failure invalidate the whole generation. Publish success only after the
 agreement. A supervisor still needs a bounded escape if a peer exits before it
 can vote.
+
+A rank leader can exit while a descendant still holds a port or device. Keep
+ownership of the attempt's process group through cleanup. If its numeric ID
+can be reused, terminate the owned group before releasing that identity.
+An early leader exit with a child holding a socket tests this boundary.
 
 Before any rank chooses between reuse and NCCL construction, reserve and
 identify its local handle and agree on the branch across ranks. Bind reuse to

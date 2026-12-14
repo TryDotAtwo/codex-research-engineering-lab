@@ -5,6 +5,8 @@ description: Use when comparing FP32, FP16, FP8, NVFP4, MXFP4, or fused inferenc
 
 # Validate Inference Quality
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 ## Reference Ladder
 
 - original FP32 weights/execution as oracle where available;

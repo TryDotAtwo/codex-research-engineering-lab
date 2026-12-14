@@ -5,6 +5,8 @@ description: Use when helping with NRNU MEPhI HPC, ssh mephi, vokirova, basis, k
 
 # MEPhI HPC Work Rules
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use this skill before giving or running commands for MEPhI HPC work.
 
 For detailed command templates, storage notes, partition details, and source

@@ -1,6 +1,6 @@
 {
   "name": "docker",
-  "version": "0.1.0+codex.20260605110459",
+  "version": "0.1.1",
   "description": "Docker, Compose, BuildKit, and GPU container guidance.",
   "author": {
     "name": "Ivan Litvak"

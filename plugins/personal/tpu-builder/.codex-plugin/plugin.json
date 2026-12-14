@@ -1,6 +1,6 @@
 {
   "name": "tpu-builder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Prepare evidence-backed TPU Builders activity reports and Google Cloud credit requests.",
   "author": {
     "name": "TPUBeamSearch contributors",

@@ -1,6 +1,6 @@
 {
   "name": "application-decompilation",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Decompile authorized application binaries, verify native interfaces and link composition, and validate bounded runtime behavior.",
   "author": {
     "name": "Local developer"

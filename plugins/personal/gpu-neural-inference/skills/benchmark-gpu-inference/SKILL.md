@@ -5,6 +5,8 @@ description: Use when tuning model microbatch, inference concurrency, execution 
 
 # Benchmark GPU Inference
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Load `references/inference-benchmark-contract.md`.
 
 For historical SM120 FFN numbers, also read

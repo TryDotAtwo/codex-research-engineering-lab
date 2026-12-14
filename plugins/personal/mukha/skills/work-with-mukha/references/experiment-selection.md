@@ -1,8 +1,7 @@
 # Choose the experiment that resolves the blocker
 
 Use the current source and live job state, not the latest prose paragraph alone.
-Keep one active scientific question and a short decision ledger. A question can
-span turns; finishing a turn need not shrink it into a smaller accomplishment.
+Keep one scientific question in focus. Explore at least three distinct explanations or approaches to it in parallel. If 20 minutes of active work on one idea yields neither a resolution nor a major advance toward the target hypothesis, replace it. A finding that rules out a leading explanation can be such an advance.
 
 Prefer a next action that has all of these:
 

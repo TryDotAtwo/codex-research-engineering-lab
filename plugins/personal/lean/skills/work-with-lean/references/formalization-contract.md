@@ -1,6 +1,6 @@
 # Source to theorem contract
 
-For a long conversation or paper corpus, freeze/version the source scope. Record a stable claim ID, source SHA256, message/page locator, verbatim locator or concise exact statement, all quantifiers and hypotheses, conventions, Lean declarations, certificate inputs, and verification evidence. Track current claims and historical corrections separately; do not merge equal-looking IDs without reviewing their statements.
+For a long conversation or paper corpus, freeze/version the source scope. Record a stable claim ID, source version, message/page locator, verbatim locator or concise exact statement, all quantifiers and hypotheses, conventions, Lean declarations, certificate inputs, and verification evidence. Track current claims and historical corrections separately; do not merge equal-looking IDs without reviewing their statements.
 
 Useful statuses: unreviewed, specified, in_progress, kernel_verified, refuted, experiment_only, source_gap, superseded, open. Do not mark an infrastructure lemma as a completed source claim unless it proves that full claim.
 
@@ -16,7 +16,7 @@ Before accepting a result, review:
 
 ## Exact computation without changing the claim
 
-A Python search can discover a witness, counterexample, or gate list. It is not a Lean proof. Save exact integer/rational/bit data, regenerate deterministically, hash the source, and verify a proposition whose semantics are independently connected to the original model.
+A Python search can discover a witness, counterexample, or gate list. It is not a Lean proof. Save exact integer/rational/bit data, reuse the fixed source version and verify a proposition whose semantics are independently connected to the original model.
 
 When function-valued matrix reduction is too large, a compact representation such as bit rows may help. First prove the conversion respects one operation and iteration. Then let the kernel check manageable row/chunk certificates. Cross-check the generator's transcription of source inputs; a Lean theorem about a wrongly transcribed matrix does not authenticate the source.
 

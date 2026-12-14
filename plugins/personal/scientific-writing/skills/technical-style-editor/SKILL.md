@@ -16,6 +16,8 @@ description: >
 
 # Technical Style Editor / Редактор технического стиля
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Choose the editing language from the source text. If no source text is present,
 use the user's requested language, otherwise the language of their request.
 
@@ -31,6 +33,8 @@ The shared diagnostic script supports `--language en`, `--language ru`, and
 `--language auto` (the default, which checks both languages in mixed text).
 Script and reference paths are relative to this skill directory. Use Python 3.9
 or newer to run the script; the editorial instructions also work without it.
+
+In a research specification, introduce the unknown condition or possible failure that motivates the work. Connect each proposed calculation or experiment to the decision its result will inform. Keep the deliverable within the agreed stage, such as a design recommendation when construction comes later.
 
 ## Manuscript workflow integration
 

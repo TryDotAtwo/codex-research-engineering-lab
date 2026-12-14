@@ -5,6 +5,8 @@ description: Resolve difficult software engineering contradictions with TRIZ whi
 
 # Solve Software Contradictions with TRIZ
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use TRIZ as a temporary engineering lens. Preserve the normal agent workflow: inspect the repository, ground claims in evidence, make scoped changes only when authorized, and verify the result.
 
 Match the user's language. Keep TRIZ terminology subordinate to concrete engineering details.
@@ -122,19 +124,3 @@ Use [examples.md](references/examples.md) only to calibrate routing or output. U
 - Do not substitute brainstorming for code inspection, calculations, benchmarks, tests, or domain review.
 - Do not present a midpoint compromise as contradiction resolution. Report an honest residual trade-off when separation is impossible.
 - Do not let the TRIZ trace make the answer less specific than a direct engineering response.
-
-## Sustained source-formalization workflow (2026-09-24)
-
-An explicit request to use TRIZ requires considering its applicability, not inventing a contradiction. Ordinary Lean elaboration errors, reversed equalities, missing library lemmas, and routine induction obligations should use the direct proof/debugging workflow. Record a brief applicability decision only when useful or explicitly requested.
-
-If repeated local proof steps leave the central source-to-implementation bridge untouched, inspect the dependency structure and proof representation before generating more helpers. A genuine conflict such as faithful full semantics versus infeasible certificate reduction may justify a separation or representation change. State the causal conflict, preserve every hard mathematical constraint, and validate the chosen approach on the central obligation. Small passing fragments are insufficient evidence that the whole contradiction is resolved.
-
-Do not substitute repeated method narration for implementation. Evidence of application is a concrete decision and its checked consequence; merely loading the skill does not establish application.
-
-## Representative verification before scaling a concept
-
-Before using a passing prototype to resolve a proof-cost conflict, verify that it exercises the required mathematical domain and the expensive mechanism. A prefix of packed states may contain only singular matrices or default/sentinel entries. Measure relevant coverage and reduction cost separately; elapsed time on irrelevant cases does not validate the proposed certificate design.
-
-If exact exhaustive checking is expensive, inspect the resources already present: reachability, rank, component closure, symmetry with proven cost preservation, and a representation-to-semantics theorem. A promising separation is a structural proof for invariant or degenerate cases plus checked certificates for the remaining required instances. Preserve labels, operation costs and all source quantifiers. Verify the bridge and the union of covered cases before declaring the conflict resolved.
-
-Choose a representative next experiment that can falsify the proposed mechanism, such as a nontrivial reachable block plus its semantic bridge. Routine domain mistakes should be fixed directly; they do not need a TRIZ contradiction. A faster but incomplete proof, or a narrowed theorem without source justification, does not satisfy the original hard constraints.

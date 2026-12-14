@@ -26,6 +26,12 @@ Transitivity of the action alone does not imply equal distance-layer sizes from 
 
 Counterexample. On {1,2,3}, define the right action of S3 by x g=g^{-1}(x) and take A={(12),(23)}. Apart from endpoint loops, the graph is 1-2-3. The layer sizes are (1,1,1) from an endpoint and (1,2) from the middle, although the action is transitive.
 
+## Generators that agree on reachable states
+
+For unit-cost state distances from a fixed start, consider a set containing that start and closed under every allowed move. If two generators act identically throughout this set, either can stand for both. A generator acting as the identity throughout can be omitted. Every move to a different state is still available, so all distance layers from the start are unchanged. Retain the original labels and multiplicities when counting labeled paths or recovering all move sequences.
+
+For affine actions on an invariant affine subspace, equality can be checked at an origin and its translates by each basis vector. Equality at the origin alone leaves the linear parts undetermined.
+
 ## Left and right cosets are different objects
 
 For left cosets gH, the element ga belongs to gH exactly when a belongs to H, by cancellation of g.
@@ -53,6 +59,12 @@ arrangements with those counts. Reachable states form a subset of this
 domain. To claim equality, prove that the generated moves realize the
 arrangements independently. Synchronized rotations of two components
 can preserve both multisets while coupling the reachable arrangements.
+
+Factor distances add and layer counts convolve when the move graph is a
+Cartesian product. Check that each effective move changes one coordinate
+and is available independently of the others. A simultaneous unit rotation
+on cycles of lengths 2 and 3 reaches all six pairs, but takes (0,0) to
+(1,1) in one step. Reachability alone cannot justify adding distances.
 
 A direct-address visited bitmap needs one bit for every ID in the ranked
 domain, rounded for storage words and owner partitions. Use the reachable

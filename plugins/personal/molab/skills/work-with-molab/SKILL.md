@@ -5,6 +5,8 @@ description: Use when connecting to, editing, executing, monitoring, recovering,
 
 # Work With Molab
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Molab work is interactive live-notebook work. Read these references before a long or GPU-heavy run:
 
 - `references/native-pair-and-lifecycle.md`

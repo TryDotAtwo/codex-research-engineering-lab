@@ -5,6 +5,8 @@ description: Use when an investigator or supervisor must choose, review, continu
 
 # Beautiful Science: choose a research path
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Beauty can suggest where to look. A research decision rests on what the path can explain, establish, distinguish, or make possible under the actual constraints. This is a decision aid, not a truth detector or an empirically validated discovery algorithm.
 
 ## Start from the decision

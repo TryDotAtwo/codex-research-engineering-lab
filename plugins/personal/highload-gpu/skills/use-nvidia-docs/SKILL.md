@@ -5,6 +5,8 @@ description: Use when checking NVIDIA docs.
 
 # Use NVIDIA Docs
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Use official current docs before hardware-specific CUDA or NVIDIA-library advice.
 
 ## Lookup Workflow

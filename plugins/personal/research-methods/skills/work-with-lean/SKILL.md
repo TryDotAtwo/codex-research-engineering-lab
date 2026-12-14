@@ -5,6 +5,8 @@ description: Formalize mathematics in Lean 4, debug Lean/Mathlib proofs, verify 
 
 # Work with Lean
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Preserve the requested mathematical statement and produce evidence that the pinned Lean kernel accepts its proof. For a narrow proof edit, use the proof loop below. For a large source corpus, also use the claim contract. This skill does not authorize installing/upgrading Lean, restarting Docker, changing resource limits, deleting data, or delegating work.
 
 ## Establish the real boundary
@@ -41,7 +43,7 @@ For large finite checks, prove a correspondence between the efficient representa
 
 ## Acceptance and reporting
 
-- Preserve raw logs, command argv, exit code, source hashes, toolchain and dependency pins, and the exact declaration list. Prefer the project's established verifier; use the supplied evidence helper to close missing provenance, not to replace mathematical review.
+- For routine proof work, cite the affected declaration and its existing kernel result on the relevant inputs. Preserve the source, toolchain, command and logs required for a requested reproducibility or acceptance package. Prefer the project's established verifier; use the supplied evidence helper to close missing provenance, not to replace mathematical review.
 - The helper [lean_evidence.py](scripts/lean_evidence.py) can record a command and validate build/axiom evidence. It runs only the command explicitly supplied. Its `audit` mode checks saved evidence without invoking Lean or Docker. Read the command examples and limitations in [runtime-and-evidence.md](references/runtime-and-evidence.md).
 - Audit every declaration needed by accepted claims. The default allowed set is `propext`, `Classical.choice`, `Quot.sound`. Stricter project requirements take precedence. Any different trust model must be explicit, not silently allowed by the parser.
 - Report the mathematical milestone, source claims newly closed/refuted, remaining obligations, and validation boundary. Lake's job count includes dependencies and is not a proof count, coverage percentage, performance result, or full clean rebuild count.

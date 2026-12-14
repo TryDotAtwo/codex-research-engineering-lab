@@ -5,6 +5,8 @@ description: Use when tuning GPU sweeps.
 
 # Benchmark And Sweep GPU Configs
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 ## Rules
 
 - Fix workload, GPU, driver, CUDA Toolkit, clocks/power when possible, and build flags.

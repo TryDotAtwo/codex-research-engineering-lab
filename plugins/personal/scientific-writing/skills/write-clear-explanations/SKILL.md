@@ -5,6 +5,8 @@ description: Use when writing or substantially revising explanations in articles
 
 # Write clear explanations
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Let readers reconstruct the reasoning. Supply the relevant detail, connections, and examples without deleting technical depth. Audience knowledge determines the support needed, not which true claims may be discarded.
 
 ## Scope and preparation
@@ -19,9 +21,9 @@ Read [meaning fidelity](references/fidelity.md) for substantive revision. Read [
 
 For substantial revision, rebuild the explanation from preserved meanings: what question drives each episode, and which result does the next need? Content preservation does not require preserving paragraph order. For a narrow edit, keep the requested boundary.
 
-Introduce the object before acting on it, the condition before the conclusion, and a symbol when first used. Show the transition a reader would otherwise have to guess: what changes, what stays fixed, and why the next step follows. Keep formulas and explain the meaningful operations beside them. A worked case prepares a general argument; it does not replace proof.
+Introduce the object before acting on it, the condition before the conclusion, and a symbol when first used. Show the transition a reader would otherwise have to guess: what changes, what stays fixed, and why the next step follows. Keep formulas and explain the meaningful operations beside them. A worked case can expose the key idea. In a short proof, write out the implication that connects the idea to the claim. Identify the lemma or finite certificate that supplies any remaining inequality. Give a side result its own statement, especially if it bounds a different quantity.
 
-Each paragraph advances understanding using an object or result already established. Retain a stable term when synonyms or pronouns would hide its identity. A new example should test a boundary, reveal an exception, or prepare a generalization. The conclusion answers the actual question.
+Each paragraph advances understanding using an object or result already established. Retain a stable term when synonyms or pronouns would hide its identity. A new example should test a boundary, reveal an exception, or prepare a generalization. Match the ending to the writer's purpose. Give the answer when the piece establishes one. When a personal essay poses a question the writer still lives with, an ending that makes its stakes clear can be complete.
 
 ## Write for the reader
 

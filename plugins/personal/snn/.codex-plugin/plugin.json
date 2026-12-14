@@ -1,0 +1,12 @@
+{
+  "name": "snn",
+  "version": "0.1.11",
+  "description": "Architecture, spike delivery and GPU measurements for spiking neural networks.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Spiking Neural Networks",
+    "shortDescription": "Проектирование и измерение спайковых нейронных сетей на GPU.",
+    "category": "Developer Tools",
+    "defaultPrompt": "Помоги выбрать архитектуру спайковой сети и сравнить её размер и скорость."
+  }
+}

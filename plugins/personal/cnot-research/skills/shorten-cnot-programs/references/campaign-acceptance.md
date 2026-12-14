@@ -137,46 +137,30 @@ distinct acceptance check and verify any replaced or mutable input on use.
   the tested checkpoints meets the frozen rule, record the measured range and
   the cost of reaching it.
 
-### Exercise the actual consumer and the admitted run
+### Admit the exact revision and exercise the downstream entry point
 
-- Respect the release checks declared by the paid workflow. When reusable
-  jobs check out the same immutable revision, use the workflow's job
-  dependencies to enforce their results. Reuse a result for the inputs it
-  tested. Run the affected check when its code, build inputs, data, or
-  execution contract changes. Record physical CUDA results separately.
+- Require source checks, compiled CPU runtime and the CUDA build on the same
+  source revision before admitting a paid run. Give each required job a trigger
+  for that revision even when a push path filter would skip it. A missing,
+  pending, skipped, or stale required result leaves admission closed. Record
+  physical CUDA results separately.
 - Validate the measurement specification before device setup, profiling, or
   optimizer work. Include discarded benchmark updates, repeated process
   setup, resume verification and search evaluation in time and cost to each
   point. Choose the profiling scope against the first useful measurement and
   show separately whether pilot work advanced a saved checkpoint.
-- Bind the selected checkpoint, sealed dataset, ordered roots, and effective
-  search budget once for a shared immutable panel snapshot. Exercise the
-  installed beam entry point with the snapshot it will actually receive.
-  A resolver unit test and a fixed small-panel smoke cover their own paths.
-  Carry a nonqualifying or incomplete locked-test outcome through to the
-  final status.
+- Require a continuation receipt that binds the verified source, selected
+  checkpoint, sealed dataset, ordered case IDs and input states, and effective
+  search budget. Exercise it through the installed beam entry point and runner.
+  A resolver unit test and a hard-coded small-panel GPU smoke cover distinct
+  pieces. Carry any nonqualifying or incomplete locked-test outcome through to
+  the final status.
 - Finalize cost independently of quality and stop verification. Reconcile
   actual charges to the campaign after the verified stop and billing lag. Keep
   provider totals, reserves and private measurement details on approved storage.
   Report projected or pending cost explicitly until attribution is verified.
 
-#### Follow-up at producer eafc0f8 and consumer cc800843
-
-The producer validates the measurement specification before building the
-dataset and schedules a 32-attempt pilot. The paid workflow uses three job
-dependencies directly. The consumer GPU launcher passes a resolved panel
-snapshot to its ranks. In installed-wheel CI, the CPU panel endpoint passed.
-The following permutation inference-policy step failed. The PyO3 source
-registered backend selection, while the fixture also required a typed plan
-export. Verify the changed installation contract in the affected lane.
-Keep the passing panel observation, the policy failure, and unmeasured physical
-GPU behavior visible. The controller still leaves attributed cost pending.
-
-[Installed-wheel stages](https://github.com/TryDotAtwo/MultiGPUBeamSearch/actions/runs/45010951872)
-[Expected export](https://github.com/TryDotAtwo/MultiGPUBeamSearch/blob/cc800843e11369f862286397cfeff8ddc272b78f/integrations/cayleypy_native/tests/installed_inference_backend_policy.py#L10-L19)
-[Actual export](https://github.com/TryDotAtwo/MultiGPUBeamSearch/blob/cc800843e11369f862286397cfeff8ddc272b78f/rust/beam-python/src/inference_backend.rs#L6-L18)
-
-#### Evidence from the initial 2026-11-22 audit
+#### Evidence from the 2026-11-22 audit
 
 At producer revision `5dc9482` the source checks passed. The paid workflow
 required this check only after the Rust runtime and CUDA build moved to

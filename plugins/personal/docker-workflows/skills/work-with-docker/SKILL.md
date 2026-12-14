@@ -5,6 +5,8 @@ description: Use when routing Docker tasks.
 
 # Work With Docker
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 Router for Docker work. Prefer Docker docs and inspect the local repo before changing Docker files.
 
 ## Route

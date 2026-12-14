@@ -5,6 +5,8 @@ description: "Use when testing, debugging, or making targeted improvements to re
 
 # Frontend Testing Debugging
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 ## Invocation Contract
 
 This skill should work from normal user prompts. Do not require the user to spell out Browser routing, screenshots, report shape, or fallback policy.
@@ -62,7 +64,7 @@ Required sequence:
 4. Navigate with `tab.goto(url)`.
 5. Run the checks below that establish the requested behavior. For an overall readiness review use the complete set.
 6. Interact with scoped `tab.playwright` locators or Browser skill interaction APIs.
-7. After edits, call `await tab.reload()`, then repeat the checks and the failing interaction.
+7. After a fix, reload if needed and retry the affected interaction. Reuse evidence for unaffected flows.
 
 For each UI-changing action, collect the cheapest proof that the next state is correct: fresh DOM snapshot, visible text/state, URL change, focused control, toast, modal, screenshot, or console log.
 
@@ -87,11 +89,11 @@ Use this order:
 
 1. Find scripts in `package.json`.
 2. Start the app with the repo's package manager and keep the requested host exact.
-3. Prefer the repo's e2e script if present.
-4. Otherwise run `pnpm exec playwright test` or the package-manager equivalent when Playwright is configured.
-5. If there is no project Playwright workflow, verify Playwright with `pnpm exec playwright --version`, then capture a screenshot with `pnpm exec playwright screenshot <url> /tmp/frontend-check.png`.
+3. Select the affected case in the existing e2e script or Playwright suite when it covers the requested behavior.
+4. Run the broader suite for a requested readiness check or a change that spans those flows.
+5. If there is no project Playwright workflow and a screenshot answers the question, capture it with `pnpm exec playwright screenshot <url> /tmp/frontend-check.png`.
 6. For deeper debugging, create a small temporary Playwright script outside committed source that opens the URL, captures console errors, screenshots, and runs the target interaction.
-7. After edits, rerun the same command or script.
+7. After a fix, rerun the affected case.
 
 Do not install new browser dependencies unless the task requires it and the user has allowed dependency changes.
 

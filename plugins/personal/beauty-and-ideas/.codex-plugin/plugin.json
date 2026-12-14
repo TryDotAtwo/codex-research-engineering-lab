@@ -1,0 +1,12 @@
+{
+  "name": "beauty-and-ideas",
+  "version": "0.2.5",
+  "description": "Find a structural idea that changes what a proof, algorithm or model can deliver.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Красота и идеи",
+    "shortDescription": "Найти идею, из которой следует следующий результат.",
+    "category": "Productivity",
+    "defaultPrompt": "Помоги найти содержательный ход и доведи его до первого следствия."
+  }
+}

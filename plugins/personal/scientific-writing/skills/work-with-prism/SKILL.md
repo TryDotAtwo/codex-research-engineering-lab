@@ -5,6 +5,8 @@ description: Use when preparing or substantially editing articles, books, report
 
 # Work with Prism
 
+Reuse existing evidence for the requested result. If it suffices, run no new checks. Otherwise use the cheapest check that resolves the remaining question and stop once it does.
+
 For this writing workflow, Prism is required for preparation and substantial editing of articles, books, reports, and LaTeX manuscripts. Use an actual project and its assistant for substantive reasoning, explanation, review, or revision. A local read, an upload alone, or mentioning Prism is not that work.
 
 ## Establish the project and authority
@@ -19,7 +21,7 @@ At a new session inspect available models and reasoning controls. Prefer 6.1 Sol
 
 ## Run a source-bound collaboration
 
-1. Freeze the input snapshot with file paths, byte counts, and SHA-256 hashes. Keep chapters/sections modular and figure sources editable. Obtain any required transmission permission before uploading.
+1. Use the revision or saved snapshot that identifies the reviewed sources. Add byte-level verification at a transfer or release boundary that requires exact identity. Keep chapters/sections modular and figure sources editable. Obtain any required transmission permission before uploading.
 2. Open the real project and assistant. Supply the exact small relevant sources plus claim constraints and a bounded substantive question. Ask it to identify the source version it reviewed. Save the request and final response; private reasoning is not a deliverable.
 3. The main agent owns the manuscript. Evaluate each suggestion against sources and user intent; record accepted, changed, and rejected suggestions. Preserve uncertainties. Passing plugin principles to Prism does not install the plugin there.
 4. Bind review to its actual input snapshot. After changes, record the final snapshot and the checked diff. New substantive text needs review appropriate to that new text; it cannot inherit an earlier full-review claim.
